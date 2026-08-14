@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper + ink: neutral stone, not warm cream, not pure black */
+  --paper: #f1f1ee;
+  --ink: #16171a;
+  --line: #d7d5ce;
+  --muted: #6e6c66;
+
+  /* Signature accent: deep forest-teal. Signals calm/trust rather than
+     the terracotta/neon defaults. Used sparingly. */
+  --signal: #35513f;
+  --signal-soft: #e5eae3;
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

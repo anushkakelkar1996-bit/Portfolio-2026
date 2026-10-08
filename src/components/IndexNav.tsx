@@ -6,7 +6,7 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-function Item({ link, n }: { link: NavLink; n: number }) {
+function Item({ link, n, current }: { link: NavLink; n: number; current?: boolean }) {
   const opensNewTab = link.external && link.href.startsWith("http");
   // Number, label, arrow. The arrow column pushes to the sidebar's edge.
   const className =
@@ -40,7 +40,11 @@ function Item({ link, n }: { link: NavLink; n: number }) {
           {opensNewTab && <span className="sr-only"> (opens in a new tab)</span>}
         </a>
       ) : (
-        <Link href={link.href} className={className}>
+        <Link
+          href={link.href}
+          aria-current={current ? "page" : undefined}
+          className={`${className} aria-[current=page]:text-fg`}
+        >
           {inner}
         </Link>
       )}
@@ -50,14 +54,19 @@ function Item({ link, n }: { link: NavLink; n: number }) {
 
 // The numbered index. Numbers continue across both groups, so "Links"
 // starts at 04.
-export function IndexNav() {
+export function IndexNav({ current }: { current: string }) {
   return (
     <nav aria-label="Index" className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-1">
       <div>
         <h2 className="label mb-2.5 text-fg-muted">Sections</h2>
         <ul>
           {sections.map((link, i) => (
-            <Item key={link.href} link={link} n={i + 1} />
+            <Item
+              key={link.href}
+              link={link}
+              n={i + 1}
+              current={link.href.split("#")[0] === current}
+            />
           ))}
         </ul>
       </div>

@@ -24,7 +24,7 @@ export type NavLink = {
 // Numbering is generated from order, so reordering never breaks it.
 export const sections: NavLink[] = [
   { label: "Work", href: "/#work" },
-  { label: "Play", href: "/#play" },
+  { label: "Play", href: "/play" },
   { label: "About", href: "/about" },
 ];
 

@@ -180,5 +180,6 @@ Everything visual inside that structure is changed:
 | Card grid gap 16px, thumbnail scales to 1.015 on hover | Gap 20px, thumbnail does not scale; title turns moss | Different hover signal |
 | Hover pills: white 92%, 13px sans, slide from -6px at .22s | Paper 95%, 12px uppercase mono, slide from -4px at 250ms | Different type, color, motion |
 | Footer "Designed and coded by [name]!" | "Designed and coded by Ak" plus last-updated stamp | No exclamation, adds a build stamp |
-| Photo rail drifting at 60s | Static captioned grid | Calmer, no motion needed |
+| Ant character standing on the sidebar hairline | Five poppy silhouettes (my case study marker) on the hairline | Mine, and ties the sidebar to the case studies |
+| Photo rail of 280px squares drifting on a 60s loop | Static grid of squares, 8px gap, mono captions | Calmer, no motion needed |
 | Chat persona | None in Phase 1 | Out of scope |

@@ -45,7 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-svh flex-col bg-surface text-fg">
         <a
           href="#content"
-          className="meta sr-only z-50 bg-fg px-4 py-3 text-surface focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="meta sr-only z-50 bg-surface px-4 py-3 text-fg shadow-sm focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Skip to content
         </a>

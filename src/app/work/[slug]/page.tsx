@@ -79,7 +79,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <Emph text={study.title} />
           </h1>
           <p className="text-lede mt-6 max-w-[36rem] text-fg-muted">{study.summary}</p>
-          <dl className="mt-10 grid max-w-[36rem] grid-cols-3 gap-4">
+          <dl className="mt-10 flex max-w-[36rem] flex-wrap gap-x-10 gap-y-4">
             {study.meta.map((m) => (
               <div key={m.label}>
                 <dt className="meta text-fg-muted">{m.label}</dt>

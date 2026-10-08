@@ -1,75 +1,56 @@
-import type { Metadata } from "next";
-import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
-import Link from "next/link";
+import type { Metadata, Viewport } from "next";
+import { DM_Mono, Newsreader } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Newsreader: a soft text serif with an optical-size axis, so the same
+// family looks delicate at display sizes and sturdy at 18px body. It has a
+// real italic, which carries the "one italic word" rule.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  axes: ["opsz", "SOFT", "WONK"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// DM Mono: low contrast and slightly rounded, so the metadata reads like a
+// label on a seed packet rather than a terminal.
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
   subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "AK — Product Designer",
-  description:
-    "Product designer taking systems people don't trust and making them legible enough to act on.",
+  title: {
+    default: `${site.name}, ${site.role}`,
+    template: `%s · ${site.name}`,
+  },
+  description: site.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f1ebdd",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${dmMono.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-paper text-ink">
-        <header className="border-b border-line">
-          <div className="mx-auto max-w-6xl px-6 py-5 flex items-center justify-between">
-            <Link
-              href="/"
-              className="font-mono text-sm uppercase tracking-wider"
-            >
-              AK
-            </Link>
-            <nav className="flex items-center gap-8 font-mono text-sm uppercase tracking-wider text-muted">
-              <Link href="/#work" className="hover:text-ink transition-colors">
-                Work
-              </Link>
-              <Link href="/about" className="hover:text-ink transition-colors">
-                About
-              </Link>
-              <Link
-                href="/ai-process"
-                className="hover:text-ink transition-colors"
-              >
-                AI Process
-              </Link>
-              <a
-                href="mailto:hello@example.com"
-                className="hover:text-ink transition-colors"
-              >
-                Contact
-              </a>
-            </nav>
-          </div>
-        </header>
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-line">
-          <div className="mx-auto max-w-6xl px-6 py-8 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-muted">
-            <span>© {new Date().getFullYear()}</span>
-            <span>Seattle / Bangalore</span>
-          </div>
-        </footer>
+      <body className="flex min-h-svh flex-col bg-surface text-fg">
+        <a
+          href="#content"
+          className="meta sr-only z-50 bg-fg px-4 py-3 text-surface focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          Skip to content
+        </a>
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   );

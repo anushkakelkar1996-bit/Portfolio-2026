@@ -1,54 +1,235 @@
 @import "tailwindcss";
 
+/*
+  Design tokens
+  =============
+  Tailwind v4 reads its theme from CSS. Every variable inside @theme becomes
+  both a CSS custom property and a utility class:
+    --color-moss      ->  var(--color-moss), bg-moss, text-moss, border-moss
+    --text-display    ->  text-display (size + line-height + tracking)
+    --container-page  ->  max-w-page
+
+  Two tiers:
+    1. Palette: raw colors. Named for what they are.
+    2. Roles: what a color is for. Components use roles only, so a future
+       dark mode or accent swap means editing roles, not components.
+*/
+
+@theme {
+  /* 1. Palette ---------------------------------------------------------- */
+  --color-paper: #f1ebdd;
+  --color-ink: #2a2620;
+  --color-moss: #5e6b4a;
+  --color-sage: #8a9a7b; /* decorative only: 2.5:1 on paper, fails as text */
+  --color-kraft: #c9b28a; /* decorative only: 1.7:1 on paper */
+  --color-espresso: #3a3128;
+  --color-cream: #f4eee2; /* hero type: 11:1 on espresso */
+
+  /* 2. Roles ------------------------------------------------------------ */
+  --color-surface: var(--color-paper);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: #6a6155; /* 5.1:1 on paper, passes AA */
+  --color-rule: #d9cfbb; /* hairlines */
+  --color-accent: var(--color-moss); /* 4.8:1 on paper */
+
+  /* Type ---------------------------------------------------------------- */
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Scale, mobile first. clamp(min, preferred, max) grows with the viewport
+     so one value covers 375px through 1280px without breakpoints. */
+  --text-meta: 0.75rem; /* 12px, mono metadata: CASE 001, 2025 */
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.14em;
+  --text-small: 0.9375rem; /* 15px */
+  --text-small--line-height: 1.5;
+  --text-body: 1.125rem; /* 18px. Newsreader runs small, so body is larger */
+  --text-body--line-height: 1.6;
+  --text-lede: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --text-lede--line-height: 1.4;
+  --text-title: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); /* list titles, h3 */
+  --text-title--line-height: 1.2;
+  --text-heading: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem); /* h2 */
+  --text-heading--line-height: 1.1;
+  --text-display: clamp(2.75rem, 1.9rem + 4vw, 5.5rem); /* name, h1 */
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Widths -------------------------------------------------------------- */
+  --container-page: 76rem;
+  --container-measure: 36rem; /* comfortable line length for prose */
+
+  /* Radius: the site is mostly square. One small radius for focus rings
+     and preview tiles. */
+  --radius-hair: 2px;
+
+  /* Easing. Durations live in :root below. */
+  --ease-soft: cubic-bezier(0.25, 0.6, 0.3, 1);
+}
+
+/* Responsive spacing tokens. Defined as plain variables so they can change
+   at breakpoints, then exposed to Tailwind with @theme inline. */
 :root {
-  /* Paper + ink: neutral stone, not warm cream, not pure black */
-  --paper: #f1f1ee;
-  --ink: #16171a;
-  --line: #d7d5ce;
-  --muted: #6e6c66;
+  --gutter: 1rem; /* 16px side gutter on phones */
+  --section: clamp(4rem, 3rem + 4vw, 7rem); /* space between sections */
 
-  /* Signature accent: deep forest-teal. Signals calm/trust rather than
-     the terracotta/neon defaults. Used sparingly. */
-  --signal: #35513f;
-  --signal-soft: #e5eae3;
+  /* Motion. UI: 150 to 250ms. Atmosphere: 400 to 800ms. */
+  --dur-fast: 150ms;
+  --dur-ui: 200ms;
+  --dur-slow: 250ms;
+  --dur-atmos: 800ms;
 
-  --font-display: var(--font-fraunces);
-  --font-body: var(--font-inter);
-  --font-mono: var(--font-plex-mono);
+  /* Grain strength, 3 to 6% per the brief */
+  --grain-opacity: 0.05;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 2.5rem;
+  }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-line: var(--line);
-  --color-muted: var(--muted);
-  --color-signal: var(--signal);
-  --color-signal-soft: var(--signal-soft);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-mono: var(--font-mono);
+  --spacing-gutter: var(--gutter); /* px-gutter */
+  --spacing-section: var(--section); /* py-section, mt-section */
 }
 
-* {
-  scroll-behavior: smooth;
+/* Base ---------------------------------------------------------------- */
+
+html {
+  background: var(--color-surface);
+  color: var(--color-fg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-body);
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--signal);
+::selection {
+  background: var(--color-kraft);
+  color: var(--color-ink);
+}
+
+/* One focus style everywhere: visible on paper and on the dark hero. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
+  border-radius: var(--radius-hair);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto;
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+.on-dark :focus-visible {
+  outline-color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Mono metadata: CASE 001, 2025, 5 MIN READ */
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  letter-spacing: var(--text-meta--letter-spacing);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Atmosphere (hero only) -------------------------------------------------
+   Layers, bottom to top:
+     .atmos         espresso base color (also what contrast checkers read)
+     .atmos__light  soft radial glows, fades in like film developing, then
+                    drifts very slowly
+     .atmos__scrim  darkens the bottom-left where the type sits
+     .atmos__grain  faint noise
+*/
+
+.atmos {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--color-espresso);
+}
+
+.atmos__light {
+  position: absolute;
+  inset: -15%;
+  z-index: -3;
+  background:
+    radial-gradient(
+      ellipse 45% 40% at 78% 22%,
+      rgb(201 178 138 / 0.55),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 18% 35%,
+      rgb(138 154 123 / 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 55% 105%,
+      rgb(94 107 74 / 0.7),
+      transparent 70%
+    );
+}
+
+.atmos__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    to top,
+    rgb(42 38 32 / 0.85) 0%,
+    rgb(42 38 32 / 0.35) 45%,
+    transparent 75%
+  );
+}
+
+.atmos__grain {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atmos__light {
+    animation:
+      atmos-develop var(--dur-atmos) var(--ease-soft) both,
+      atmos-drift 32s ease-in-out var(--dur-atmos) infinite alternate;
+  }
+}
+
+@keyframes atmos-develop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes atmos-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4%, 3%, 0) scale(1.06);
   }
 }

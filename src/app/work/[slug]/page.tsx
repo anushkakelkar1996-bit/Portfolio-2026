@@ -99,7 +99,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 key={key}
                 id={key}
                 aria-labelledby={`${key}-title`}
-                className="scroll-mt-16 border-b border-rule py-12 last:border-b-0 md:grid md:grid-cols-[13rem_1fr] md:gap-x-16 md:py-16"
+                className="scroll-mt-[calc(var(--bar-h)+3.5rem)] border-b border-rule py-12 last:border-b-0 md:grid md:grid-cols-[13rem_1fr] md:gap-x-16 md:py-16"
               >
                 <div className="mb-4 flex items-center gap-3 text-fg-muted md:mb-0 md:items-start">
                   <span className="meta">{String(i + 1).padStart(2, "0")}</span>

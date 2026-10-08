@@ -50,7 +50,7 @@ export function CaseProgress({ steps, tailId }: { steps: Step[]; tailId: string 
   return (
     <nav
       aria-label="Case study progress"
-      className="sticky top-0 z-10 border-y border-rule bg-surface"
+      className="sticky top-(--bar-h) z-10 border-y border-rule bg-surface"
     >
       <div className="mx-auto flex max-w-page items-center gap-4 px-gutter py-1.5">
         <ol className="flex">

@@ -8,6 +8,9 @@ export const site = {
   // Draft from the brief. Underscores mark the one italic word.
   positioning:
     "I take systems people don't trust, like money, health, and AI, and make them _legible_ enough to act on.",
+  // Top-bar clock. [REPLACE: your city and its IANA time zone]
+  city: "Seattle",
+  timeZone: "America/Los_Angeles",
   description:
     "Senior product designer working on systems people don't trust, like money, health, and AI.",
 };

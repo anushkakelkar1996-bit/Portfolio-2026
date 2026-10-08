@@ -71,6 +71,7 @@
    at breakpoints, then exposed to Tailwind with @theme inline. */
 :root {
   --gutter: 1rem; /* 16px side gutter on phones */
+  --bar-h: 4rem; /* sticky top bar */
   --section: clamp(4rem, 3rem + 4vw, 7rem); /* space between sections */
 
   /* Motion. UI: 150 to 250ms. Atmosphere: 400 to 800ms. */
@@ -213,6 +214,52 @@ em {
   opacity: var(--grain-opacity);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
+}
+
+/* Light variant: the threshold. Pale paper with sage, kraft, and moss
+   light, and a diagonal bright band like sun through leaves. */
+.atmos--light {
+  background-color: #efe8d8;
+}
+
+.atmos--light .atmos__light {
+  background:
+    linear-gradient(
+      155deg,
+      transparent 30%,
+      rgb(255 253 246 / 0.8) 45%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 12% 18%,
+      rgb(138 154 123 / 0.85),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 62% 78%,
+      rgb(201 178 138 / 0.7),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 60% at 105% 105%,
+      rgb(94 107 74 / 0.95),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 35% 35% at 92% 12%,
+      rgb(138 154 123 / 0.6),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 30% 40% at 0% 90%,
+      rgb(94 107 74 / 0.45),
+      transparent 70%
+    );
+}
+
+.atmos--light .atmos__grain {
+  mix-blend-mode: multiply;
+  opacity: calc(var(--grain-opacity) * 1.2);
 }
 
 @media (prefers-reduced-motion: no-preference) {

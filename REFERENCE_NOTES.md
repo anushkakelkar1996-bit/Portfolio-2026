@@ -158,6 +158,10 @@ text. I am not carrying that over.
 
 ## Values I deliberately changed for my site
 
+Structure (threshold, sticky sidebar, numbered index, two-column card grid,
+top-bar clock) is intentionally close to the reference, per the brief.
+Everything visual inside that structure is changed:
+
 | Reference | Mine | Why |
 | --- | --- | --- |
 | White `#ffffff` background | Paper `#F1EBDD` | Warm, from my palette |
@@ -169,10 +173,12 @@ text. I am not carrying that over.
 | System mono stack | DM Mono | Softer, rounder mono that suits the warm mood |
 | Numbers `01.` with period | `01` without period | Small but intentional difference |
 | Arrow nudge `2px` sideways at 150ms | Internal arrow 3px sideways, external arrow 2px diagonal, 200ms | Different motion and timing |
-| Sticky sidebar `clamp(240px, 22vw, 312px)` | Sticky index column `13rem` on desktop only | Different proportion |
-| Threshold video with monogram | Hero with name and positioning over a slow gradient | Atmosphere holds the intro text itself |
-| Grain around 11% effective, overlay blend | Grain 5%, soft-light blend, coarser noise | Fainter, per my brief |
-| Card thumbnails as the work list | Text rows with a hover-reveal preview | Text-first |
+| Sticky sidebar `clamp(240px, 22vw, 312px)`, 32px gutter | `clamp(15rem, 24vw, 20rem)`, 48px gutter, name and positioning sit above a hairline | Same idea, different proportion and grouping |
+| Threshold: looping video, "JC" mark filling with ink | Threshold: CSS light gradient (no video yet), my own "Ak" set in Newsreader italic, "Scroll" cue | Her mark, video, and fill animation are hers |
+| Top bar: logo left, "New York, 4:17:50 PM" sans with seconds | Monogram left, city and time in uppercase DM Mono, minutes only | Calmer, and the clock is one line to delete |
+| Grain around 11% effective, overlay blend | Grain about 6%, multiply blend on the light threshold, coarser noise | Fainter, per my brief |
+| Card grid gap 16px, thumbnail scales to 1.015 on hover | Gap 20px, thumbnail does not scale; title turns moss | Different hover signal |
+| Hover pills: white 92%, 13px sans, slide from -6px at .22s | Paper 95%, 12px uppercase mono, slide from -4px at 250ms | Different type, color, motion |
 | Footer "Designed and coded by [name]!" | "Designed and coded by Ak" plus last-updated stamp | No exclamation, adds a build stamp |
 | Photo rail drifting at 60s | Static captioned grid | Calmer, no motion needed |
 | Chat persona | None in Phase 1 | Out of scope |

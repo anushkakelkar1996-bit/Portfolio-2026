@@ -11,6 +11,8 @@ export type Block =
       aspect?: "wide" | "square" | "tall";
     };
 
+export type Tone = "moss" | "sage" | "kraft";
+
 export type Section = {
   title: string; // keeps the default title unless you override it
   body: Block[];
@@ -22,7 +24,9 @@ export type CaseStudy = {
   title: string; // underscores mark the one italic word
   years: string;
   summary: string; // one sentence for the home list and page header
-  tone: "moss" | "sage" | "kraft"; // placeholder preview tint
+  tone: Tone; // placeholder thumbnail tint
+  ratio: string; // thumbnail aspect ratio, e.g. "4 / 5". Mixed ratios give the grid its rhythm
+  tags: string[]; // slide in on hover
   meta: { label: string; value: string }[];
   sections: {
     setup: Section;
@@ -38,5 +42,8 @@ export type Experiment = {
   name: string;
   years: string;
   summary: string;
+  tone: Tone;
+  ratio: string;
+  tags: string[];
   href?: string;
 };

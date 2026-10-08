@@ -65,6 +65,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "[REPLACE: one specific sentence about the trust problem this project solved.]",
     tone: "moss",
+    ratio: "4 / 5",
+    tags: ["Fintech", "Trust"],
     meta,
     sections: placeholderSections(),
   },
@@ -76,6 +78,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "[REPLACE: one specific sentence naming the AI failure this addressed.]",
     tone: "kraft",
+    ratio: "1 / 1",
+    tags: ["AI", "SMB SaaS"],
     meta,
     sections: placeholderSections(),
   },
@@ -87,6 +91,8 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "[REPLACE: one specific sentence about this self-directed AI reading tool.]",
     tone: "sage",
+    ratio: "5 / 4",
+    tags: ["Self-directed", "AI"],
     meta,
     sections: placeholderSections(),
   },

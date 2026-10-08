@@ -68,7 +68,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <SubpageHeader />
-      <main id="content" tabIndex={-1} className="outline-none">
+      <main id="content" tabIndex={-1} className="reading outline-none">
         <header className="mx-auto max-w-page px-gutter pt-section pb-12">
           <p className="meta flex flex-wrap gap-x-5 gap-y-1 text-fg-muted">
             <span>Case {study.number}</span>

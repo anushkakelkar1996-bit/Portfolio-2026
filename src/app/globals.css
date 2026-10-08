@@ -24,20 +24,31 @@
   --color-kraft: #c9b28a; /* decorative only: 1.7:1 on paper */
   --color-espresso: #3a3128;
   --color-cream: #f4eee2; /* hero type: 11:1 on espresso */
+  --color-ground: #faf8f3; /* warm off-white page background */
 
   /* 2. Roles ------------------------------------------------------------ */
-  --color-surface: var(--color-paper);
+  --color-surface: var(--color-ground);
   --color-fg: var(--color-ink);
   --color-fg-muted: #6a6155; /* 5.1:1 on paper, passes AA */
-  --color-rule: #d9cfbb; /* hairlines */
+  --color-rule: #e6dfd0; /* hairlines */
   --color-accent: var(--color-moss); /* 4.8:1 on paper */
 
   /* Type ---------------------------------------------------------------- */
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-dm-mono), ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Scale, mobile first. clamp(min, preferred, max) grows with the viewport
      so one value covers 375px through 1280px without breakpoints. */
+  /* UI text (sans): nav, cards, sidebar. Small and quiet. */
+  --text-ui: 0.9375rem; /* 15px */
+  --text-ui--line-height: 1.55;
+  --text-ui-sm: 0.8125rem; /* 13px: nav items, clock */
+  --text-ui-sm--line-height: 1.55;
+  --text-label: 0.6875rem; /* 11px: SECTIONS, LINKS */
+  --text-label--line-height: 1.55;
+  --text-label--letter-spacing: 0.06em;
+
   --text-meta: 0.75rem; /* 12px, mono metadata: CASE 001, 2025 */
   --text-meta--line-height: 1.4;
   --text-meta--letter-spacing: 0.14em;
@@ -56,7 +67,7 @@
   --text-display--letter-spacing: -0.02em;
 
   /* Widths -------------------------------------------------------------- */
-  --container-page: 76rem;
+  --container-page: 107rem; /* wide cap; ~124px margins on a 1920 screen */
   --container-measure: 36rem; /* comfortable line length for prose */
 
   /* Radius: the site is mostly square. One small radius for focus rings
@@ -71,7 +82,9 @@
    at breakpoints, then exposed to Tailwind with @theme inline. */
 :root {
   --gutter: 1rem; /* 16px side gutter on phones */
-  --bar-h: 4rem; /* sticky top bar */
+  --bar-h: 4.375rem; /* 70px sticky top bar */
+  --sidebar-w: clamp(15rem, 22vw, 19.5rem); /* 240 to 312px */
+  --col-gap: 2rem; /* sidebar to grid */
   --section: clamp(4rem, 3rem + 4vw, 7rem); /* space between sections */
 
   /* Motion. UI: 150 to 250ms. Atmosphere: 400 to 800ms. */
@@ -86,13 +99,7 @@
 
 @media (min-width: 48rem) {
   :root {
-    --gutter: 1.5rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --gutter: 2.5rem;
+    --gutter: 1.25rem;
   }
 }
 
@@ -109,10 +116,13 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Interface text is sans. Long-form reading (About, case studies) opts
+   into the serif with the .reading class. */
 body {
-  font-family: var(--font-serif);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: var(--text-ui--line-height);
+  letter-spacing: -0.01em;
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
 }
@@ -144,6 +154,22 @@ em {
   html {
     scroll-behavior: smooth;
   }
+}
+
+.reading {
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  letter-spacing: normal;
+}
+
+/* Small uppercase group labels: SECTIONS, LINKS */
+@utility label {
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 /* Mono metadata: CASE 001, 2025, 5 MIN READ */

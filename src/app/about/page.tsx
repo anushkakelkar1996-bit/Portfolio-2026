@@ -22,7 +22,7 @@ export default function About() {
       <main
         id="content"
         tabIndex={-1}
-        className="mx-auto max-w-page px-gutter py-section outline-none"
+        className="reading mx-auto max-w-page px-gutter py-section outline-none"
       >
         <p className="meta mb-6 text-fg-muted">03 About</p>
         <h1 className="text-heading max-w-[22ch] md:text-[3.25rem] md:leading-[1.05]">

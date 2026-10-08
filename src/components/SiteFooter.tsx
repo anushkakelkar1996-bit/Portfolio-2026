@@ -7,14 +7,14 @@ const stamp = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 }).format(lastUpdated);
 
+// Small, quiet, set well below the content.
 export function SiteFooter() {
   return (
-    <footer className="border-t border-rule">
-      <div className="meta mx-auto flex max-w-page flex-col gap-2 px-gutter py-8 text-fg-muted sm:flex-row sm:justify-between">
+    <footer className="mt-32">
+      <div className="mx-auto flex min-h-19 max-w-page flex-wrap gap-x-6 gap-y-1 px-gutter py-2.5 font-mono text-[0.6875rem] text-fg-muted">
         <p>Designed and coded by {site.shortName}</p>
         <p>
-          Last updated{" "}
-          <time dateTime={lastUpdated.toISOString()}>{stamp}</time>
+          Last updated <time dateTime={lastUpdated.toISOString()}>{stamp}</time>
         </p>
       </div>
     </footer>

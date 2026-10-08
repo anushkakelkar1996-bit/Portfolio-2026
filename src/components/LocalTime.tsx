@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// The clock only exists in the browser. The server renders an empty,
-// fixed-width slot so nothing shifts when the time appears.
+// The clock only exists in the browser. The server renders the city alone
+// in a fixed-width slot so nothing shifts when the time appears.
 export function LocalTime({ city, timeZone }: { city: string; timeZone: string }) {
   const [time, setTime] = useState<string | null>(null);
 
@@ -20,7 +20,7 @@ export function LocalTime({ city, timeZone }: { city: string; timeZone: string }
   }, [timeZone]);
 
   return (
-    <p className="meta min-w-[12ch] text-right text-fg-muted">
+    <p className="min-w-[16ch] text-right text-ui-sm text-fg-muted tabular-nums">
       {city}
       {time && <span>, {time}</span>}
     </p>

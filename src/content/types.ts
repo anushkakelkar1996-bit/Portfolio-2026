@@ -23,7 +23,8 @@ export type CaseStudy = {
   number: string; // "001"
   title: string; // underscores mark the one italic word
   years: string;
-  summary: string; // one sentence for the home list and page header
+  tagline: string; // short, for the card: "GoFundMe: <tagline>"
+  summary: string; // one sentence for the case study header
   tone: Tone; // placeholder thumbnail tint
   ratio: string; // thumbnail aspect ratio, e.g. "4 / 5". Mixed ratios give the grid its rhythm
   tags: string[]; // slide in on hover
@@ -40,8 +41,8 @@ export type CaseStudy = {
 
 export type Experiment = {
   name: string;
+  tagline: string;
   years: string;
-  summary: string;
   tone: Tone;
   ratio: string;
   tags: string[];

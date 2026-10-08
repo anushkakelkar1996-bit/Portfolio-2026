@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, Newsreader } from "next/font/google";
+import { DM_Mono, DM_Sans, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Newsreader: a soft text serif with an optical-size axis, so the same
-// family looks delicate at display sizes and sturdy at 18px body. It has a
-// real italic, which carries the "one italic word" rule.
+// Newsreader: a soft text serif for your name, headings, and long-form
+// reading. It has a real italic, which carries the "one italic word" rule.
+// The optical-size axis is left off: it nearly doubles the file size.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
 });
 
@@ -20,9 +19,16 @@ const newsreaderItalic = Newsreader({
   variable: "--font-newsreader-italic",
   subsets: ["latin"],
   style: "italic",
-  axes: ["opsz"],
   display: "swap",
   preload: false,
+});
+
+// DM Sans: the interface voice. Small, quiet, and from the same family as
+// DM Mono, so the two read as one system.
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 // DM Mono: low contrast and slightly rounded, so the metadata reads like a
@@ -43,14 +49,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1ebdd",
+  themeColor: "#faf8f3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmMono.variable} antialiased`}
+      className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmMono.variable} ${dmSans.variable} antialiased`}
     >
       <body className="flex min-h-svh flex-col bg-surface text-fg">
         <a

@@ -116,6 +116,13 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* The one italic word. Uses the separately loaded italic file; until it
+   arrives, the browser slants the roman so the emphasis still reads. */
+em {
+  font-family: var(--font-newsreader-italic), var(--font-serif);
+  font-style: italic;
+}
+
 ::selection {
   background: var(--color-kraft);
   color: var(--color-ink);

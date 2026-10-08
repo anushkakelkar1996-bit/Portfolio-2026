@@ -10,9 +10,19 @@ import "./globals.css";
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
-  style: ["normal", "italic"],
   axes: ["opsz"],
   display: "swap",
+});
+
+// The italic only ever styles one word per headline, so it loads on its
+// own without a preload. The page does not wait for it.
+const newsreaderItalic = Newsreader({
+  variable: "--font-newsreader-italic",
+  subsets: ["latin"],
+  style: "italic",
+  axes: ["opsz"],
+  display: "swap",
+  preload: false,
 });
 
 // DM Mono: low contrast and slightly rounded, so the metadata reads like a
@@ -40,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${dmMono.variable} antialiased`}
+      className={`${newsreader.variable} ${newsreaderItalic.variable} ${dmMono.variable} antialiased`}
     >
       <body className="flex min-h-svh flex-col bg-surface text-fg">
         <a

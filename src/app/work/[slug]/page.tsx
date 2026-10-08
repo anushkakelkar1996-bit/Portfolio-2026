@@ -47,7 +47,7 @@ function BlockView({ block }: { block: Block }) {
       <div
         role="img"
         aria-label={block.alt}
-        className={`meta flex items-end bg-rule p-3 text-fg-muted ${aspect}`}
+        className={`meta flex items-end bg-rule p-3 text-fg ${aspect}`}
       >
         Image
       </div>

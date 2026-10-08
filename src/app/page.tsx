@@ -1,26 +1,29 @@
-import { CardGrid } from "@/components/CardGrid";
-import { SiteShell } from "@/components/SiteShell";
-import { Threshold } from "@/components/Threshold";
-import { TopBar } from "@/components/TopBar";
-import { workCards } from "@/lib/cards";
+import { Intro } from "@/components/Intro";
+import { TileGrid } from "@/components/Tile";
+import { playTiles, workTiles } from "@/lib/tiles";
+
+function Label({ children }: { children: string }) {
+  return (
+    <h2 data-reveal className="mb-5 px-1 text-caption text-fg-muted">
+      {children}
+    </h2>
+  );
+}
 
 export default function Home() {
   return (
-    <>
-      <TopBar />
-      <Threshold />
-      <SiteShell current="/">
-        <section
-          id="work"
-          aria-labelledby="work-title"
-          className="scroll-mt-[calc(var(--bar-h)+0.75rem)]"
-        >
-          <h2 id="work-title" className="sr-only">
-            Work
-          </h2>
-          <CardGrid items={workCards} />
+    <div className="mx-auto max-w-page px-gutter">
+      <Intro />
+      <main id="content" tabIndex={-1} className="outline-none">
+        <section aria-label="Selected work">
+          <Label>Selected work</Label>
+          <TileGrid items={workTiles} />
         </section>
-      </SiteShell>
-    </>
+        <section aria-label="Play" className="mt-section">
+          <Label>Play</Label>
+          <TileGrid items={playTiles} />
+        </section>
+      </main>
+    </div>
   );
 }

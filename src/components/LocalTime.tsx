@@ -20,7 +20,7 @@ export function LocalTime({ city, timeZone }: { city: string; timeZone: string }
   }, [timeZone]);
 
   return (
-    <p className="min-w-[16ch] text-right text-ui-sm text-fg-muted tabular-nums">
+    <p className="min-w-[16ch] text-fg-muted tabular-nums md:text-right">
       {city}
       {time && <span>, {time}</span>}
     </p>

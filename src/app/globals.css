@@ -5,107 +5,104 @@
   =============
   Tailwind v4 reads its theme from CSS. Every variable inside @theme becomes
   both a CSS custom property and a utility class:
-    --color-moss      ->  var(--color-moss), bg-moss, text-moss, border-moss
-    --text-display    ->  text-display (size + line-height + tracking)
-    --container-page  ->  max-w-page
+    --color-tile   ->  var(--color-tile), bg-tile
+    --text-intro   ->  text-intro (size + line-height)
 
   Two tiers:
-    1. Palette: raw colors. Named for what they are.
-    2. Roles: what a color is for. Components use roles only, so a future
-       dark mode or accent swap means editing roles, not components.
+    1. Palette: raw colors, named for what they are.
+    2. Roles: what a color is for. Components use roles only.
 */
 
 @theme {
   /* 1. Palette ---------------------------------------------------------- */
-  --color-paper: #f1ebdd;
-  --color-ink: #2a2620;
-  --color-moss: #5e6b4a;
-  --color-sage: #8a9a7b; /* decorative only: 2.5:1 on paper, fails as text */
-  --color-kraft: #c9b28a; /* decorative only: 1.7:1 on paper */
-  --color-espresso: #3a3128;
-  --color-cream: #f4eee2; /* hero type: 11:1 on espresso */
-  --color-ground: #faf8f3; /* warm off-white page background */
+  --color-white: #ffffff;
+  --color-chalk: #fcfcfb; /* page */
+  --color-stone: #f3f3f1; /* tiles */
+  --color-stone-2: #ebebe8; /* tile hover, pressed pills */
+  --color-ink: #171717;
+  --color-graphite: #6b6b68; /* 5.1:1 on chalk */
+  --color-moss: #5e6b4a; /* the one accent: 5.3:1 on chalk */
+  --color-sage: #8a9a7b; /* decorative only */
+  --color-kraft: #c9b28a; /* decorative only */
 
   /* 2. Roles ------------------------------------------------------------ */
-  --color-surface: var(--color-ground);
+  --color-surface: var(--color-chalk);
+  --color-tile: var(--color-stone);
+  --color-tile-hover: var(--color-stone-2);
+  --color-raised: var(--color-white); /* artifacts floating on tiles */
   --color-fg: var(--color-ink);
-  --color-fg-muted: #6a6155; /* 5.1:1 on paper, passes AA */
-  --color-rule: #e6dfd0; /* hairlines */
-  --color-accent: var(--color-moss); /* 4.8:1 on paper */
+  --color-fg-muted: var(--color-graphite);
+  --color-rule: #e7e7e3;
+  --color-accent: var(--color-moss);
 
   /* Type ---------------------------------------------------------------- */
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-dm-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-accent: var(--font-newsreader-italic), Georgia, serif; /* one italic word */
 
-  /* Scale, mobile first. clamp(min, preferred, max) grows with the viewport
-     so one value covers 375px through 1280px without breakpoints. */
-  /* UI text (sans): nav, cards, sidebar. Small and quiet. */
-  --text-ui: 0.9375rem; /* 15px */
-  --text-ui--line-height: 1.55;
-  --text-ui-sm: 0.8125rem; /* 13px: nav items, clock */
-  --text-ui-sm--line-height: 1.55;
-  --text-label: 0.6875rem; /* 11px: SECTIONS, LINKS */
-  --text-label--line-height: 1.55;
-  --text-label--letter-spacing: 0.06em;
-
-  --text-meta: 0.75rem; /* 12px, mono metadata: CASE 001, 2025 */
+  --text-meta: 0.75rem; /* 12px mono: CASE 001, 5 MIN READ */
   --text-meta--line-height: 1.4;
-  --text-meta--letter-spacing: 0.14em;
-  --text-small: 0.9375rem; /* 15px */
-  --text-small--line-height: 1.5;
-  --text-body: 1.125rem; /* 18px. Newsreader runs small, so body is larger */
-  --text-body--line-height: 1.6;
-  --text-lede: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --text-lede--line-height: 1.4;
-  --text-title: clamp(1.5rem, 1.3rem + 0.9vw, 2rem); /* list titles, h3 */
-  --text-title--line-height: 1.2;
-  --text-heading: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem); /* h2 */
-  --text-heading--line-height: 1.1;
-  --text-display: clamp(2.75rem, 1.9rem + 4vw, 5.5rem); /* name, h1 */
-  --text-display--line-height: 1;
-  --text-display--letter-spacing: -0.02em;
+  --text-meta--letter-spacing: 0.08em;
+  --text-caption: 0.875rem; /* 14px: tile subtitles */
+  --text-caption--line-height: 1.4;
+  --text-ui: 0.9375rem; /* 15px: nav, buttons */
+  --text-ui--line-height: 1.3;
+  --text-title: 1rem; /* 16px: tile titles */
+  --text-title--line-height: 1.4;
+  --text-intro: 1.125rem; /* 18px: the intro paragraph */
+  --text-intro--line-height: 1.45;
+  --text-body: 1.0625rem; /* 17px: case study reading */
+  --text-body--line-height: 1.65;
+  --text-heading: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.02em;
+  --text-display: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-display--line-height: 1.08;
+  --text-display--letter-spacing: -0.03em;
 
   /* Widths -------------------------------------------------------------- */
-  --container-page: 107rem; /* wide cap; ~124px margins on a 1920 screen */
-  --container-measure: 36rem; /* comfortable line length for prose */
+  --container-page: 58rem; /* 928px: two 454px tiles and a 20px gap */
+  --container-measure: 40rem; /* prose */
 
-  /* Radius: the site is mostly square. One small radius for focus rings
-     and preview tiles. */
-  --radius-hair: 2px;
+  /* Radius -------------------------------------------------------------- */
+  --radius-tile: 24px;
+  --radius-artifact: 14px;
 
-  /* Easing. Durations live in :root below. */
+  /* Easing -------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* fast start, long soft landing */
   --ease-soft: cubic-bezier(0.25, 0.6, 0.3, 1);
+
+  /* Shadows: layered, so artifacts feel lifted, not outlined ------------- */
+  --shadow-artifact:
+    0 0 0 1px rgb(23 23 23 / 0.04), 0 1px 2px rgb(23 23 23 / 0.04),
+    0 12px 32px -12px rgb(23 23 23 / 0.14);
+  --shadow-artifact-lift:
+    0 0 0 1px rgb(23 23 23 / 0.05), 0 2px 4px rgb(23 23 23 / 0.04),
+    0 24px 48px -16px rgb(23 23 23 / 0.2);
+  --shadow-pill: 0 0 0 1px rgb(23 23 23 / 0.06), 0 4px 16px -6px rgb(23 23 23 / 0.12);
 }
 
-/* Responsive spacing tokens. Defined as plain variables so they can change
-   at breakpoints, then exposed to Tailwind with @theme inline. */
 :root {
-  --gutter: 1rem; /* 16px side gutter on phones */
-  --bar-h: 4.375rem; /* 70px sticky top bar */
-  --sidebar-w: clamp(15rem, 22vw, 19.5rem); /* 240 to 312px */
-  --col-gap: 2rem; /* sidebar to grid */
-  --section: clamp(4rem, 3rem + 4vw, 7rem); /* space between sections */
+  --gutter: 1rem; /* 16px on phones */
+  --section: clamp(4rem, 3rem + 4vw, 6.5rem);
+  --nav-h: 4.5rem;
 
-  /* Motion. UI: 150 to 250ms. Atmosphere: 400 to 800ms. */
+  /* Motion. UI: 150 to 250ms. Reveals: 400 to 800ms. */
   --dur-fast: 150ms;
   --dur-ui: 200ms;
   --dur-slow: 250ms;
-  --dur-atmos: 800ms;
-
-  /* Grain strength, 3 to 6% per the brief */
-  --grain-opacity: 0.05;
+  --dur-reveal: 700ms;
 }
 
 @media (min-width: 48rem) {
   :root {
-    --gutter: 1.25rem;
+    --gutter: 1.5rem;
   }
 }
 
 @theme inline {
-  --spacing-gutter: var(--gutter); /* px-gutter */
-  --spacing-section: var(--section); /* py-section, mt-section */
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section);
 }
 
 /* Base ---------------------------------------------------------------- */
@@ -116,38 +113,31 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Interface text is sans. Long-form reading (About, case studies) opts
-   into the serif with the .reading class. */
 body {
   font-family: var(--font-sans);
   font-size: var(--text-ui);
-  line-height: var(--text-ui--line-height);
+  line-height: 1.5;
   letter-spacing: -0.01em;
-  font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* The one italic word. Uses the separately loaded italic file; until it
-   arrives, the browser slants the roman so the emphasis still reads. */
+/* The one italic word. A separate, non-preloaded file; until it arrives
+   the browser slants the sans so the emphasis still reads. */
 em {
-  font-family: var(--font-newsreader-italic), var(--font-serif);
+  font-family: var(--font-accent);
   font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 ::selection {
-  background: var(--color-kraft);
-  color: var(--color-ink);
+  background: rgb(94 107 74 / 0.18);
 }
 
-/* One focus style everywhere: visible on paper and on the dark hero. */
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
-  border-radius: var(--radius-hair);
-}
-
-.on-dark :focus-visible {
-  outline-color: var(--color-cream);
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -156,23 +146,6 @@ em {
   }
 }
 
-.reading {
-  font-family: var(--font-serif);
-  font-size: var(--text-body);
-  line-height: var(--text-body--line-height);
-  letter-spacing: normal;
-}
-
-/* Small uppercase group labels: SECTIONS, LINKS */
-@utility label {
-  font-size: var(--text-label);
-  line-height: var(--text-label--line-height);
-  letter-spacing: var(--text-label--letter-spacing);
-  font-weight: 500;
-  text-transform: uppercase;
-}
-
-/* Mono metadata: CASE 001, 2025, 5 MIN READ */
 @utility meta {
   font-family: var(--font-mono);
   font-size: var(--text-meta);
@@ -182,134 +155,69 @@ em {
   font-variant-numeric: tabular-nums;
 }
 
-/* Atmosphere (hero only) -------------------------------------------------
-   Layers, bottom to top:
-     .atmos         espresso base color (also what contrast checkers read)
-     .atmos__light  soft radial glows, fades in like film developing, then
-                    drifts very slowly
-     .atmos__scrim  darkens the bottom-left where the type sits
-     .atmos__grain  faint noise
-*/
-
-.atmos {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  background-color: var(--color-espresso);
+/* Long-form reading on case studies and About */
+.reading {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  letter-spacing: -0.005em;
 }
 
-.atmos__light {
-  position: absolute;
-  inset: -15%;
-  z-index: -3;
-  background:
-    radial-gradient(
-      ellipse 45% 40% at 78% 22%,
-      rgb(201 178 138 / 0.55),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 45% at 18% 35%,
-      rgb(138 154 123 / 0.35),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 70% 50% at 55% 105%,
-      rgb(94 107 74 / 0.7),
-      transparent 70%
-    );
-}
+/* Motion ---------------------------------------------------------------- */
 
-.atmos__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: linear-gradient(
-    to top,
-    rgb(42 38 32 / 0.85) 0%,
-    rgb(42 38 32 / 0.35) 45%,
-    transparent 75%
-  );
-}
-
-.atmos__grain {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-
-/* Light variant: the threshold. Pale paper with sage, kraft, and moss
-   light, and a diagonal bright band like sun through leaves. */
-.atmos--light {
-  background-color: #efe8d8;
-}
-
-.atmos--light .atmos__light {
-  background:
-    linear-gradient(
-      155deg,
-      transparent 30%,
-      rgb(255 253 246 / 0.8) 45%,
-      transparent 60%
-    ),
-    radial-gradient(
-      ellipse 45% 40% at 12% 18%,
-      rgb(138 154 123 / 0.85),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 40% 35% at 62% 78%,
-      rgb(201 178 138 / 0.7),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 60% at 105% 105%,
-      rgb(94 107 74 / 0.95),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 35% 35% at 92% 12%,
-      rgb(138 154 123 / 0.6),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 30% 40% at 0% 90%,
-      rgb(94 107 74 / 0.45),
-      transparent 70%
-    );
-}
-
-.atmos--light .atmos__grain {
-  mix-blend-mode: multiply;
-  opacity: calc(var(--grain-opacity) * 1.2);
-}
-
+/* 1. Intro: lines rise in one after another on load. --i sets the order.
+   Opacity never starts at 0 so the text still counts as painted for
+   performance metrics on the very first frame. */
 @media (prefers-reduced-motion: no-preference) {
-  .atmos__light {
-    animation:
-      atmos-develop var(--dur-atmos) var(--ease-soft) both,
-      atmos-drift 32s ease-in-out var(--dur-atmos) infinite alternate;
+  .rise {
+    animation: rise var(--dur-reveal) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
   }
 }
 
-@keyframes atmos-develop {
+@keyframes rise {
   from {
+    opacity: 0.001;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+/* 2. Scroll reveal. RevealObserver first marks everything already on
+   screen as "in", then adds .js-reveal. So without JavaScript nothing is
+   ever hidden, and nothing on screen flashes when the script starts. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
     opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-reveal) var(--ease-out),
+      transform var(--dur-reveal) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
   }
-  to {
+
+  .js-reveal [data-reveal="in"] {
     opacity: 1;
+    transform: none;
   }
 }
 
-@keyframes atmos-drift {
+/* 3. Reading progress on case studies: a CSS scroll-driven animation.
+   Browsers without support simply show no bar. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .read-progress {
+      transform-origin: left;
+      animation: read-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes read-progress {
   from {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: scaleX(0);
   }
   to {
-    transform: translate3d(-4%, 3%, 0) scale(1.06);
+    transform: scaleX(1);
   }
 }

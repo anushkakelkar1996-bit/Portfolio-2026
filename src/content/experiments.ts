@@ -6,7 +6,8 @@ export const experiments: Experiment[] = [
     years: "[YYYY]",
     tagline: "[REPLACE: short description]",
     tone: "sage",
-    ratio: "1 / 1",
+    shape: "square",
+    artifact: "panel",
     tags: ["[REPLACE: tag]"],
   },
   {
@@ -14,7 +15,8 @@ export const experiments: Experiment[] = [
     years: "[YYYY]",
     tagline: "[REPLACE: short description]",
     tone: "kraft",
-    ratio: "4 / 5",
+    shape: "square",
+    artifact: "desktop",
     tags: ["[REPLACE: tag]"],
   },
 ];

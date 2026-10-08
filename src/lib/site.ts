@@ -8,7 +8,10 @@ export const site = {
   // Draft from the brief. Underscores mark the one italic word.
   positioning:
     "I take systems people don't trust, like money, health, and AI, and make them _legible_ enough to act on.",
-  // Top-bar clock. [REPLACE: your city and its IANA time zone]
+  currently: "[REPLACE: Currently designing X at Y.]",
+  // [REPLACE: your public contact email]
+  email: "hello@example.com",
+  // Footer clock. [REPLACE: your city and its IANA time zone]
   city: "Seattle",
   timeZone: "America/Los_Angeles",
   description:
@@ -18,23 +21,14 @@ export const site = {
 export type NavLink = {
   label: string;
   href: string;
-  external?: boolean;
 };
 
-// Numbering is generated from order, so reordering never breaks it.
-export const sections: NavLink[] = [
-  { label: "Work", href: "/#work" },
-  { label: "Play", href: "/play" },
-  { label: "About", href: "/about" },
-];
-
+// Footer links. All leave the site.
 export const links: NavLink[] = [
-  // [REPLACE: your public contact email]
-  { label: "Email", href: "mailto:hello@example.com", external: true },
   // [REPLACE: your LinkedIn URL]
-  { label: "LinkedIn", href: "https://www.linkedin.com/", external: true },
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
   // [REPLACE: link to your resume PDF]
-  { label: "Resume", href: "/resume.pdf", external: true },
+  { label: "Resume", href: "/resume.pdf" },
 ];
 
 // Set once in next.config.ts when the site is built.

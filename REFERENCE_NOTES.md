@@ -183,3 +183,43 @@ Everything visual inside that structure is changed:
 | Ant character standing on the sidebar hairline | Five poppy silhouettes (my case study marker) on the hairline | Mine, and ties the sidebar to the case studies |
 | Photo rail of 280px squares drifting on a 60s loop | Static grid of squares, 8px gap, mono captions | Calmer, no motion needed |
 | Chat persona | None in Phase 1 | Out of scope |
+
+---
+
+# Reference notes: jaimec.co (phase 2, white direction)
+
+Observed on 2026-10-08 at 1280 x 800 with `getComputedStyle` and a live
+hover. Built in Framer (19 `data-framer-appear` elements drive the
+entrance motion; hover states are Framer variants, so exact timings are
+**[unverified]**).
+
+## What I measured
+
+| Thing | Value |
+| --- | --- |
+| Page background | `#FAFAFA` |
+| Tile background | `#F2F2F2` (80% opacity), radius 20px |
+| Grid | Centered 912px column, two 444px square tiles, 24px gap; some 210px half tiles and a 444 x 210 wide tile |
+| Floating artifacts | White cards, radius 8 to 24px, shadow `0 0 0 6px rgb(255 255 255 / .75)` plus `0 0 50px -10px rgb(0 0 0 / .1)` |
+| Type | Geist throughout. Name and intro 18px; tile titles 16px; tile subtitles 14px in `#5C5C5C`; nav 15px weight 500 |
+| Text color | `#141414` |
+| Nav | Small centered pill: Home, About |
+| Intro actions | Two pills: "Email me", "About" |
+| Hover | The artifact grows slightly and its annotation callouts disappear; a round arrow button sits bottom-left |
+| Extras | Yellow rotated sticky note for Contact, a lanyard ID card, inline company logos in the intro |
+
+## What I deliberately changed
+
+| Reference | Mine | Why |
+| --- | --- | --- |
+| Geist | DM Sans, plus Newsreader italic for one word per headline | Not his face; the italic word is my signature |
+| `#FAFAFA` page, `#F2F2F2` tiles | `#FCFCFB` chalk, `#F3F3F1` stone (warmer) | Warm whites, my palette |
+| Blue links `#006AD4` | Moss `#5E6B4A` as the only accent | My palette |
+| 20px tile radius, 24px gap, 912px column | 24px radius, 20px gap, 928px column | Different proportions |
+| White 6px ring plus 50px glow on artifacts | 1px hairline plus two-layer drop shadow that deepens on hover | Reads as lifted rather than outlined |
+| Hover: artifact grows, callouts vanish | Hover: cursor-following light, artifact lifts, callouts drift outward, arrow turns from up-right to right | My own set of details |
+| Real product screenshots | Placeholder wireframe artifacts (desktop, phone, panel) | Until my real images exist |
+| Nav: Home, About | Ak mark plus a pill with a sliding highlight: Work, Play, About; progressive blur behind it | Detail, and Play needs a home |
+| "Email me" is a mailto link | Copies the address and morphs to "Copied" with a self-drawing check | Micro-interaction |
+| Sticky note, lanyard, company logos | None | His signatures |
+| Case studies | My six-part template, poppy progress pill, CSS reading-progress line | Mine |

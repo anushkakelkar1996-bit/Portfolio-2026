@@ -47,12 +47,18 @@ export function CaseProgress({ steps, tailId }: { steps: Step[]; tailId: string 
         ? "Complete"
         : `${String(active + 1).padStart(2, "0")} ${steps[active].label}`;
 
+  const visible = active >= 0;
+
+  // A floating pill at the bottom of the screen. Fades up once reading
+  // starts; each silhouette jumps to its section.
   return (
     <nav
       aria-label="Case study progress"
-      className="sticky top-(--bar-h) z-10 border-y border-rule bg-surface"
+      className={`fixed bottom-5 left-1/2 z-20 -translate-x-1/2 transition-[opacity,translate] duration-500 ease-out motion-reduce:transition-none ${
+        visible ? "" : "pointer-events-none translate-y-3 opacity-0"
+      }`}
     >
-      <div className="mx-auto flex max-w-page items-center gap-4 px-gutter py-1.5">
+      <div className="flex items-center gap-2 rounded-full bg-raised/90 py-1 pr-4 pl-1.5 shadow-(--shadow-pill) backdrop-blur-md">
         <ol className="flex">
           {steps.map((step, i) => {
             const state = i === active ? "current" : i < active ? "done" : "todo";
@@ -60,13 +66,14 @@ export function CaseProgress({ steps, tailId }: { steps: Step[]; tailId: string 
               <li key={step.id}>
                 <a
                   href={`#${step.id}`}
+                  tabIndex={visible ? undefined : -1}
                   aria-current={state === "current" ? "step" : undefined}
-                  className={`block px-1.5 py-1 transition-colors duration-(--dur-ui) hover:text-accent ${
+                  className={`block rounded-full px-1.5 py-1 transition-[color,translate] duration-(--dur-ui) hover:-translate-y-0.5 hover:text-accent motion-reduce:transition-none ${
                     state === "current"
                       ? "text-accent"
                       : state === "done"
                         ? "text-sage"
-                        : "text-kraft"
+                        : "text-fg/20"
                   }`}
                 >
                   <LifecycleIcon stage={i} />
@@ -78,7 +85,7 @@ export function CaseProgress({ steps, tailId }: { steps: Step[]; tailId: string 
             );
           })}
         </ol>
-        <p className="meta text-fg-muted">{label}</p>
+        <p className="meta min-w-[11ch] text-fg-muted">{label}</p>
       </div>
     </nav>
   );

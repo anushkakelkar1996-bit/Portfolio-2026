@@ -1,25 +1,20 @@
 import type { Metadata } from "next";
-import { CardGrid } from "@/components/CardGrid";
-import { SiteShell } from "@/components/SiteShell";
-import { TopBar } from "@/components/TopBar";
-import { playCards } from "@/lib/cards";
+import { TileGrid } from "@/components/Tile";
+import { playTiles } from "@/lib/tiles";
 
 export const metadata: Metadata = { title: "Play" };
 
-// Same shell as Home, no threshold. AI side projects and experiments.
 export default function Play() {
   return (
-    <>
-      <TopBar />
-      <SiteShell current="/play">
-        <h1 className="mb-3.5 font-serif text-[1.75rem] leading-tight">Play</h1>
-        <p className="mb-6 max-w-[46em] text-fg-muted">
+    <main id="content" tabIndex={-1} className="mx-auto max-w-page px-gutter outline-none">
+      <header className="max-w-[33rem] pt-16 pb-14 md:pt-24">
+        <h1 className="rise text-intro text-fg">Play</h1>
+        <p className="rise mt-5 text-intro text-fg-muted" style={{ "--i": 1 } as React.CSSProperties}>
           [REPLACE: one line framing your AI side projects.]
         </p>
-        {/* Keeps the heading outline h1 > h2 > h3 for screen readers */}
-        <h2 className="sr-only">Experiments</h2>
-        <CardGrid items={playCards} />
-      </SiteShell>
-    </>
+      </header>
+      <h2 className="sr-only">Experiments</h2>
+      <TileGrid items={playTiles} />
+    </main>
   );
 }

@@ -5,7 +5,7 @@ export function Monogram({ className = "font-light" }: { className?: string }) {
     <span
       aria-hidden="true"
       className={`inline-block italic leading-none tracking-[-0.04em] ${className}`}
-      style={{ fontFamily: "var(--font-newsreader-italic), var(--font-serif)" }}
+      style={{ fontFamily: "var(--font-accent)" }}
     >
       Ak
     </span>

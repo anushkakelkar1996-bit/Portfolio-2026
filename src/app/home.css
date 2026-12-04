@@ -213,6 +213,62 @@
 .home .crow .cmeta { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
 .home .cbody p { margin: 8px 0 0; color: var(--ink-2); max-width: 62ch; }
 
+/* the lead case study: story and numbers left, product right */
+.home .card.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.home .card.lead .media { border-radius: 0; aspect-ratio: auto; min-height: 100%; }
+.home .sbody { display: flex; flex-direction: column; gap: 22px; padding: 32px 32px 30px; }
+.home .sid { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink-3); font-size: 14px; }
+.home .slogo { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.home .lead h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+.home .lead .story { margin: 10px 0 0; color: var(--ink-2); max-width: 40ch; }
+.home .stats { display: flex; gap: 36px; margin: 0; }
+.home .stats div { display: flex; flex-direction: column-reverse; }
+.home .stats dd { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.home .stats dt { color: var(--ink-3); font-size: 13.5px; white-space: nowrap; }
+.home .more { margin-top: auto; display: inline-flex; gap: 6px; align-items: center; font-size: 15px; color: var(--ink); }
+.home .more .arr { transition: transform 0.25s ease; }
+.home .card:hover .more .arr { transform: translateX(3px); }
+
+/* the lead card's reel: product screens in a window, auto-advancing */
+.home .reel .stage { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; padding: 36px 32px 22px; }
+.home .card:hover .reel .stage { transform: none; }
+.home .win { width: min(100%, 420px); border-radius: 14px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 22px 40px -26px rgba(20, 19, 17, 0.45); }
+.home .wbar { display: flex; gap: 5px; padding: 10px 12px; border-bottom: 1px solid #f0eeea; }
+.home .wbar i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.home .wscreens { position: relative; aspect-ratio: 16 / 11; }
+.home .wscreen { position: absolute; inset: 0; opacity: 0; transform: translateY(10px) scale(0.985); transition: opacity 0.5s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.home .wscreen.on { opacity: 1; transform: none; }
+.home .wscreen img, .home .wscreen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home .rprog { display: flex; gap: 6px; width: min(100%, 420px); pointer-events: auto; position: relative; z-index: 3; }
+.home .rprog button { flex: 1; height: 14px; padding: 5px 0; border: 0; background: none; cursor: var(--cursor-marble-hover, pointer); }
+.home .rprog span { display: block; height: 3px; border-radius: 2px; background: rgba(20, 19, 17, 0.12); overflow: hidden; position: relative; }
+.home .rprog span::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: 0.55; transform: scaleX(0); transform-origin: left; }
+.home .rprog .done span::after, .home .rprog .on span::after { transform: scaleX(1); }
+.home .rprog .run span::after { animation: reel-fill var(--hold) linear both; }
+@keyframes reel-fill { from { transform: scaleX(0); } }
+.home .rcap { margin: 0; font-size: 13px; color: var(--ink-2); }
+
+/* placeholder sketches inside the reel */
+.home .sk { height: 100%; padding: 18px 20px; display: flex; flex-direction: column; gap: 9px; font-size: 12.5px; color: var(--ink); }
+.home .skh { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.home .skh b { font-weight: 500; font-size: 14px; }
+.home .skh .spark { width: 20px; height: 20px; border-radius: 6px; background: #e1e9f8; color: var(--sky-ink); display: grid; place-items: center; font-size: 11px; }
+.home .skm { color: var(--ink-3); font-size: 12px; }
+.home .skh .skm { margin-left: auto; }
+.home .sklines { display: grid; gap: 9px; }
+.home .sklines i { height: 9px; border-radius: 5px; background: linear-gradient(90deg, #eef1f6 0%, #dfe7f4 50%, #eef1f6 100%); background-size: 200% 100%; animation: sk-shimmer 1.6s linear infinite; }
+@keyframes sk-shimmer { to { background-position: -200% 0; } }
+.home .skchips { display: flex; gap: 6px; margin-top: auto; }
+.home .skchips span { font-size: 11px; color: var(--ink-2); padding: 4px 9px; border-radius: 999px; background: var(--surface); }
+.home .skrow { display: flex; justify-content: space-between; padding: 6px 8px; margin: 0 -8px; border-radius: 7px; }
+.home .skrow.flag { background: #fdf3e3; box-shadow: inset 0 0 0 1px #f3dcb3; }
+.home .sknote { margin-top: auto; font-size: 11.5px; color: var(--ink-2); background: #f3f6fc; border-radius: 8px; padding: 8px 10px; }
+.home .skc { align-items: center; justify-content: center; gap: 6px; text-align: center; }
+.home .skbig { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; }
+.home .skbtn { margin-top: 10px; font-size: 12px; color: #fff; background: var(--ink); padding: 8px 16px; border-radius: 999px; }
+.home .skok { width: 40px; height: 40px; border-radius: 50%; background: #e3eedc; color: var(--moss); display: grid; place-items: center; margin-bottom: 4px; }
+.home .skok svg { width: 20px; height: 20px; }
+
 /* projects */
 .home .lab { margin-top: 120px; }
 .home .labg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
@@ -309,11 +365,17 @@
   .home .cases, .home .labg, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }
+  .home .card.lead { grid-template-columns: minmax(0, 1fr); }
+  .home .card.lead .media { order: -1; aspect-ratio: auto; min-height: 0; }
+  .home .reel .stage { padding: 24px 18px 16px; }
+  .home .sbody { padding: 20px 20px 24px; gap: 18px; }
+  .home .lead h3 { font-size: 21px; }
   .home .gfm { grid-template-columns: minmax(0, 1fr); }
   .home .gfm .ph { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home .marble .fl { animation: none; }
-  .home .card .stage, .home .marble { transition: none; }
+  .home .card .stage, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
+  .home .sklines i { animation: none; }
 }

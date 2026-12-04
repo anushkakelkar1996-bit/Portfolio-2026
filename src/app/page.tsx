@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Media } from "@/components/home/Mockups";
+import { Reel } from "@/components/home/Reel";
 import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
-import { education, jobs, offClock, projects, work, type ProjectCard, type WorkCard } from "@/content/home";
+import { education, jobs, offClock, projects, tints, work, type ProjectCard, type WorkCard } from "@/content/home";
 import "./home.css";
 
 // Homepage: a pinned sidebar on the left; work, projects and about on the
@@ -96,6 +97,7 @@ export default function Home() {
 }
 
 function Case({ card }: { card: WorkCard }) {
+  if (card.split) return <SplitCase card={card} split={card.split} />;
   return (
     <article className={`card${card.wide ? " wide" : ""}`} id={card.id}>
       <Media mock={card.mock} ratio={card.wide ? "16 / 8" : "4 / 3"} />
@@ -106,6 +108,42 @@ function Case({ card }: { card: WorkCard }) {
         </div>
         <p>{card.description}</p>
       </div>
+    </article>
+  );
+}
+
+function SplitCase({ card, split }: { card: WorkCard; split: NonNullable<WorkCard["split"]> }) {
+  const logo = jobs.find((j) => j.company === card.title)?.logo;
+  return (
+    <article className="card wide lead" id={card.id}>
+      <div className="sbody">
+        <p className="sid">
+          {logo && (
+            <span className="slogo" style={{ background: logo.bg, color: logo.fg }} aria-hidden="true">
+              {card.title[0]}
+            </span>
+          )}
+          {card.title} · {split.role} · {split.year}
+        </p>
+        <div>
+          <h3>{card.href ? <Link href={card.href} className="stretch">{split.headline}</Link> : split.headline}</h3>
+          <p className="story">{split.story}</p>
+        </div>
+        <dl className="stats">
+          {split.stats.map((s) => (
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        {card.href && (
+          <span className="more" aria-hidden="true">
+            Read case study <span className="arr">→</span>
+          </span>
+        )}
+      </div>
+      {split.reel ? <Reel screens={split.reel} bg={tints[card.mock]} /> : <Media mock={card.mock} ratio="4 / 3.4" />}
     </article>
   );
 }

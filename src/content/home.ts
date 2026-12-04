@@ -16,8 +16,8 @@ export const jobs: Job[] = [
     company: "Housecall Pro",
     role: "Product designer",
     years: "2025 – now",
-    short: "AI tools for small businesses",
-    long: "AI tools for small businesses in the trades.",
+    short: "AI pricing and payments",
+    long: "AI pricing and payments: drafting what a job costs, then getting it paid.",
     logo: { bg: "#e1e9f8", fg: "var(--sky-ink)" },
     anchor: "housecall",
   },
@@ -61,6 +61,11 @@ export const tints: Record<Mock, string> = {
   dig: "#faf5e2",
 };
 
+// One screen in a case study reel. Set `src` to an image or a short muted
+// video in public/ (for example /work/hcp/draft.mp4); without it a
+// placeholder sketch shows.
+export type ReelScreen = { label: string; src?: string; hold?: number };
+
 export type WorkCard = {
   mock: Mock;
   id?: string;
@@ -69,6 +74,15 @@ export type WorkCard = {
   description: string;
   href?: string;
   wide?: boolean;
+  // The lead card is a split: story and numbers left, product right.
+  split?: {
+    role: string;
+    year: string;
+    headline: string;
+    story: string;
+    stats: { value: string; label: string }[];
+    reel?: ReelScreen[];
+  };
 };
 
 export const work: WorkCard[] = [
@@ -76,10 +90,28 @@ export const work: WorkCard[] = [
     mock: "hcp",
     id: "housecall",
     title: "Housecall Pro",
-    meta: "AI · Field service",
-    description: "An AI estimate a plumber can check in five seconds.",
+    meta: "AI · Fintech",
+    description: "An AI-drafted price you can check in five seconds.",
     href: "/work/housecall-pro",
     wide: true,
+    split: {
+      role: "Product designer",
+      year: "2025",
+      headline: "AI pricing people can trust",
+      story: "Nobody trusted auto-filled prices. Flagging what's unusual, not hiding it, made people check and send.",
+      // [REPLACE: real numbers]
+      stats: [
+        { value: "[X]%", label: "sent unedited" },
+        { value: "[X] s", label: "to review" },
+      ],
+      // [REPLACE: real screens, with src]
+      reel: [
+        { label: "AI drafts the price" },
+        { label: "Unusual lines get flagged" },
+        { label: "Sent for approval" },
+        { label: "Paid" },
+      ],
+    },
   },
   {
     mock: "gfm",
@@ -92,8 +124,8 @@ export const work: WorkCard[] = [
   {
     mock: "pay",
     title: "Housecall Pro",
-    meta: "Payments · Field service",
-    description: "Getting paid before leaving the driveway.",
+    meta: "Fintech · Payments",
+    description: "Getting paid the moment the job is done.",
   },
 ];
 

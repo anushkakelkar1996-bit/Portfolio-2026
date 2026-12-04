@@ -5,40 +5,13 @@ import { jobs } from "@/content/home";
 import { links, site } from "@/lib/site";
 import { Bloom } from "./Bloom";
 
-const TABS = [
-  { id: "work", label: "Work" },
-  { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
-] as const;
-
-type TabId = (typeof TABS)[number]["id"];
-
-// The pinned left column: section tabs, the marbles, name and bio, the
-// experience sentence with hover cards, and contact chips at the bottom.
+// The pinned left column: the marbles, name and bio, the experience
+// sentence with hover cards, and contact chips at the bottom.
 export function Sidebar() {
-  const [active, setActive] = useState<TabId>("work");
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // The tab follows whichever section sits in the middle of the screen.
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id as TabId)),
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
-    TABS.forEach((t) => {
-      const el = document.getElementById(t.id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
-
   useEffect(() => () => clearTimeout(toastTimer.current), []);
-
-  const go = (id: TabId) => {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  };
 
   const say = (msg: string) => {
     setToast(msg);
@@ -61,20 +34,6 @@ export function Sidebar() {
   return (
     <aside className="side">
       <div>
-        <nav className="tabs" aria-label="Sections">
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={active === t.id ? "on" : undefined}
-              aria-current={active === t.id ? "true" : undefined}
-              onClick={() => go(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </nav>
-
         <div className="ix">
           <Bloom />
           <p className="who">

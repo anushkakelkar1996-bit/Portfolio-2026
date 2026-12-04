@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Media } from "@/components/home/Mockups";
+import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
 import { education, jobs, offClock, projects, work, type ProjectCard, type WorkCard } from "@/content/home";
 import "./home.css";
@@ -18,6 +19,7 @@ export default function Home() {
         <Sidebar />
 
         <main id="content" tabIndex={-1} className="main">
+          <SectionTabs />
           <section id="work" aria-label="Work">
             <div className="cases">
               {work.map((c, i) => (
@@ -87,10 +89,6 @@ export default function Home() {
             </div>
           </section>
 
-          <footer className="foot">
-            <div className="seam" aria-hidden="true" />
-            <p>It is now safe to close this tab.</p>
-          </footer>
         </main>
       </div>
     </div>

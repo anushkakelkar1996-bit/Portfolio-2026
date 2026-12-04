@@ -53,22 +53,7 @@
   padding: 40px 48px 40px max(40px, env(safe-area-inset-left, 0px));
 }
 
-.home .tabs { display: flex; gap: 2px; margin-left: -4px; }
-.home .tabs button {
-  height: 40px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--ink-3);
-  font-size: 16px;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-.home .tabs button:hover { color: var(--ink); }
-.home .tabs button.on { background: var(--surface-2); color: var(--ink); }
-
-.home .ix { margin-top: 24px; display: grid; gap: 20px; font-size: 17px; line-height: 1.6; }
+.home .ix { margin-top: 64px; display: grid; gap: 20px; font-size: 17px; line-height: 1.6; }
 .home .ix p { margin: 0; }
 .home .who b { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 6px; }
 .home .who .soft { display: block; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
@@ -119,7 +104,7 @@
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-marble-hover, pointer);
   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
 .home .chip .ico { width: 15px; height: 15px; color: var(--ink-3); transition: color 0.2s; }
@@ -186,7 +171,24 @@
 @keyframes bloom-turn { to { transform: rotate(360deg); } }
 
 /* ---------- main column ---------- */
-.home .main { min-width: 0; padding-top: 104px; outline: none; }
+.home .main { min-width: 0; padding-top: 40px; outline: none; }
+
+/* section tabs, pinned top right; a frosted pill once cards scroll under */
+.home .topnav { position: sticky; top: 16px; z-index: 20; display: flex; justify-content: flex-end; margin: 0 0 20px; pointer-events: none; }
+.home .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
+.home .tabs button {
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-3);
+  font-size: 15px;
+  cursor: var(--cursor-marble-hover, pointer);
+  transition: background-color 0.2s, color 0.2s;
+}
+.home .tabs button:hover { color: var(--ink); }
+.home .tabs button.on { background: var(--surface-2); color: var(--ink); }
 .home section { scroll-margin-top: 24px; }
 .home .sec-title { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; letter-spacing: -0.01em; margin: 0 0 28px; }
 
@@ -227,7 +229,7 @@
 .home .pcard .media { margin-top: 18px; border-radius: 14px; }
 
 /* about */
-.home .about { margin-top: 120px; }
+.home .about { margin-top: 120px; padding-bottom: 120px; }
 .home .aboutg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .home .alabel { color: var(--ink-3); font-size: 14px; margin: 0 0 6px; }
 .home .xp { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -241,9 +243,6 @@
 .home .ed span { color: var(--ink-2); }
 .home .ed .yr { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
 
-.home .foot { padding-bottom: 40px; }
-.home .seam { height: 2px; margin: 120px 0 18px; background: repeating-linear-gradient(90deg, var(--moss) 0 6px, transparent 6px 11px); opacity: 0.7; }
-.home .foot p { margin: 0; color: var(--ink-3); font-size: 13px; }
 
 /* ---------- mockups ---------- */
 .home .media { position: relative; aspect-ratio: var(--ar); background: var(--bg); overflow: hidden; display: grid; place-items: center; }
@@ -255,11 +254,14 @@
 .home .mk .row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #f0eeea; }
 .home .mk .row:last-child { border-bottom: 0; }
 .home .mk .row.tot { font-weight: 500; }
-.home .mk button { border: 0; cursor: pointer; border-radius: 999px; font-size: 12px; padding: 6px 12px; background: var(--surface-2); color: var(--ink-2); transition: background-color 0.2s, color 0.2s; }
+.home .mk button { border: 0; cursor: var(--cursor-marble-hover, pointer); border-radius: 999px; font-size: 12px; padding: 6px 12px; background: var(--surface-2); color: var(--ink-2); transition: background-color 0.2s, color 0.2s; }
 .home .mk button.on { background: var(--ink); color: #fff; }
 .home .mchips { display: flex; gap: 6px; }
 
 .home .gfm { width: min(560px, 86%); display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; }
+/* in a half-width card the fundraiser drops its photo so it fits */
+.home .card:not(.wide) .gfm { width: min(300px, 80%); grid-template-columns: minmax(0, 1fr); }
+.home .card:not(.wide) .gfm .ph { display: none; }
 .home .gfm .ph { background: linear-gradient(160deg, #cfe3c6, #8fbf86); position: relative; min-height: 220px; }
 .home .gfm .ph::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 0; height: 58%; border-radius: 60% 60% 0 0; background: #f2f7ef; opacity: 0.55; }
 .home .gfm .bd { padding: 18px; display: grid; gap: 10px; align-content: start; }
@@ -301,7 +303,9 @@
 @media (max-width: 960px) {
   .home .shell { grid-template-columns: minmax(0, 1fr); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
   .home .side { position: static; height: auto; padding: 28px 0 8px; }
-  .home .main { padding-top: 24px; }
+  .home .main { padding-top: 16px; }
+  .home .ix { margin-top: 0; }
+  .home .topnav { justify-content: flex-start; }
   .home .cases, .home .labg, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }

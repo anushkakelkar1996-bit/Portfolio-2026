@@ -73,21 +73,21 @@ export type WorkCard = {
 
 export const work: WorkCard[] = [
   {
-    mock: "gfm",
-    id: "gofundme",
-    title: "GoFundMe",
-    meta: "Fintech",
-    description: "Showing donors exactly where their money goes, so giving feels safe again.",
-    href: "/work/gofundme",
-    wide: true,
-  },
-  {
     mock: "hcp",
     id: "housecall",
     title: "Housecall Pro",
     meta: "AI · Field service",
     description: "An AI estimate a plumber can check in five seconds.",
     href: "/work/housecall-pro",
+    wide: true,
+  },
+  {
+    mock: "gfm",
+    id: "gofundme",
+    title: "GoFundMe",
+    meta: "Fintech",
+    description: "Showing donors exactly where their money goes, so giving feels safe again.",
+    href: "/work/gofundme",
   },
   {
     mock: "pay",

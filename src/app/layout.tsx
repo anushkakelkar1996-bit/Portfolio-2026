@@ -1,21 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Newsreader } from "next/font/google";
-import { Nav } from "@/components/Nav";
+import { Courier_Prime, DM_Mono, Homemade_Apple, Instrument_Serif, Inter, Newsreader } from "next/font/google";
 import { RevealObserver } from "@/components/RevealObserver";
-import { SiteFooter } from "@/components/SiteFooter";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// DM Sans: the voice of the whole site. Modern and quiet, with slightly
-// softer curves than the usual neo-grotesks.
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+// Inter: the voice of the whole site. Regular weight, clean and quiet.
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-// DM Mono: small metadata (CASE 001, 5 MIN READ). Same family as DM Sans,
-// so the two read as one system.
+// DM Mono: small metadata on case studies (CASE 001, 5 MIN READ).
 const dmMono = DM_Mono({
   variable: "--font-dm-mono",
   subsets: ["latin"],
@@ -23,12 +20,36 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
-// Newsreader italic: only for the one italic word per headline and the Ak
-// mark. Loads on its own without a preload; the page never waits for it.
+// Newsreader italic: the one italic word per case study headline.
 const newsreaderItalic = Newsreader({
   variable: "--font-newsreader-italic",
   subsets: ["latin"],
   style: "italic",
+  display: "swap",
+  preload: false,
+});
+
+// Section titles on the homepage and the Margin mockup.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+
+// Only inside two mockups: the margin note and the Digest receipt.
+const homemadeApple = Homemade_Apple({
+  variable: "--font-homemade-apple",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  preload: false,
+});
+const courierPrime = Courier_Prime({
+  variable: "--font-courier-prime",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
   preload: false,
 });
@@ -42,15 +63,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcfcfb",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const fonts = [inter, dmMono, newsreaderItalic, instrumentSerif, homemadeApple, courierPrime]
+    .map((f) => f.variable)
+    .join(" ");
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${dmMono.variable} ${newsreaderItalic.variable}`}
-    >
+    <html lang="en" className={fonts}>
       <body className="flex min-h-svh flex-col bg-surface text-fg">
         <a
           href="#content"
@@ -58,9 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <Nav />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        {children}
         <RevealObserver />
       </body>
     </html>

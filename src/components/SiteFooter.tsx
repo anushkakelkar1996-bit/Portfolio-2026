@@ -1,5 +1,4 @@
 import { lastUpdated, links, site } from "@/lib/site";
-import { LocalTime } from "./LocalTime";
 
 const stamp = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
@@ -31,7 +30,6 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <LocalTime city={site.city} timeZone={site.timeZone} />
         </div>
       </div>
     </footer>

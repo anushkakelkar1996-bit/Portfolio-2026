@@ -36,7 +36,7 @@
   --color-accent: var(--color-moss);
 
   /* Type ---------------------------------------------------------------- */
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-dm-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-accent: var(--font-newsreader-italic), Georgia, serif; /* one italic word */
 

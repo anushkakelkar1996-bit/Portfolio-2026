@@ -2,22 +2,23 @@
 
 import { useEffect, useState } from "react";
 
-const TABS = [
+type Tab = { id: string; label: string };
+
+const HOME_TABS: Tab[] = [
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
-] as const;
+];
 
-type TabId = (typeof TABS)[number]["id"];
-
-// Work / Projects / About, pinned to the top right of the main column.
-// The highlight follows whichever section sits in the middle of the screen.
-export function SectionTabs() {
-  const [active, setActive] = useState<TabId>("work");
+// Section tabs pinned to the top right (Work / Projects / About on the
+// homepage). The highlight follows whichever section sits mid-screen.
+export function SectionTabs({ tabs = HOME_TABS, lead }: { tabs?: Tab[]; lead?: React.ReactNode }) {
+  const TABS = tabs;
+  const [active, setActive] = useState<string>(tabs[0].id);
 
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id as TabId)),
+      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id)),
       { rootMargin: "-35% 0px -55% 0px" },
     );
     TABS.forEach((t) => {
@@ -25,15 +26,16 @@ export function SectionTabs() {
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [TABS]);
 
-  const go = (id: TabId) => {
+  const go = (id: string) => {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
 
   return (
-    <div className="topnav">
+    <div className={`topnav${lead ? " has-lead" : ""}`}>
+      {lead}
       <nav className="tabs" aria-label="Sections">
         {TABS.map((t) => (
           <button

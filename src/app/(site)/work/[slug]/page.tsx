@@ -10,7 +10,8 @@ import { caseStudies, getCaseStudy } from "@/content/work";
 
 // Build one static page per case study. Any other slug is a 404.
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  // GoFundMe has its own page at /work/gofundme.
+  return caseStudies.filter((c) => c.slug !== "gofundme").map((c) => ({ slug: c.slug }));
 }
 export const dynamicParams = false;
 

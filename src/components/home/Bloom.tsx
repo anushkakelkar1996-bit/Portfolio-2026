@@ -55,9 +55,34 @@ const BLOOMS: { bg: string; petals: Petal[]; extra: React.ReactNode }[] = [
   },
 ];
 
-function Marble({ index }: { index: number }) {
+// Case study pages repaint the marbles in that project's colors. Each tone
+// maps the default flower colors to new ones, keeping the same shapes.
+export type BloomTone = "gofundme";
+
+const TONES: Record<BloomTone, { swap: Record<string, string>; center: string[] }> = {
+  gofundme: {
+    swap: {
+      // marble 1: moss and sage
+      "#f1e3d3": "#e6efe0", "#e58fae": "#9cc28f", "#d8607c": "#2f7a3e", "#f2b8c6": "#c9dfbf", "#fbeee4": "#f4f8f1",
+      // marble 2: mint and GoFundMe green
+      "#f3e6d8": "#eef4ea", "#f8d9c6": "#d3e6ca", "#f2b49c": "#7fbf8f", "#fdeee2": "#f7faf4", "#e9927f": "#02a95c",
+      // marble 3: the lavender of the monthly prompt
+      "#f1dde4": "#f3eefb", "#b9577f": "#8f78c4", "#d27ea3": "#b7a3e0", "#e3a6c3": "#d6c9f0", "#f1cfdf": "#ece5f8",
+    },
+    center: ["#1f5a2c", "#e0a33b", "#5a4a8a"],
+  },
+};
+
+function Marble({ index, tone }: { index: number; tone?: BloomTone }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const b = BLOOMS[index];
+  const base = BLOOMS[index];
+  const t = tone ? TONES[tone] : null;
+  const paint = (c: string) => (t ? (t.swap[c] ?? c) : c);
+  const b = {
+    bg: paint(base.bg),
+    petals: base.petals.map(([x, y, r, sc, c, o]) => [x, y, r, sc, paint(c), o] as Petal),
+    extra: t ? <circle cx="51" cy="52" r="4" fill={t.center[index]} opacity=".6" /> : base.extra,
+  };
   const id = `bloom-paint-${index}`;
 
   const onMove = (e: React.PointerEvent) => {
@@ -95,11 +120,11 @@ function Marble({ index }: { index: number }) {
   );
 }
 
-export function Bloom() {
+export function Bloom({ tone }: { tone?: BloomTone }) {
   return (
     <div className="bloom" aria-hidden="true">
       {BLOOMS.map((_, i) => (
-        <Marble key={i} index={i} />
+        <Marble key={i} index={i} tone={tone} />
       ))}
     </div>
   );

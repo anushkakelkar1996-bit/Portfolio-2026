@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { jobs } from "@/content/home";
 import { links, site } from "@/lib/site";
-import { Bloom } from "./Bloom";
+import { Bloom, type BloomTone } from "./Bloom";
 
 // The pinned left column: the marbles, name and bio, the experience
 // sentence with hover cards, and contact chips at the bottom.
-export function Sidebar() {
+export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -35,7 +35,7 @@ export function Sidebar() {
     <aside className="side">
       <div>
         <div className="ix">
-          <Bloom />
+          <Bloom tone={tone} />
           <p className="who">
             <b>{site.name}</b>
             <span className="soft">{site.bio}</span>
@@ -94,7 +94,7 @@ function Job({ job, right }: { job: (typeof jobs)[number]; right?: boolean }) {
   );
   const cls = `hv${right ? " r" : ""}`;
   return job.anchor ? (
-    <a className={cls} href={`#${job.anchor}`}>
+    <a className={cls} href={`/#${job.anchor}`}>
       {job.company}
       {card}
     </a>

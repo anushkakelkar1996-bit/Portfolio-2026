@@ -6,11 +6,11 @@ export const site = {
   shortName: "Ak",
   role: "Product designer",
   // The line under your name in the sidebar.
-  bio: "Product designer with 6 years in AI, consumer fintech and health tech.",
+  bio: "Product designer with 7 years across consumer fintech, health tech and AI-powered experiences.",
   // [REPLACE: your public contact email]
   email: "hello@example.com",
   description:
-    "Product designer with 6 years in AI, consumer fintech and health tech.",
+    "Product designer with 7 years across consumer fintech, health tech and AI-powered experiences.",
 };
 
 export type NavLink = {

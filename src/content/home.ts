@@ -104,13 +104,6 @@ export const work: WorkCard[] = [
         { value: "[X]%", label: "sent unedited" },
         { value: "[X] s", label: "to review" },
       ],
-      // [REPLACE: real screens, with src]
-      reel: [
-        { label: "AI drafts the price" },
-        { label: "Unusual lines get flagged" },
-        { label: "Sent for approval" },
-        { label: "Paid" },
-      ],
     },
   },
   {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Media } from "@/components/home/Mockups";
+import { HcpCover } from "@/components/home/HcpCover";
 import { Reel } from "@/components/home/Reel";
 import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
@@ -143,7 +144,9 @@ function SplitCase({ card, split }: { card: WorkCard; split: NonNullable<WorkCar
           </span>
         )}
       </div>
-      {split.reel ? <Reel screens={split.reel} bg={tints[card.mock]} /> : <Media mock={card.mock} ratio="4 / 3.4" />}
+      {card.mock === "hcp" ? (
+        <HcpCover bg={tints[card.mock]} />
+      ) : split.reel ? <Reel screens={split.reel} bg={tints[card.mock]} /> : <Media mock={card.mock} ratio="4 / 3.4" />}
     </article>
   );
 }

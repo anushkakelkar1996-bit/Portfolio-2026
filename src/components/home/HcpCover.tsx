@@ -4,19 +4,14 @@ import { useEffect, useRef, useState } from "react";
 
 // The Housecall Pro cover: one coded estimate screen that plays the story.
 // The AI drafts the price line by line, flags the unusual line, the owner
-// trims it, sends it for approval, and it gets paid. Plays only on screen;
-// with reduced motion it shows the flagged state and the steps are clickable.
+// trims it, sends it for approval, and it gets paid. As the lead it plays
+// whenever it's on screen; with reduced motion it rests on the flagged state.
 
 const TICK = 850; // ms per beat
 const BEATS = 16;
 
-// Each step starts on a beat; the caption and progress bar follow it.
-const STEPS = [
-  { label: "AI drafts the price", at: 0 },
-  { label: "Unusual lines get flagged", at: 6 },
-  { label: "Sent for approval", at: 10 },
-  { label: "Paid", at: 13 },
-];
+// Beats: 0-4 AI drafts the rows, 6-8 the labor line is flagged and trimmed,
+// 10-12 sent for approval, 13-15 paid.
 
 const money = (n: number) => "$" + n.toLocaleString("en-US");
 
@@ -39,13 +34,6 @@ export function HcpCover({ bg }: { bg: string }) {
     return () => clearTimeout(t);
   }, [playing, beat]);
 
-  const step = STEPS.reduce((s, x, n) => (beat >= x.at ? n : s), 0);
-  const go = (n: number) => (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setBeat(STEPS[n].at);
-  };
-
   const shown = Math.min(4, Math.max(0, beat)); // rows drafted so far
   const drafting = beat < 5;
   const flagged = beat >= 6 && beat < 9;
@@ -65,7 +53,7 @@ export function HcpCover({ bg }: { bg: string }) {
   const total = rows.slice(0, shown).reduce((s, r) => s + r[1], 0);
 
   return (
-    <div ref={ref} className="media reel hc" style={{ "--bg": bg } as React.CSSProperties}>
+    <div ref={ref} className="media hc" style={{ "--bg": bg } as React.CSSProperties}>
       <div className="stage">
         <div className="win" aria-hidden="true">
           <div className="wbar">
@@ -135,24 +123,6 @@ export function HcpCover({ bg }: { bg: string }) {
           </div>
         </div>
 
-        <div className="rprog" role="tablist" aria-label="Product story">
-          {STEPS.map((s, n) => (
-            <button
-              key={s.label}
-              type="button"
-              role="tab"
-              aria-selected={n === step}
-              aria-label={s.label}
-              className={n === step ? "on" : n < step ? "done" : undefined}
-              onClick={go(n)}
-            >
-              <span />
-            </button>
-          ))}
-        </div>
-        <p className="rcap" aria-live="polite">
-          {STEPS[step].label}
-        </p>
       </div>
     </div>
   );

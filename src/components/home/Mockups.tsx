@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Phone } from "@/components/gofundme/Phone";
 import { tints, type Mock } from "@/content/home";
 
 // Small live mockups inside the work and project cards. Their buttons sit
@@ -12,38 +13,12 @@ const stop = (e: React.MouseEvent) => {
   e.stopPropagation();
 };
 
+// The GoFundMe cover is the coded checkout from the case study, built from
+// the shipped screens: tap an amount, and the monthly prompt slides in.
 function GoFundMe() {
-  const [picked, setPicked] = useState<number | null>(null);
-  const give = picked ?? 50;
-  const raised = 4180 + (picked ?? 0);
   return (
-    <div className="mk gfm">
-      <div className="ph" />
-      <div className="bd">
-        <span className="k">Fundraiser</span>
-        <h4>Help the Ortiz family rebuild</h4>
-        <div className="prog">
-          <i style={{ width: `${picked === null ? 70 : Math.min(100, raised / 60)}%` }} />
-        </div>
-        <span className="k">{money(raised)} raised of $6,000</span>
-        <div className="mchips">
-          {[25, 50, 100].map((a) => (
-            <button key={a} type="button" className={give === a ? "on" : undefined} onClick={(e) => (stop(e), setPicked(a))}>
-              ${a}
-            </button>
-          ))}
-        </div>
-        <div className="split">
-          <div className="row">
-            <span>You give</span>
-            <span>{money(give)}</span>
-          </div>
-          <div className="row">
-            <span>They get</span>
-            <b>{money(give)}</b>
-          </div>
-        </div>
-      </div>
+    <div className="gfm-cover">
+      <Phone screen="checkout" />
     </div>
   );
 }

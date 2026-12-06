@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Courier_Prime, DM_Mono, Homemade_Apple, Instrument_Serif, Inter, Newsreader } from "next/font/google";
+import { Courier_Prime, DM_Mono, Homemade_Apple, Inter, Newsreader } from "next/font/google";
+import { Booted } from "@/components/Booted";
 import { RevealObserver } from "@/components/RevealObserver";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -29,13 +30,13 @@ const newsreaderItalic = Newsreader({
   preload: false,
 });
 
-// Section titles on the homepage and the Margin mockup.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+// Newsreader Display: section titles and case study headings. Its optical
+// size follows the font size, so big headings get the display cut.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["opsz"],
   display: "swap",
-  preload: false,
 });
 
 // Only inside two mockups: the margin note and the Digest receipt.
@@ -67,7 +68,7 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  const fonts = [inter, dmMono, newsreaderItalic, instrumentSerif, homemadeApple, courierPrime]
+  const fonts = [inter, dmMono, newsreaderItalic, newsreader, homemadeApple, courierPrime]
     .map((f) => f.variable)
     .join(" ");
   return (
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         {children}
         <RevealObserver />
+        <Booted />
       </body>
     </html>
   );

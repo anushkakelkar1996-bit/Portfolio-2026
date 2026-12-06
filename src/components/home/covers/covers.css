@@ -1,0 +1,72 @@
+/* Work covers: phone stage, Therapize screens, and the pair card layout. */
+
+/* ---------- phone stage ---------- */
+.home .pcov { --s: 0.68; }
+.home .pcov .stage { justify-content: center; }
+.home .pcov-ph { width: calc(300px * var(--s)); height: calc(620px * var(--s)); flex: none; }
+.home .pcov-ph > .gp { transform: scale(var(--s)); transform-origin: top left; }
+.home .pcov-bar { display: flex; flex-direction: column; align-items: center; gap: 14px; width: min(100%, 300px); }
+
+/* ---------- Therapize screens ---------- */
+.tz { --tz: #2e6b4f; --tz-bg: #e2f0e8; }
+.tz .gp-sc { background: #f8fbf9; }
+.tz-hd { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 0 4px; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; color: var(--tz); }
+.tz-mark { width: 14px; height: 14px; border-radius: 50% 50% 50% 4px; background: var(--tz); }
+.tz-pane { position: absolute; inset: 86px 16px 16px; display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateX(18px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); pointer-events: none; }
+.tz-pane.in { opacity: 1; transform: none; }
+.tz-pane.done { align-items: center; justify-content: center; text-align: center; gap: 8px; padding-bottom: 60px; }
+.tz-h { font-size: 19px; font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.tz-k { font-size: 12.5px; color: #6f6a62; }
+.tz-k.soft { max-width: 200px; color: #8f8b83; }
+.tz-chips, .tz-times { display: flex; flex-wrap: wrap; gap: 6px; }
+.tz-chip { padding: 6px 11px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #dbe6df; font-size: 12.5px; color: #4b4842; transition: background-color 0.25s, color 0.25s, box-shadow 0.25s; }
+.tz-chip.on { background: var(--tz); color: #fff; box-shadow: none; }
+.tz-cta { margin-top: auto; padding: 12px; border-radius: 14px; background: #141311; color: #fff; text-align: center; font-size: 13.5px; font-weight: 500; transition: transform 0.2s; }
+.tz-cta.press { transform: scale(0.96); }
+.tz-card { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e3ece6, 0 1px 2px rgba(20, 50, 35, 0.04); transition: transform 0.2s, box-shadow 0.25s; }
+.tz-pane.in .tz-card { animation: tz-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
+.tz-card.press { transform: scale(0.97); box-shadow: 0 0 0 1.5px var(--tz); }
+.tz-card.big { padding: 14px; }
+@keyframes tz-up { from { opacity: 0; transform: translateY(10px); } }
+.tz-av { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 500; }
+.tz-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tz-who b { font-size: 14px; font-weight: 500; }
+.tz-who small { font-size: 11.5px; color: #6f6a62; }
+.tz-who .tz-next { color: var(--tz); }
+.tz-check { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--tz-bg); color: var(--tz); }
+.tz-check svg { width: 26px; height: 26px; }
+
+/* ---------- the pair: same build as the lead ----------
+   The tint fills the card, the label and headline sit at the top, and the
+   phone rises from the bottom edge, cropped by it. */
+.home .card.half { height: 560px; }
+.home .card.half > .media { position: absolute; inset: 0; margin: 0; border-radius: inherit; aspect-ratio: auto; display: block; }
+.home .card.half .stage { position: absolute; top: 168px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
+.home .card.half .sbody { position: absolute; inset: 0 0 auto; z-index: 3; gap: 20px; padding: 32px 32px 0; pointer-events: none; }
+.home .card.half .sbody a { pointer-events: auto; }
+.home .card.half h3 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+.home .card.half .ext { background: rgba(255, 255, 255, 0.7); border-color: transparent; }
+.home .card.half:hover .ext { background: #fff; }
+
+@media (max-width: 960px) {
+  .home .card.half { height: 520px; }
+  .home .card.half .sbody { padding: 24px 22px 0; }
+  .home .card.half .stage { top: 150px; }
+}
+
+/* ---------- Housecall Pro funding: the @Money panel ---------- */
+.home .fc { width: 300px; min-height: 440px; display: flex; flex-direction: column; gap: 9px; padding: 16px 16px 18px; border-radius: 14px 14px 0 0; background: #fff; box-shadow: 0 1px 2px rgba(15, 26, 51, 0.06), 0 12px 32px -12px rgba(15, 26, 51, 0.18); color: #15181d; font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+.home .fc-hd { display: flex; flex-direction: column; padding-bottom: 8px; border-bottom: 1px solid #edf0f5; }
+.home .fc-hd b { font-size: 14px; font-weight: 600; }
+.home .fc-hd small { color: #0057ff; font-size: 11px; }
+.home .fc-who { display: flex; align-items: center; gap: 7px; font-weight: 600; }
+.home .fc-av { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #3f8f5a; color: #fff; font-size: 11px; }
+.home .fc-say { margin: 0; color: #2b3140; }
+.home .fc-opt { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border-radius: 8px; box-shadow: inset 0 0 0 1px #e0e0e0; opacity: 0; transform: translateY(6px); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.home .fc-opt.first { box-shadow: inset 0 0 0 1.5px #0057ff; }
+.home .fc-opt.in { opacity: 1; transform: none; }
+.home .fc-row { display: flex; justify-content: space-between; gap: 8px; }
+.home .fc-row b { font-weight: 600; }
+.home .fc-opt small { color: #6b7487; font-size: 11px; }
+.home .fc-sug { align-self: flex-end; padding: 7px 12px; border-radius: 16px; background: #f1f8fe; color: #0057ff; font-size: 12px; font-weight: 500; opacity: 0; transition: opacity 0.35s ease; }
+.home .fc-sug.in { opacity: 1; }

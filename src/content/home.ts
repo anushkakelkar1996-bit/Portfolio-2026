@@ -7,7 +7,8 @@ export type Job = {
   years: string;
   short: string; // one line for the sidebar hover card
   long: string; // the fuller line in About
-  logo: { bg: string; fg: string };
+  // img: the company's real mark. Without one, the first letter shows.
+  logo: { bg: string; fg: string; img?: string };
   anchor?: string; // id of the work card this job links to
 };
 
@@ -18,7 +19,7 @@ export const jobs: Job[] = [
     years: "2025 – now",
     short: "AI pricing and payments",
     long: "AI pricing and payments: drafting what a job costs, then getting it paid.",
-    logo: { bg: "#e1e9f8", fg: "var(--sky-ink)" },
+    logo: { bg: "#fff", fg: "var(--sky-ink)", img: "/logos/housecall-pro.png" },
     anchor: "housecall",
   },
   {
@@ -28,7 +29,7 @@ export const jobs: Job[] = [
     short: "Consumer fundraising and giving",
     // [REPLACE: a fuller line about your GoFundMe work]
     long: "Consumer fundraising and giving.",
-    logo: { bg: "#e3eedc", fg: "var(--moss)" },
+    logo: { bg: "#02a95c", fg: "#fff", img: "/work/gofundme/sun.png" },
     anchor: "gofundme",
   },
   {
@@ -37,7 +38,8 @@ export const jobs: Job[] = [
     years: "2020 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
-    logo: { bg: "#fbe5ee", fg: "var(--rose-ink)" },
+    logo: { bg: "#e2f0e8", fg: "#2e6b4f" },
+    anchor: "therapize",
   },
   {
     company: "Dasra",
@@ -66,59 +68,72 @@ export const tints: Record<Mock, string> = {
 // placeholder sketch shows.
 export type ReelScreen = { label: string; src?: string; hold?: number };
 
+// Every work card has the same parts in the same order: logo line, outcome
+// headline, story, numbers, and a coded product cover with step bars. The
+// first card is the full-width lead; the rest sit side by side.
+export type Cover = "hcp" | "fund" | "gfm" | "tz";
+
 export type WorkCard = {
-  mock: Mock;
-  id?: string;
-  title: string;
-  meta: string;
-  description: string;
+  cover: Cover;
+  id: string;
+  company: string; // matches a job in `jobs`, for the logo chip
+  role: string;
+  year: string;
+  headline: string;
+  story: string;
+  stats: { value: string; label: string }[]; // kept for the case pages; not shown on the cards
   href?: string;
-  wide?: boolean;
-  // The lead card is a split: story and numbers left, product right.
-  split?: {
-    role: string;
-    year: string;
-    headline: string;
-    story: string;
-    stats: { value: string; label: string }[];
-    reel?: ReelScreen[];
-  };
+};
+
+// Tints behind each cover.
+export const coverTints: Record<Cover, string> = {
+  hcp: "linear-gradient(160deg,#eef3fb,#d9e5f7)",
+  fund: "linear-gradient(160deg,#edf2fb,#d6e2f7)",
+  gfm: "linear-gradient(160deg,#f2f7ef,#dcead6)",
+  tz: "linear-gradient(160deg,#eef6f2,#cfe6dc)",
 };
 
 export const work: WorkCard[] = [
   {
-    mock: "hcp",
-    id: "housecall",
-    title: "Housecall Pro",
-    meta: "AI · Fintech",
-    description: "An AI-drafted price you can check in five seconds.",
-    href: "/work/housecall-pro",
-    wide: true,
-    split: {
-      role: "Product designer",
-      year: "2025",
-      headline: "AI pricing people can trust",
-      story: "Nobody trusted auto-filled prices. Flagging what's unusual, not hiding it, made people check and send.",
-      // [REPLACE: real numbers]
-      stats: [
-        { value: "[X]%", label: "sent unedited" },
-        { value: "[X] s", label: "to review" },
-      ],
-    },
+    cover: "fund",
+    id: "hcp-funding",
+    company: "Housecall Pro",
+    role: "Lead product designer",
+    year: "2025",
+    headline: "Designing AI you can trust with business financing",
+    story: "Pros couldn't tell which financing offer cost less. One page now compares every offer in dollars, with HCP AI to explain them.",
+    stats: [],
+    href: "/work/hcp-funding",
   },
   {
-    mock: "gfm",
+    cover: "gfm",
     id: "gofundme",
-    title: "GoFundMe",
-    meta: "Fintech",
-    description: "Showing donors exactly where their money goes, so giving feels safe again.",
+    company: "GoFundMe",
+    role: "Product designer, contract",
+    year: "2024",
+    headline: "Making monthly giving make sense",
+    story: "Fewer than 12% of donors gave monthly. The redesign explains it right where people choose.",
+    stats: [
+      { value: "18%", label: "increase in retention" },
+      { value: "60%", label: "more Monthly toggle clicks" },
+    ],
     href: "/work/gofundme",
   },
   {
-    mock: "pay",
-    title: "Housecall Pro",
-    meta: "Fintech · Payments",
-    description: "Getting paid the moment the job is done.",
+    cover: "tz",
+    id: "therapize",
+    company: "Therapize",
+    role: "Co-founder, lead designer",
+    year: "2020 – 2023",
+    // [REPLACE: draft headline and story until the Therapize case is written]
+    headline: "Therapy that gets where you're from",
+    story: "A mental health marketplace for South Asians, designed as co-founder.",
+    stats: [
+      { value: "~65K", label: "people" },
+      { value: "40", label: "countries" },
+    ],
+    // [REPLACE: build this page; until then the link 404s]
+    href: "/work/therapize",
   },
 ];
 
@@ -162,4 +177,19 @@ export const education = {
 export const offClock = [
   { title: "Painting and pottery", note: "Gouache, and a lot of wobbly bowls" },
   { title: "The Digest", note: "A monthly list of everything I loved" },
+];
+
+// The photo reel in About. Eight frames read clockwise from the top.
+// [REPLACE: drop your photos in public/about/ and set src on each frame.
+// Until then each frame shows its tint.]
+export type ReelFrame = { src?: string; alt: string; tint: string };
+export const reel: ReelFrame[] = [
+  { alt: "", tint: "linear-gradient(160deg, #a3b37f, #6f8a52)" },
+  { alt: "", tint: "linear-gradient(160deg, #bfe1da, #2f8a8a)" },
+  { alt: "", tint: "linear-gradient(160deg, #dcecef, #6aa7bf)" },
+  { alt: "", tint: "linear-gradient(160deg, #a9d0dc, #3f7fa0)" },
+  { alt: "", tint: "linear-gradient(160deg, #8ea36d, #bfe1da)" },
+  { alt: "", tint: "linear-gradient(160deg, #eef7f4, #6fb5ad)" },
+  { alt: "", tint: "linear-gradient(160deg, #a9d0dc, #a3b37f)" },
+  { alt: "", tint: "linear-gradient(160deg, #a3b37f, #3f7fa0)" },
 ];

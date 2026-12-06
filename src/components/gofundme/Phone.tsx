@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./phone.css";
 
 // A coded phone showing GoFundMe screens. "checkout" and "organizer" loop
-// through a short interaction; "before" is the V1 checkout, still.
+// through a short interaction; "before" is the original checkout, still.
 
 type Screen = "checkout" | "organizer" | "before";
 
@@ -19,10 +20,12 @@ function useTick(on: boolean) {
   return t;
 }
 
-export function Phone({ screen }: { screen: Screen }) {
-  const t = useTick(screen !== "before");
+// Pass `beat` to drive it from outside (the landing cover does, so its step
+// bars stay in sync); otherwise it runs its own loop.
+export function Phone({ screen, beat }: { screen: Screen; beat?: number }) {
+  const t = useTick(screen !== "before" && beat === undefined);
   // Before the first tick (and with reduced motion) show the settled state.
-  const p = t === 0 ? 3 : t % 6;
+  const p = beat ?? (t === 0 ? 3 : t % 6);
   const picked = p >= 1 && p <= 4;
   const tap = p === 1;
   const prompt = p >= 2 && p <= 4;
@@ -37,7 +40,8 @@ export function Phone({ screen }: { screen: Screen }) {
         </div>
         <div className="gp-hd">
           <span className="gp-back">‹</span>
-          <b className="gp-logo">gofundme</b>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="gp-logo" src="/work/gofundme/logo.png" alt="" width={472} height={162} />
           <span className="gp-u">Sign in</span>
         </div>
 

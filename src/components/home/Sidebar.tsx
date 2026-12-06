@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { jobs } from "@/content/home";
 import { links, site } from "@/lib/site";
@@ -94,10 +95,10 @@ function Job({ job, right }: { job: (typeof jobs)[number]; right?: boolean }) {
   );
   const cls = `hv${right ? " r" : ""}`;
   return job.anchor ? (
-    <a className={cls} href={`/#${job.anchor}`}>
+    <Link className={cls} href={`/#${job.anchor}`}>
       {job.company}
       {card}
-    </a>
+    </Link>
   ) : (
     <span className={cls} tabIndex={0}>
       {job.company}

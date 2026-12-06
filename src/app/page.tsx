@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Media } from "@/components/home/Mockups";
 import { HcpCover } from "@/components/home/HcpCover";
-import { Reel } from "@/components/home/Reel";
+import { FundCover } from "@/components/home/covers/FundCover";
+import { GfmCover } from "@/components/home/covers/GfmCover";
+import { TzCover } from "@/components/home/covers/TzCover";
+import { Intro } from "@/components/home/Intro";
+import { PhotoReel } from "@/components/home/PhotoReel";
 import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
-import { education, jobs, offClock, projects, tints, work, type ProjectCard, type WorkCard } from "@/content/home";
+import { coverTints, education, jobs, offClock, projects, work, type Cover, type ProjectCard, type WorkCard } from "@/content/home";
 import "./home.css";
 
 // Homepage: a pinned sidebar on the left; work, projects and about on the
@@ -17,6 +21,7 @@ export default function Home() {
 
   return (
     <div className="home">
+      <Intro />
       <div className="shell">
         <Sidebar />
 
@@ -24,9 +29,7 @@ export default function Home() {
           <SectionTabs />
           <section id="work" aria-label="Work">
             <div className="cases">
-              {work.map((c, i) => (
-                <Case key={i} card={c} />
-              ))}
+              {work.map((c, i) => (i === 0 ? <Lead key={c.id} card={c} /> : <Half key={c.id} card={c} />))}
             </div>
           </section>
 
@@ -58,7 +61,7 @@ export default function Home() {
                 {jobs.map((j) => (
                   <div key={j.company} className="xp">
                     <span className="logo" style={{ background: j.logo.bg, color: j.logo.fg }} aria-hidden="true">
-                      {j.company[0]}
+                      {j.logo.img ? <img src={j.logo.img} alt="" /> : j.company[0]}
                     </span>
                     <b>{j.company}</b>
                     <span className="yr">{j.years}</span>
@@ -87,6 +90,7 @@ export default function Home() {
                     </div>
                   </div>
                 ))}
+                <PhotoReel />
               </div>
             </div>
           </section>
@@ -97,56 +101,66 @@ export default function Home() {
   );
 }
 
-function Case({ card }: { card: WorkCard }) {
-  if (card.split) return <SplitCase card={card} split={card.split} />;
+const COVERS: Record<Cover, (props: { bg: string }) => React.ReactNode> = {
+  hcp: HcpCover,
+  fund: FundCover,
+  gfm: GfmCover,
+  tz: TzCover,
+};
+
+// The parts every work card shares, in order: logo line with the open arrow,
+// then the headline. The whole card is the link.
+function CaseHead({ card, story }: { card: WorkCard; story?: boolean }) {
+  const logo = jobs.find((j) => j.company === card.company)?.logo;
   return (
-    <article className={`card${card.wide ? " wide" : ""}`} id={card.id}>
-      <Media mock={card.mock} ratio={card.wide ? "16 / 8" : "4 / 3"} />
-      <div className="cbody">
-        <div className="crow">
-          <h3>{card.href ? <Link href={card.href} className="stretch">{card.title}</Link> : card.title}</h3>
-          <span className="cmeta">{card.meta}</span>
-        </div>
-        <p>{card.description}</p>
+    <>
+      <div className="sid">
+        {logo && (
+          <span className="slogo" style={{ background: logo.bg, color: logo.fg }} aria-hidden="true">
+            {logo.img ? <img src={logo.img} alt="" /> : card.company[0]}
+          </span>
+        )}
+        <span>
+          {card.company} · {card.year}
+        </span>
+        {card.href && (
+          <span className="ext" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 3h7v7M13 3 4 12" />
+            </svg>
+          </span>
+        )}
       </div>
+      <div>
+        <h3>{card.href ? <Link href={card.href} className="stretch">{card.headline}</Link> : card.headline}</h3>
+        {story && <p className="story">{card.story}</p>}
+      </div>
+    </>
+  );
+}
+
+// The lead: full width, story left, product right.
+function Lead({ card }: { card: WorkCard }) {
+  const Cover = COVERS[card.cover];
+  return (
+    <article className="card wide lead" id={card.id}>
+      <div className="sbody">
+        <CaseHead card={card} story />
+      </div>
+      <Cover bg={coverTints[card.cover]} />
     </article>
   );
 }
 
-function SplitCase({ card, split }: { card: WorkCard; split: NonNullable<WorkCard["split"]> }) {
-  const logo = jobs.find((j) => j.company === card.title)?.logo;
+// The pair: product on top, the same parts below.
+function Half({ card }: { card: WorkCard }) {
+  const Cover = COVERS[card.cover];
   return (
-    <article className="card wide lead" id={card.id}>
+    <article className="card half" id={card.id}>
+      <Cover bg={coverTints[card.cover]} />
       <div className="sbody">
-        <p className="sid">
-          {logo && (
-            <span className="slogo" style={{ background: logo.bg, color: logo.fg }} aria-hidden="true">
-              {card.title[0]}
-            </span>
-          )}
-          {card.title} · {split.role} · {split.year}
-        </p>
-        <div>
-          <h3>{card.href ? <Link href={card.href} className="stretch">{split.headline}</Link> : split.headline}</h3>
-          <p className="story">{split.story}</p>
-        </div>
-        <dl className="stats">
-          {split.stats.map((s) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd>{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-        {card.href && (
-          <span className="more" aria-hidden="true">
-            Read case study <span className="arr">→</span>
-          </span>
-        )}
+        <CaseHead card={card} />
       </div>
-      {card.mock === "hcp" ? (
-        <HcpCover bg={tints[card.mock]} />
-      ) : split.reel ? <Reel screens={split.reel} bg={tints[card.mock]} /> : <Media mock={card.mock} ratio="4 / 3.4" />}
     </article>
   );
 }

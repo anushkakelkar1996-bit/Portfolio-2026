@@ -5,7 +5,7 @@ import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
 import "../../home.css";
 import "./case.css";
-import { Phone } from "./Phone";
+import { Phone } from "@/components/gofundme/Phone";
 
 export const metadata: Metadata = {
   title: "GoFundMe: monthly donations",
@@ -46,19 +46,34 @@ const GOALS = [
   "Educate more users to donate monthly, and increase organizers’ confidence",
 ];
 
+// Each quote carries the theme it pointed to, so the research reads as findings.
 const VOICES = [
   {
-    who: "Donors said",
+    who: "Donors",
+    tone: "sand",
     quotes: [
-      "How does this monthly giving thing work? It asks me if I want to donate $300 one time or monthly, and I can’t afford to spend so much monthly!",
-      "I was curious about this feature, had so many questions, but didn’t find any answers on the page.",
+      {
+        q: "How does this monthly giving thing work? It asks me if I want to donate $300 one time or monthly, and I can’t afford to spend so much monthly!",
+        theme: "Monthly felt like a big commitment",
+      },
+      {
+        q: "I was curious about this feature, had so many questions, but didn’t find any answers on the page.",
+        theme: "Questions with nowhere to go",
+      },
     ],
   },
   {
-    who: "Organizers said",
+    who: "Organizers",
+    tone: "mint",
     quotes: [
-      "I am uncomfortable asking users to donate through the feature because it’s confusing to separate one time donations & monthly ones on my dashboard.",
-      "What if next month, I don’t need monthly donations? I don’t want to just take their money.",
+      {
+        q: "I am uncomfortable asking users to donate through the feature because it’s confusing to separate one time donations & monthly ones on my dashboard.",
+        theme: "Hard to tell gifts apart",
+      },
+      {
+        q: "What if next month, I don’t need monthly donations? I don’t want to just take their money.",
+        theme: "No way to switch it off",
+      },
     ],
   },
 ];
@@ -207,7 +222,8 @@ export default function GoFundMeCase() {
             <div className="cs-hero-top">
               <span className="cs-chip">
                 <span className="cs-chip-g" aria-hidden="true">
-                  G
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/work/gofundme/sun.png" alt="" width={22} height={22} />
                 </span>
                 GoFundMe · Recurring donations · 2024
               </span>
@@ -375,12 +391,15 @@ export default function GoFundMeCase() {
                 </div>
               ))}
             </div>
-            <div className="cs-twin">
+            <div className="cs-voices">
               {VOICES.map((v) => (
-                <div key={v.who} className="cs-voice">
-                  <span className="cs-cap">{v.who}</span>
-                  {v.quotes.map((q) => (
-                    <blockquote key={q}>&ldquo;{q}&rdquo;</blockquote>
+                <div key={v.who} className={`cs-voice ${v.tone}`}>
+                  <span className="cs-cap">{v.who} said</span>
+                  {v.quotes.map(({ q, theme }) => (
+                    <figure key={q}>
+                      <blockquote>{q}</blockquote>
+                      <figcaption>{theme}</figcaption>
+                    </figure>
                   ))}
                 </div>
               ))}

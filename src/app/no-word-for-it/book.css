@@ -1,0 +1,804 @@
+/*
+  No Word For It
+  A book of fifty words. Off-white room, an oversized title behind a book,
+  pages that bend as they turn, and a dark pill bar to read with.
+*/
+
+.nw {
+  /* Same palette as the illustrations: cream, navy ink, periwinkle, orange. */
+  --room: #f3ecdd;
+  --paper: #fbf7ee;
+  --ink: #1d2448;
+  --pencil: #5d6386;
+  --cover: #8d9ee6;
+  --sun: #f0813a;
+  --cream: #f6efe0;
+  --ease-turn: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--room);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.nw::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The title sits behind the book, cropped by it. */
+.nw-giant {
+  position: absolute;
+  /* The full cap height sits on screen; the book overlaps only the feet. */
+  top: max(14px, 2.2vh);
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(56px, min(12.6vw, 24vh), 230px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.nw-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: clamp(40px, 9vh, 110px);
+  padding-bottom: 70px;
+  perspective: 2200px;
+}
+
+.nw-book {
+  position: relative;
+  transition-property: transform;
+  transition-timing-function: var(--ease-turn);
+  transform-style: preserve-3d;
+}
+
+/* One soft shadow under whatever is open. */
+.nw-shadow {
+  position: absolute;
+  inset: 4% 2% -2%;
+  background: rgb(29 36 72 / 0.3);
+  filter: blur(36px);
+  border-radius: 12px;
+  transform: translateZ(-1px);
+  transition: left 1000ms var(--ease-turn);
+  pointer-events: none;
+}
+.nw-book.is-closed .nw-shadow {
+  left: calc(50% + 2%);
+}
+
+.nw-slot {
+  position: absolute;
+  top: 0;
+  width: var(--P);
+  height: 100%;
+  cursor: pointer;
+}
+.nw-left {
+  left: 0;
+}
+.nw-right {
+  left: var(--P);
+}
+.nw-single .nw-right {
+  left: 0;
+}
+
+.nw-cast {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 30% 70% at 50% 50%, rgb(20 18 14 / 0.35), transparent 70%);
+}
+.nw-single .nw-cast {
+  background: linear-gradient(90deg, rgb(20 18 14 / 0.3), transparent 60%);
+}
+
+/* A turning leaf: strips nested inside each other so each one bends a little
+   further than the last. */
+.nw-leaf {
+  position: absolute;
+  top: 0;
+  left: var(--P);
+  width: var(--P);
+  height: 100%;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.nw-single .nw-leaf {
+  left: 0;
+}
+.nw-strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.nw-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.nw-back {
+  transform: rotateY(180deg);
+}
+.nw-face-in {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  /* Motion blur while the leaf is in the air; set per frame on .nw-leaf. */
+  filter: blur(var(--mb, 0px));
+}
+/* The page the leaf lands on comes into focus, like a camera pulling focus. */
+.nw-slot.is-landing .nw-page > * {
+  animation: nw-focus 520ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)) both;
+}
+@keyframes nw-focus {
+  from {
+    filter: blur(6px);
+    opacity: 0.5;
+  }
+}
+.nw-shade {
+  position: absolute;
+  inset: 0;
+  background: #14120e;
+  opacity: 0;
+  pointer-events: none;
+}
+.nw-page-bg {
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}
+
+/* Pages ---------------------------------------------------------------- */
+.nw-page {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--paper);
+  overflow: hidden;
+}
+/* The gutter: pages darken softly toward the spine. */
+.nw-left .nw-page::before,
+.nw-right .nw-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14%;
+  pointer-events: none;
+  z-index: 2;
+}
+.nw-left .nw-page::before {
+  right: 0;
+  background: linear-gradient(270deg, rgb(40 32 20 / 0.12), transparent);
+}
+.nw-right .nw-page::before {
+  left: 0;
+  background: linear-gradient(90deg, rgb(40 32 20 / 0.1), transparent);
+}
+.nw-single .nw-right .nw-page::before,
+.nw-right .nw-cover::before {
+  display: none;
+}
+.nw-left .nw-page {
+  border-radius: 6px 0 0 6px;
+}
+.nw-right .nw-page {
+  border-radius: 0 6px 6px 0;
+}
+.nw-single .nw-right .nw-page {
+  border-radius: 6px;
+}
+
+.nw-cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(0.04 * var(--P));
+  padding: 9% 9% 8%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.14 0 0 0 0 0.28 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--cover);
+  color: var(--ink);
+  border-radius: 3px 8px 8px 3px !important;
+  box-shadow: inset 6px 0 10px -6px rgb(29 36 72 / 0.55);
+}
+.nw-cover-plate {
+  flex: 1;
+  min-height: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+  background: var(--cream);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.35), 0 6px 14px -8px rgb(29 36 72 / 0.6);
+}
+.nw-cover-t {
+  margin: 0 0 8px;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.085 * var(--P));
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.nw-cover-d {
+  margin: 0;
+  max-width: 82%;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.036 * var(--P));
+  line-height: 1.35;
+  color: rgb(29 36 72 / 0.72);
+}
+.nw-cover-foot {
+  display: flex;
+  justify-content: flex-end;
+  font-size: max(11px, calc(0.026 * var(--P)));
+  color: rgb(29 36 72 / 0.8);
+}
+
+.nw-endpaper {
+  display: grid;
+  place-items: center;
+  padding: 14%;
+  background: #e4e6f6;
+}
+.nw-endpaper p {
+  margin: 0;
+  max-width: 70%;
+  text-align: center;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: calc(0.036 * var(--P));
+  line-height: 1.4;
+  color: var(--pencil);
+}
+
+.nw-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(0.04 * var(--P));
+  padding: 12%;
+}
+.nw-title-t {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.085 * var(--P));
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.nw-title-d {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.038 * var(--P));
+  line-height: 1.45;
+  color: #3b4166;
+}
+.nw-title-n {
+  margin: 0;
+  font-size: max(12px, calc(0.026 * var(--P)));
+  color: var(--pencil);
+}
+.nw-begin {
+  align-self: flex-start;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 500 14px var(--font-inter), sans-serif;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+.nw-begin:active {
+  transform: scale(0.97);
+}
+
+.nw-light {
+  display: flex;
+  flex-direction: column;
+  gap: calc(0.03 * var(--P));
+  padding: 9% 9% 7%;
+}
+.nw-photo {
+  position: relative;
+  flex: 1;
+  border-radius: 2px;
+}
+.nw-photo {
+  overflow: hidden;
+}
+.nw-flow,
+.nw-flow canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* The canvas fades in over its still version once the first frame is drawn. */
+.nw-flow canvas {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+.nw-flow canvas.is-on {
+  opacity: 1;
+}
+.nw-caption,
+.nw-text-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: max(11px, calc(0.027 * var(--P)));
+  color: var(--pencil);
+}
+.nw-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.nw-text {
+  display: flex;
+  flex-direction: column;
+  padding: 9% 10% 8%;
+}
+.nw-band {
+  display: none;
+}
+.nw-text-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(0.022 * var(--P));
+}
+.nw-script {
+  margin: 0;
+  font-size: calc(0.042 * var(--P));
+  color: var(--pencil);
+}
+.nw-word {
+  margin: 0 0 calc(0.01 * var(--P));
+  font-family: var(--font-newsreader), Georgia, serif;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.nw-word span {
+  display: inline-block;
+  transition: opacity 180ms var(--ease-out), filter 180ms var(--ease-out);
+}
+.nw-word span.is-hidden {
+  opacity: 0;
+  filter: blur(2px);
+  transition: none;
+}
+.nw-lang {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-style: italic;
+  font-size: calc(0.034 * var(--P));
+  color: var(--pencil);
+}
+.nw-meaning {
+  margin: calc(0.03 * var(--P)) 0 0;
+  max-width: 34ch;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.046 * var(--P));
+  line-height: 1.38;
+  transition: opacity 300ms var(--ease-out);
+}
+.nw-meaning.is-waiting {
+  opacity: 0;
+}
+.nw-text-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: max(11px, calc(0.027 * var(--P)));
+  color: var(--pencil);
+}
+.nw-play {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(26 26 24 / 0.18);
+  border-radius: 22px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.nw-play svg {
+  width: 11px;
+  height: 11px;
+  margin-left: 2px;
+  fill: var(--ink);
+}
+.nw-play:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nw-play:hover {
+    background: rgb(26 26 24 / 0.05);
+  }
+}
+
+.nw-colophon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(0.025 * var(--P));
+  padding: 14% 12%;
+  background: #efebe2;
+}
+.nw-colophon p {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.034 * var(--P));
+  line-height: 1.5;
+  color: #3b4166;
+}
+.nw-colophon .nw-colo-t {
+  font-size: calc(0.05 * var(--P));
+  color: var(--ink);
+}
+.nw-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.nw-end p {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: calc(0.06 * var(--P));
+}
+.nw-end .nw-begin {
+  align-self: center;
+}
+
+/* Bar ------------------------------------------------------------------ */
+.nw-bar {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.nw-pill {
+  height: 44px;
+  border-radius: 22px;
+  background: #1d2448;
+  color: #f6efe0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 24px -10px rgb(0 0 0 / 0.5);
+}
+.nw-pager {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+}
+.nw-arrow,
+.nw-label,
+.nw-menu,
+.nw-x {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 13px var(--font-inter), sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.nw-arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  transition: transform 120ms var(--ease-out), background-color 160ms ease;
+}
+.nw-arrow svg,
+.nw-x svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nw-arrow:active {
+  transform: scale(0.92);
+}
+.nw-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.nw-label {
+  min-width: 172px;
+  height: 40px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 6px;
+  line-height: 40px;
+}
+.nw-count {
+  color: rgb(246 239 224 / 0.5);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.nw-menu {
+  padding: 0 20px;
+  background: #1d2448;
+  color: #f6efe0;
+  transition: transform 120ms var(--ease-out);
+}
+.nw-menu:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nw-arrow:not(:disabled):hover {
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+.nw-bar button:focus,
+.nw-panel button:focus,
+.nw-page button:focus {
+  outline: none;
+}
+/* Keyboard focus is a ring inside the pill, shaped like the button. */
+.nw-bar button:focus-visible,
+.nw-panel button:focus-visible,
+.nw-page button:focus-visible {
+  outline: 1.5px solid rgb(246 239 224 / 0.55);
+  outline-offset: -4px;
+  border-radius: 999px;
+}
+.nw-page button:focus-visible,
+.nw-panel button:focus-visible {
+  outline-color: #f0813a;
+  outline-offset: 2px;
+}
+
+/* Reading tools ---------------------------------------------------------- */
+.nw-panel {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(460px, 62vh);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: #1d2448;
+  color: #f6efe0;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 24px 48px -16px rgb(0 0 0 / 0.55);
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  overflow: hidden;
+}
+@starting-style {
+  .nw-panel {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.97);
+  }
+}
+.nw-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 6px 18px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.nw-x {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.08);
+}
+.nw-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 14px 10px;
+}
+.nw-tabs button {
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: rgb(246 239 224 / 0.6);
+  font: 500 12px var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.nw-tabs button[aria-selected="true"] {
+  background: rgb(255 255 255 / 0.12);
+  color: #f6efe0;
+}
+.nw-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nw-toc button {
+  width: 100%;
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.nw-toc button[aria-current="true"] {
+  background: rgb(255 255 255 / 0.1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nw-toc button:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+}
+.nw-toc-n {
+  font-size: 12px;
+  color: rgb(246 239 224 / 0.45);
+  font-variant-numeric: tabular-nums;
+  line-height: 40px;
+}
+.nw-toc-w {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 17px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nw-toc-p {
+  font-size: 12px;
+  color: rgb(246 239 224 / 0.5);
+  white-space: nowrap;
+}
+.nw-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px 16px;
+}
+.nw-toggle,
+.nw-row-btn {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.07);
+  color: inherit;
+  font: 400 13px var(--font-inter), sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.nw-row-btn {
+  justify-content: center;
+  font-weight: 500;
+}
+.nw-switch {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  flex: none;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.2);
+  transition: background-color 160ms ease;
+}
+.nw-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background: #f6efe0;
+  transition: transform 180ms var(--ease-out);
+}
+.nw-toggle[aria-checked="true"] .nw-switch {
+  background: #f0813a;
+}
+.nw-toggle[aria-checked="true"] .nw-switch::after {
+  transform: translateX(14px);
+}
+.nw-note {
+  margin: 6px 2px 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgb(246 239 224 / 0.5);
+}
+
+/* Corners --------------------------------------------------------------- */
+.nw-corner {
+  position: absolute;
+  bottom: 22px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--pencil);
+}
+.nw-corner-l {
+  left: 24px;
+}
+.nw-corner-r {
+  right: 24px;
+  text-align: right;
+}
+
+/* Phone: one page at a time, the light becomes a band on the word page. --- */
+@media (max-width: 819px) {
+  .nw-corner {
+    display: none;
+  }
+  .nw-band {
+    display: block;
+    height: 30%;
+    margin: -10% -11% 7%;
+  }
+  .nw-text {
+    padding: 9% 9% 7%;
+  }
+  .nw-label {
+    min-width: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nw-book,
+  .nw-shadow {
+    transition: none;
+  }
+  .nw-word span {
+    transition: opacity 180ms ease;
+    filter: none !important;
+  }
+}

@@ -1,0 +1,276 @@
+/*
+  The landing: one wide illustration, pinned while the day runs down.
+  Progress is driven from Hero.tsx; this file only sets the stage.
+*/
+
+.nwh {
+  --navy: #1d2448;
+  --peri: #8d9ee6;
+  --sun: #f0813a;
+  --cream: #f6efe0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  height: 320vh;
+  background: var(--peri);
+}
+.nwh-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.nwh-art,
+.nwh-horizon,
+.nwh-dusk,
+.nwh-night,
+.nwh-stars,
+.nwh-grain,
+.nwh-room {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nwh-art {
+  background: var(--peri) url(/no-word-for-it/hero.jpg) center 70% / cover no-repeat;
+  transform: scale(1.08);
+  transform-origin: 50% 80%;
+  will-change: transform;
+}
+
+/* Fades out the lower part so the sun and moon slip behind the clouds. */
+.nwh-horizon {
+  -webkit-mask-image: linear-gradient(#000 0 46%, transparent 60%);
+  mask-image: linear-gradient(#000 0 46%, transparent 60%);
+}
+.nwh-sun,
+.nwh-moon {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--navy);
+  will-change: transform, opacity;
+}
+.nwh-sun {
+  width: clamp(90px, 11vw, 170px);
+  aspect-ratio: 1;
+  top: 9vh;
+  left: 66vw;
+  background: var(--sun);
+}
+.nwh-moon {
+  width: clamp(54px, 6vw, 92px);
+  aspect-ratio: 1;
+  top: 12vh;
+  left: 22vw;
+  background: var(--cream);
+  box-shadow: 0 0 60px 10px rgb(246 239 224 / 0.25);
+  opacity: 0;
+}
+
+/* Dusk warms the whole scene from the horizon up. */
+.nwh-dusk {
+  background: linear-gradient(to top, rgb(240 129 58 / 0.75), rgb(240 129 58 / 0.25) 45%, rgb(141 158 230 / 0) 75%);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+/* Night is a deep navy wash, darkest at the top of the sky. */
+.nwh-night {
+  background: linear-gradient(#0f1430, #1d2448 55%, #2a2f55);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.nwh-stars {
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(#000 0 40%, transparent 60%);
+  mask-image: linear-gradient(#000 0 40%, transparent 60%);
+}
+.nwh-stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cream);
+  animation: nwh-twinkle 4s ease-in-out infinite alternate;
+}
+@keyframes nwh-twinkle {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.nwh-grain {
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fades up to the colour of the book's room, so the hand-off is seamless. */
+.nwh-room {
+  background: #f3ecdd;
+  opacity: 0;
+  z-index: 3;
+}
+
+/* Type ---------------------------------------------------------------- */
+.nwh-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  color: var(--cream);
+  font: 500 14px var(--font-inter), sans-serif;
+}
+.nwh-top button {
+  height: 38px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms;
+}
+.nwh-top button:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .nwh-top button:hover {
+    background: #2a3466;
+  }
+}
+
+.nwh-title {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: 34%;
+  text-align: center;
+  color: #fff;
+  will-change: transform, opacity, filter;
+}
+.nwh-title h1 {
+  margin: 0;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(54px, 9.4vw, 168px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-shadow: 0 1px 0 rgb(29 36 72 / 0.25), 0 10px 50px rgb(29 36 72 / 0.25);
+}
+.nwh-title p {
+  margin: 22px auto 0;
+  max-width: 34ch;
+  font: 400 clamp(15px, 1.25vw, 18px) / 1.45 var(--font-inter), sans-serif;
+  color: rgb(255 255 255 / 0.92);
+  text-shadow: 0 1px 12px rgb(29 36 72 / 0.35);
+}
+
+.nwh-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 28px;
+  left: 50%;
+  translate: -50% 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: 500 13px var(--font-inter), sans-serif;
+  cursor: pointer;
+}
+.nwh-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 10px auto 0;
+  background: currentColor;
+  transform-origin: top;
+  animation: nwh-drop 1.8s var(--ease-out) infinite;
+}
+@keyframes nwh-drop {
+  from {
+    transform: scaleY(0);
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.nwh button:focus-visible {
+  outline: 1.5px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* Entrance: the words of the title come into focus one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .nwh .nwh-title h1 span {
+    display: inline-block;
+  }
+  .nwh .nwh-title h1 span,
+  .nwh .nwh-title p,
+  .nwh .nwh-top,
+  .nwh .nwh-cue {
+    transition:
+      opacity 900ms var(--ease-out),
+      filter 900ms var(--ease-out),
+      transform 900ms var(--ease-out);
+  }
+  .nwh:not(.is-ready) .nwh-title h1 span,
+  .nwh:not(.is-ready) .nwh-title p,
+  .nwh:not(.is-ready) .nwh-top,
+  .nwh:not(.is-ready) .nwh-cue {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+  .nwh .nwh-title h1 span:nth-child(2) { transition-delay: 70ms; }
+  .nwh .nwh-title h1 span:nth-child(3) { transition-delay: 140ms; }
+  .nwh .nwh-title h1 span:nth-child(4) { transition-delay: 210ms; }
+  .nwh .nwh-title p { transition-delay: 380ms; }
+  .nwh .nwh-top,
+  .nwh .nwh-cue { transition-delay: 560ms; }
+  .nwh.is-ready .nwh-art {
+    animation: nwh-arrive 1600ms var(--ease-out) both;
+  }
+}
+@keyframes nwh-arrive {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nwh {
+    height: 100svh;
+  }
+  .nwh-stars i,
+  .nwh-cue::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 819px) {
+  .nwh-art {
+    background-position: 30% 70%;
+  }
+  .nwh-sun {
+    left: 60vw;
+  }
+  .nwh-top {
+    padding: 14px 16px;
+  }
+}

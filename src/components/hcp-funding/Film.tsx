@@ -22,7 +22,7 @@ type Api = {
   scene: (s: Scene) => Promise<void>;
   card: (c: Card) => void;
   wait: (ms: number) => Promise<void>;
-  look: (t: Target | null, z?: number, o?: { ax?: number; ay?: number }) => void;
+  look: (t: Target | null, z?: number, o?: { ax?: number; ay?: number; xT?: Target }) => void;
   lookAt: (x: number, y: number, z: number) => void;
   spot: (t: Target | null, pad?: number) => void;
   move: (t: Target, o?: { dx?: number; dy?: number }) => Promise<void>;
@@ -33,22 +33,12 @@ type Target = () => HTMLElement | null | undefined;
 
 const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promise<void> }[] = [
   {
-    cap: "Pros were filing tickets just to understand their offers",
-    sub: "So we used HCP AI to explain financing inside Housecall Pro.",
-    dur: 4200,
-    run: async (a) => {
-      await a.scene("before");
-      a.card("title");
-      await a.wait(4200);
-      a.card(null);
-    },
-  },
-  {
-    cap: "Before: a separate page for each offer",
-    sub: "63% of financing tickets asked what an offer meant or which one to pick.",
+    cap: "Before: Pros couldn't tell which offer to take",
+    sub: "Each offer had its own page and pricing. 63% of financing tickets asked what one meant or which to pick.",
     dur: 8600,
     run: async (a) => {
-      await a.wait(700);
+      await a.scene("before");
+      await a.wait(900);
       await a.click(nav("Stripe offer"));
       a.lookAt(24, 36, 1.2);
       a.spot(price, 10);
@@ -141,17 +131,17 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
     run: async (a) => {
       await a.click(btn("Ask HCP AI"));
       await a.wait(700);
-      a.look(ask("Which offer costs less for me?"), 1.5, { ax: 1, ay: 0.6 });
+      a.look(ask("Which offer costs less for me?"), 1.4, { ax: 1, ay: 0.6, xT: chat });
       await a.wait(500);
       await a.click(ask("Which offer costs less for me?"));
       await a.wait(1300);
-      a.look(answer, 1.5, { ax: 1, ay: 0.5 });
+      a.look(answer, 1.4, { ax: 1, ay: 0.5, xT: chat });
       a.spot(answer, 8);
       await a.wait(3200);
       a.spot(null);
       await a.click(ask("Can you apply for me?"));
       await a.wait(1200);
-      a.look(answer, 1.5, { ax: 1, ay: 0.5 });
+      a.look(answer, 1.4, { ax: 1, ay: 0.5, xT: chat });
       a.spot(answer, 8);
       await a.wait(3000);
       a.spot(null);
@@ -217,6 +207,7 @@ const cheap: Target = () => {
   return r.length ? (r[r.length - 1].children[2] as HTMLElement) : null;
 };
 const panel: Target = () => up(ask("Which offer costs less for me?")() ?? all("button.fx-ask")[0], "aside,.fx-ai,[class*='fx-ai']") ?? all("button.fx-ask")[0]?.parentElement?.parentElement;
+const chat: Target = () => all("aside.fx-chat")[0];
 const answer: Target = () => {
   const p = panel();
   if (!p) return null;
@@ -337,7 +328,8 @@ export function Film() {
           const zz = Math.min(3.4, z * zMul());
           const vw = W / zz, vh = H / zz;
           const ax = o.ax ?? 0.5, ay = o.ay ?? 0.5;
-          const cx = b.x + b.w * ax, cy = b.y + b.h * ay;
+          const xb = (o.xT && o.xT() && where(o.xT()!)) || b;
+          const cx = xb.x + xb.w * ax, cy = b.y + b.h * ay;
           const x = Math.max(0, Math.min(W - vw, cx - vw * ax));
           const y = Math.max(0, Math.min(H - vh, cy - vh * ay));
           L.z = zz;
@@ -440,7 +432,7 @@ export function Film() {
           if (reduce) {
             live.current.paused = true;
             setPaused(true);
-            play(3);
+            play(2);
           } else play(0);
         }
       },
@@ -502,15 +494,6 @@ export function Film() {
               <path d="M2 1.5v21.2l5.3-5 3.4 8 3.6-1.6-3.4-7.8h7.3L2 1.5Z" fill="#111" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
             </svg>
           </div>
-        </div>
-
-        <div className={`fm-card fm-title${card === "title" ? " on" : ""}`} aria-hidden={card !== "title"}>
-          <span className="fm-k">
-            <i />
-            Housecall Pro · 2025
-          </span>
-          <h3>Pros couldn&rsquo;t tell which financing offer to&nbsp;take</h3>
-          <p>So they filed support tickets, or gave up. We used HCP AI to explain every offer in dollars.</p>
         </div>
 
         <div className={`fm-card fm-end${card === "end" ? " on" : ""}`} aria-hidden={card !== "end"}>

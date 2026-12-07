@@ -284,3 +284,17 @@
   .cs-back span, .cs-next .arr { transition: none; }
   .cs-bars .fill { animation: none; }
 }
+
+/* phones: the same type scale as the Housecall Pro case */
+@media (max-width: 600px) {
+  .cs h1 { font-size: 34px; line-height: 1.08; }
+  .cs h2 { font-size: 30px; line-height: 1.15; }
+  .cs h3 { font-size: 24px; }
+  .cs-hero-top p { font-size: 16px; }
+  .cs-hmw p, .cs-q p { font-size: 22px; }
+  .cs-sec { padding-top: 72px; }
+  .cs-chip { font-size: 12px; white-space: nowrap; gap: 6px; }
+  /* image labels sit above the image instead of over it */
+  .cs-fig { padding-top: 14px; }
+  .cs-fig .cs-tag { position: static; display: inline-block; margin-bottom: 12px; white-space: normal; }
+}

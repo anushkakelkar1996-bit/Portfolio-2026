@@ -137,3 +137,24 @@
   .hf .hf-fig { padding-top: 14px; }
   .hf .hf-tag { position: static; display: inline-block; margin-bottom: 12px; white-space: normal; }
 }
+
+/* phones: a type scale made for a 375px screen */
+@media (max-width: 600px) {
+  .hf h1 { font-size: 36px; line-height: 1.08; letter-spacing: -0.03em; }
+  .hf h2 { font-size: 30px; line-height: 1.15; }
+  .hf h3 { font-size: 24px; }
+  .hf .hf-hero-top p { font-size: 16px; }
+  .hf .hf-chip { font-size: 12px; white-space: nowrap; gap: 6px; }
+  .hf .hf-prose p, .hf .hf-lead { font-size: 16px; }
+  .hf .hf-big { font-size: 19px; }
+  .hf .hf-hmw p, .hf .hf-cvs p.hf-q { font-size: 21px; }
+  .hf .hf-stats { gap: 8px; }
+  .hf .hf-stats > div { padding: 18px 16px; border-radius: 18px; }
+  .hf .hf-stats b { font-size: 28px; }
+  .hf .hf-stats span { font-size: 14px; }
+  .hf .hf-stats.hf-tied i { font-size: 12.5px; }
+  .hf .hf-lt p { font-size: 15.5px; }
+  .hf .hf-sec { padding-top: 72px; }
+  .hf-board .hf-sec.hf-first { padding-top: 72px; }
+}
+.hf .hf-mk em { font-family: var(--font-inter, inherit), Inter, system-ui, sans-serif; font-style: normal; letter-spacing: 0; }

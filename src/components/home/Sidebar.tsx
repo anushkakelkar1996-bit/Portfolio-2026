@@ -29,7 +29,10 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
     }
   };
 
-  const [now, ...before] = jobs;
+  // The bio names Housecall Pro, GoFundMe and Therapize from the job list.
+  const past = ["Housecall Pro", "GoFundMe", "Therapize"]
+    .map((c) => jobs.find((j) => j.company === c))
+    .filter((j): j is (typeof jobs)[number] => !!j);
   const [linkedin, resume] = links;
 
   return (
@@ -42,14 +45,14 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             <span className="soft">{site.bio}</span>
           </p>
           <p className="xs">
-            Now at <Job job={now} />. Before that,{" "}
-            {before.map((j, i) => (
+            Previously at{" "}
+            {past.map((j, i) => (
               <span key={j.company}>
-                <Job job={j} right={i === before.length - 1} />
-                {i < before.length - 2 ? ", " : i === before.length - 2 ? " and " : ""}
+                {i === past.length - 1 ? "and " : ""}
+                <Job job={j} right={i === past.length - 1} />
+                {i < past.length - 1 ? ", " : "."}
               </span>
             ))}
-            .
           </p>
         </div>
       </div>

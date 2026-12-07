@@ -99,6 +99,7 @@ function Marble({ index, tone }: { index: number; tone?: BloomTone }) {
 
   return (
     <span ref={ref} className="marble" onPointerMove={onMove} onPointerLeave={onLeave}>
+      <span className="mclip">
       <svg className="fl" viewBox="18 18 66 66" aria-hidden="true">
         <defs>
           <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
@@ -115,6 +116,7 @@ function Marble({ index, tone }: { index: number; tone?: BloomTone }) {
           {b.extra}
         </g>
       </svg>
+      </span>
       <span className="gl" />
     </span>
   );

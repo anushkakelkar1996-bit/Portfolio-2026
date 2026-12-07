@@ -68,6 +68,7 @@
 /* experience sentence: same size and rhythm as the bio, lighter lead-ins */
 .home .xs { font-size: 15.5px; line-height: 1.6; color: var(--ink-3); }
 
+.home .co { color: var(--ink); }
 .home .hv { position: relative; color: var(--ink); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
 .home .hv:hover, .home .hv:focus-visible { color: var(--moss); }
 .home .tip {
@@ -148,8 +149,10 @@
   transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .home .marble + .marble { margin-left: -12px; }
-/* Safari: keep the turning flower clipped to the circle */
-.home .marble { isolation: isolate; transform: translateZ(0); }
+/* the flower sits in its own clipped circle; the mask keeps Safari from
+   showing square corners or a soft edge while it turns */
+.home .marble { overflow: visible; isolation: isolate; }
+.home .marble .mclip { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 50%; background: inherit; -webkit-mask-image: radial-gradient(circle, #000 70.5%, transparent 71%); mask-image: radial-gradient(circle, #000 70.5%, transparent 71%); transform: translateZ(0); }
 /* fan out on real hover only, so a tap on a phone doesn't leave them stuck apart */
 @media (hover: hover) {
   .home .bloom:hover .marble:nth-child(2) { transform: translateX(8px); }
@@ -529,3 +532,19 @@
   .intro { display: none; }
   .home:has(.intro) .shell { animation: none !important; }
 }
+
+/* touch screens: no slow spin, so Safari renders the soft flower once, crisply */
+@media (hover: none) { .home .marble .fl { animation: none; } }
+
+/* phones: even padding and spacing across the landing page cards */
+@media (max-width: 600px) {
+  .home .cases, .home .labg { gap: 14px; }
+  .home .card.lead .sbody, .home .card.half .sbody { padding: 24px 22px 0; }
+  .home .card.lead .stage { left: 22px; right: 22px; }
+  .home .pcard { padding: 22px 22px 22px; border-radius: 20px; }
+  .home .pcard .media { aspect-ratio: 4 / 3; margin: 18px 0 0; }
+  .home .pdesc { font-size: 15px; line-height: 1.55; }
+  .home .xs { font-size: 15px; }
+}
+/* hover cards on the bio names only make sense with a mouse; on phones they pushed the page sideways */
+@media (max-width: 960px), (hover: none) { .home .side .tip { display: none; } }

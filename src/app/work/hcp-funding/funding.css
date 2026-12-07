@@ -13,6 +13,8 @@
 
 /* fixed canvas frames become fluid; Fit scales the 1440px screens inside */
 .hf .hf-film { width: auto; height: auto; margin: 40px 32px 0; }
+.hf .hf-reel { margin: 40px 32px 0; }
+.hf .hf-reel .fm-frame { border-radius: 20px; box-shadow: 0 1px 2px rgba(20,19,17,.06), 0 30px 60px -30px rgba(20,19,17,.35); }
 .hf .hf-frm { width: 100%; height: auto; }
 .hf .hf-fig { display: block; }
 .hf .hf-stage.hf-z { height: auto; }
@@ -133,6 +135,8 @@
   .hf-board .hf-sec.hf-first { padding-top: 88px; }
   .hf .hf-hero-top { padding-top: 40px; }
   .hf .hf-film { margin: 28px 14px 0; border-radius: 14px; }
+  .hf .hf-reel { margin: 28px 14px 0; }
+  .hf .hf-reel .fm-frame { border-radius: 14px; }
   .hf .hf-fig { padding: 52px 14px 14px; }
   .hf .hf-fig { padding-top: 14px; }
   .hf .hf-tag { position: static; display: inline-block; margin-bottom: 12px; white-space: normal; }

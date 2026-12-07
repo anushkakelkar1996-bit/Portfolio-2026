@@ -91,7 +91,7 @@ export function FundCover({ bg }: { bg: string }) {
               </span>
               <p className={cls("fv-sum-t", ["in", on(2)])}>
                 {SUMMARY.map((w, i) => (
-                  <span key={i} style={{ transitionDelay: `${i * 45}ms` }}>
+                  <span key={i} style={{ "--i": i } as React.CSSProperties}>
                     {w}{" "}
                   </span>
                 ))}

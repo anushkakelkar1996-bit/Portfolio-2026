@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { jobs } from "@/content/home";
+import { work, type Cover } from "@/content/home";
 import { links, site } from "@/lib/site";
 import { Bloom, type BloomTone } from "./Bloom";
 
-// The pinned left column: the marbles, name and bio, the experience
-// sentence with hover cards, and contact chips at the bottom.
+// The pinned left column: the marbles, name and bio, an index of the case
+// studies that follows the page, and contact links at the bottom. The case in
+// view turns dark in the index, and the marbles drift towards its colour.
+
+// How far to turn the marbles' teal for each case: blue, green, teal.
+const HUE: Record<Cover, number> = { hcp: 22, fund: 22, gfm: -42, tz: 0 };
+// The index marker takes the same colour, a shade deeper.
+const INK: Record<Cover, string> = { hcp: "#3563b5", fund: "#3563b5", gfm: "#3f7a46", tz: "#2f8a8a" };
 export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -29,32 +36,67 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
     }
   };
 
-  // The bio names Housecall Pro, GoFundMe and Therapize from the job list.
-  const past = ["Housecall Pro", "GoFundMe", "Therapize"]
-    .map((c) => jobs.find((j) => j.company === c))
-    .filter((j): j is (typeof jobs)[number] => !!j);
+  // Which case is in view: from the URL on a case page, from the scroll on home.
+  const path = usePathname();
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const own = work.find((c) => c.href && path.startsWith(c.href));
+    if (own) {
+      setActive(own.id);
+      return;
+    }
+    const cards = work.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
+    if (!cards.length) return;
+    const seen = new Map<string, boolean>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
+        setActive(work.find((c) => seen.get(c.id))?.id ?? null);
+      },
+      { rootMargin: "-35% 0px -45% 0px" },
+    );
+    cards.forEach((c) => io.observe(c));
+    return () => io.disconnect();
+  }, [path]);
+  const now = work.find((c) => c.id === active);
+  const hue = !tone && now ? HUE[now.cover] : 0;
   const [linkedin, resume] = links;
 
   return (
     <aside className="side">
       <div>
         <div className="ix">
-          <Bloom tone={tone} />
+          <div className="hue" style={{ "--hue": `${hue}deg` } as React.CSSProperties}>
+            <Bloom tone={tone} />
+          </div>
           <p className="who">
             <b>{site.name}</b>
             <span className="soft">{site.bio}</span>
           </p>
-          <p className="xs">
-            Previously at{" "}
-            {past.map((j, i) => (
-              <span key={j.company}>
-                {i === past.length - 1 ? "and " : ""}
-                <Job job={j} right={i === past.length - 1} />
-                {i < past.length - 1 ? ", " : "."}
-              </span>
-            ))}
-          </p>
         </div>
+
+        <nav className="cx" aria-label="Case studies">
+          <p className="cx-h">Previously at</p>
+          <ol>
+            <i
+              className="cx-mk"
+              aria-hidden="true"
+              style={{
+                transform: `translateY(${Math.max(0, work.findIndex((c) => c.id === active)) * 100}%)`,
+                opacity: now ? 1 : 0,
+                background: now ? INK[now.cover] : undefined,
+              }}
+            />
+            {work.map((c) => (
+              <li key={c.id}>
+                <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} className={c.id === active ? "on" : undefined} aria-current={c.id === active ? "true" : undefined}>
+                  <span>{c.company}</span>
+                  <span className="cx-yr">{c.year.replace(" – ", "–")}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </nav>
       </div>
 
       <div className="chips">
@@ -85,27 +127,5 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
         {toast}
       </div>
     </aside>
-  );
-}
-
-// A company name that shows a small card with role, years and one line.
-function Job({ job, right }: { job: (typeof jobs)[number]; right?: boolean }) {
-  const card = (
-    <span className="tip" role="tooltip">
-      <b>{job.role.replace(", contract", "")}</b> · {job.years.replace(" – ", "–")}
-      <span>{job.short}</span>
-    </span>
-  );
-  const cls = `hv${right ? " r" : ""}`;
-  return job.anchor ? (
-    <Link className={cls} href={`/#${job.anchor}`}>
-      {job.company}
-      {card}
-    </Link>
-  ) : (
-    <span className={cls} tabIndex={0}>
-      {job.company}
-      {card}
-    </span>
   );
 }

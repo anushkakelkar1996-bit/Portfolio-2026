@@ -581,3 +581,31 @@
   .home .card.case .crow h3 { font-size: 19px; }
   .home .card.case .story { font-size: 15px; }
 }
+
+/* ---------- sidebar: case index, marble colour, contact links ---------- */
+/* the marbles drift towards the colour of the case in view */
+.home .hue .fl { filter: hue-rotate(var(--hue, 0deg)); transition: filter 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+.home .cx { margin-top: 44px; }
+.home .cx-h { margin: 0 0 10px; color: var(--ink-3); font-size: 13px; letter-spacing: 0; }
+/* a hairline track on the left; one marker slides along it to the case in view */
+.home .cx ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.home .cx ol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.home .cx-mk { position: absolute; left: -0.5px; top: 0; z-index: 1; box-sizing: border-box; width: 2px; height: calc(100% / 3); padding: 8px 0; background-clip: content-box; border-radius: 2px; background: var(--ink); transition: transform 0.6s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease, background-color 0.6s ease; }
+.home .cx li { height: 34px; }
+.home .cx a { display: flex; height: 100%; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 0 16px; color: var(--ink-3); font-size: 15px; letter-spacing: -0.01em; text-decoration: none; transition: color 0.35s ease; }
+.home .cx a:hover { color: var(--ink-2); }
+.home .cx a.on { color: var(--ink); }
+.home .cx-yr { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; opacity: 0.8; transition: opacity 0.35s ease; }
+.home .cx a.on .cx-yr { opacity: 1; }
+
+/* contact links: the same soft-pill family as the section tabs */
+.home .chips { gap: 2px; margin-left: -12px; }
+.home .chips .chip { height: 36px; padding: 0 14px 0 12px; box-shadow: none; color: var(--ink-3); font-size: 15px; }
+.home .chips .chip:hover { background: var(--surface-2); color: var(--ink); box-shadow: none; }
+
+@media (max-width: 960px) {
+  .home .cx { display: none; }
+  .home .chips { margin-left: -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk { transition: none; } }

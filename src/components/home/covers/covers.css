@@ -76,11 +76,11 @@
 .home .fv-sum-h small { margin-left: auto; color: #6b7487; font-weight: 400; }
 .home .fv-sum-t { margin: 6px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
 .home .fv-sum-t span { opacity: 0; filter: blur(3px); transition: opacity 0.3s ease, filter 0.4s ease; }
-.home .fv-sum-t.in span { opacity: 1; filter: none; }
+.home .fv-sum-t.in span { opacity: 1; filter: none; transition-delay: calc(200ms + var(--i) * 45ms); }
 .home .fv-skel { position: absolute; left: 12px; right: 40%; top: 32px; display: flex; flex-direction: column; gap: 6px; transition: opacity 0.25s ease; }
 .home .fv-skel i { height: 7px; border-radius: 4px; background: linear-gradient(90deg, #e9eefa 0%, #f6f8fe 50%, #e9eefa 100%) 0 0 / 200% 100%; animation: fv-shim 1.1s linear infinite; }
 .home .fv-skel i + i { width: 70%; }
-.home .fv-skel.out { opacity: 0; }
+.home .fv-skel.out { opacity: 0; transition-duration: 0.15s; }
 @keyframes fv-shim { to { background-position: -200% 0; } }
 
 .home .fv-tbl { border-radius: 8px; box-shadow: inset 0 0 0 1px #e0e0e0; overflow: hidden; }

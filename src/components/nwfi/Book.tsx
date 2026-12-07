@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import type { PointerEvent as ReactPointerEvent, ReactNode, RefObject } from "react";
-import { PLACES } from "@/content/no-word-for-it/places";
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, RefObject } from "react";
+import { PLACES, REGIONS, regionOf } from "@/content/no-word-for-it/places";
 import { Flow, stillFlow } from "./Flow";
 import { hasAudio, speak, stopVoice } from "./voice";
 
@@ -44,7 +44,7 @@ export function Book({ words }: { words: Word[] }) {
   const [spread, setSpread] = useState(-1);
   const [turn, setTurn] = useState<Turn | null>(null);
   const [size, setSize] = useState({ P: 420, H: 600, single: false });
-  const [panel, setPanel] = useState<null | "contents" | "sound">(null);
+  const [panel, setPanel] = useState<null | "contents" | "tools">(null);
   const [sound, setSound] = useState(true);
   const [english, setEnglish] = useState(true);
   const [ink, setInk] = useState<{ spread: number; starts: number[] | null; meaning: boolean }>({
@@ -70,6 +70,10 @@ export function Book({ words }: { words: Word[] }) {
   const interacted = useRef(false);
   const ambience = useRef<HTMLAudioElement | null>(null);
   const reduced = useRef(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tocRef = useRef<HTMLDivElement>(null);
+  // The control that opened a panel, so Escape can hand focus back to it.
+  const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     spreadRef.current = spread;
@@ -264,17 +268,60 @@ export function Book({ words }: { words: Word[] }) {
     fadeAmbience(ambience, null);
   }, []);
 
-  // Keyboard: arrows turn, Escape closes the tools.
+  // Open or close a panel, remembering what opened it.
+  const show = useCallback((next: null | "contents" | "tools", from?: HTMLElement | null) => {
+    if (next) opener.current = from ?? (document.activeElement as HTMLElement | null);
+    setPanel(next);
+  }, []);
+  const close = useCallback(() => {
+    const back = opener.current;
+    const inside = rootRef.current?.querySelector(".nw-panel")?.contains(document.activeElement);
+    setPanel(null);
+    if (inside && back?.isConnected) back.focus({ preventScroll: true });
+  }, []);
+
+  // Keyboard: arrows turn, C toggles the contents, Escape closes any panel.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return;
+      const el = e.target as HTMLElement | null;
+      if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el?.isContentEditable) return;
       if (e.key === "ArrowRight") go(1);
       else if (e.key === "ArrowLeft") go(-1);
-      else if (e.key === "Escape") setPanel(null);
+      else if (e.key === "Escape") close();
+      else if ((e.key === "c" || e.key === "C") && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        // Only while the book is on screen, not from the landing above it.
+        const r = rootRef.current?.getBoundingClientRect();
+        if (!r || r.top > window.innerHeight / 2) return;
+        e.preventDefault();
+        if (panel === "contents") close();
+        else show("contents", document.getElementById("nw-contents-btn"));
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go]);
+  }, [go, panel, show, close]);
+
+  // When the contents open, centre the current word in the list and focus it.
+  useEffect(() => {
+    if (panel !== "contents") return;
+    const list = tocRef.current;
+    const cur = list?.querySelector<HTMLElement>('[aria-current="true"]') ?? list?.querySelector<HTMLElement>("button");
+    if (!list || !cur) return;
+    list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2;
+    cur.focus({ preventScroll: true });
+  }, [panel]);
+
+  // Back to the landing: scroll to the top so the day plays back from night.
+  const home = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    setPanel(null);
+    stopVoice();
+    fadeAmbience(ambience, null);
+    // Drop the word from the link so a reload up there starts at the landing.
+    history.replaceState(null, "", location.pathname);
+    window.scrollTo({ top: 0, behavior: reduced.current ? "auto" : "smooth" });
+  };
 
   const press = (e: ReactPointerEvent<HTMLButtonElement>) => {
     if (e.button !== 0) return;
@@ -382,7 +429,10 @@ export function Book({ words }: { words: Word[] }) {
     );
 
   return (
-    <div className={`nw ${single ? "nw-single" : ""}`}>
+    <div className={`nw ${single ? "nw-single" : ""}`} ref={rootRef}>
+      <a className="nw-mark" href="/no-word-for-it" onClick={home} aria-label="No Word For It, back to the start">
+        No Word For It
+      </a>
       <h1 className="nw-giant" aria-hidden="true">
         No Word For It
       </h1>
@@ -434,7 +484,12 @@ export function Book({ words }: { words: Word[] }) {
           >
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
           </button>
-          <button type="button" className="nw-label" onClick={() => setPanel(panel === "contents" ? null : "contents")}>
+          <button
+            type="button"
+            className="nw-label"
+            aria-label={`${label}${count ? `, ${count}` : ""}. Open contents`}
+            onClick={(e) => (panel === "contents" ? close() : show("contents", e.currentTarget))}
+          >
             <span>{label}</span>
             {count && <span className="nw-count">{count}</span>}
           </button>
@@ -451,63 +506,89 @@ export function Book({ words }: { words: Word[] }) {
         </div>
         <button
           type="button"
+          id="nw-contents-btn"
           className="nw-pill nw-menu"
-          aria-expanded={panel !== null}
-          onClick={() => setPanel(panel ? null : "contents")}
+          aria-expanded={panel === "contents"}
+          aria-controls="nw-contents"
+          aria-keyshortcuts="C"
+          title="Contents (C)"
+          onClick={(e) => (panel === "contents" ? close() : show("contents", e.currentTarget))}
+        >
+          Contents
+        </button>
+        <button
+          type="button"
+          className="nw-pill nw-menu"
+          aria-expanded={panel === "tools"}
+          onClick={(e) => (panel === "tools" ? close() : show("tools", e.currentTarget))}
         >
           Menu
         </button>
 
-        {panel && (
-          <div className="nw-panel" role="dialog" aria-label="Reading tools">
+        {panel === "contents" && (
+          <div className="nw-panel nw-panel-toc" id="nw-contents" role="dialog" aria-label="Contents">
             <div className="nw-panel-head">
-              <span>Reading tools</span>
-              <button type="button" className="nw-x" aria-label="Close" onClick={() => setPanel(null)}>
+              <span>Contents</span>
+              <button type="button" className="nw-x" aria-label="Close" onClick={close}>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
               </button>
             </div>
-            <div className="nw-tabs" role="tablist">
-              <button type="button" role="tab" aria-selected={panel === "contents"} onClick={() => setPanel("contents")}>
-                Contents
-              </button>
-              <button type="button" role="tab" aria-selected={panel === "sound"} onClick={() => setPanel("sound")}>
-                Sound
+            <div className="nw-toc" ref={tocRef}>
+              {REGIONS.map((region) => {
+                const inRegion = words.map((w, i) => ({ w, i })).filter(({ w }) => regionOf(w.place) === region);
+                if (!inRegion.length) return null;
+                return (
+                  <section key={region} aria-labelledby={`nw-r-${region.replace(/\W+/g, "-")}`}>
+                    <h3 className="nw-toc-h" id={`nw-r-${region.replace(/\W+/g, "-")}`}>
+                      <span>{region}</span>
+                      <span className="nw-toc-c">{inRegion.length}</span>
+                    </h3>
+                    <ol>
+                      {inRegion.map(({ w, i }) => (
+                        <li key={w.id}>
+                          <button type="button" aria-current={spread === i + 1} onClick={() => jump(i + 1)}>
+                            <span className="nw-toc-n">{i + 1}</span>
+                            <span className="nw-toc-w">{w.word}</span>
+                            <span className="nw-toc-p">{w.place}</span>
+                          </button>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {panel === "tools" && (
+          <div className="nw-panel" role="dialog" aria-label="Reading tools">
+            <div className="nw-panel-head">
+              <span>Reading tools</span>
+              <button type="button" className="nw-x" aria-label="Close" onClick={close}>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
               </button>
             </div>
-            {panel === "contents" ? (
-              <ol className="nw-toc">
-                {words.map((w, i) => (
-                  <li key={w.id}>
-                    <button type="button" aria-current={spread === i + 1} onClick={() => jump(i + 1)}>
-                      <span className="nw-toc-n">{i + 1}</span>
-                      <span className="nw-toc-w">{w.word}</span>
-                      <span className="nw-toc-p">{w.place}</span>
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div className="nw-settings">
-                <Toggle label="Speak each word" on={sound} onChange={() => toggle("sound")} />
-                <Toggle label="Read the meaning in English" on={english} onChange={() => toggle("english")} />
-                <button
-                  type="button"
-                  className="nw-row-btn"
-                  onClick={() => {
-                    navigator.clipboard
-                      ?.writeText(location.href)
-                      .then(() => {
-                        setCopied(true);
-                        setTimeout(() => setCopied(false), 1600);
-                      })
-                      .catch(() => {});
-                  }}
-                >
-                  {copied ? "Link copied" : "Copy link to this page"}
-                </button>
-                <p className="nw-note">Use ← and → to turn. Hold an arrow to flick through.</p>
-              </div>
-            )}
+            <div className="nw-settings">
+              <Toggle label="Speak each word" on={sound} onChange={() => toggle("sound")} />
+              <Toggle label="Read the meaning in English" on={english} onChange={() => toggle("english")} />
+              <button
+                type="button"
+                className="nw-row-btn"
+                onClick={() => {
+                  navigator.clipboard
+                    ?.writeText(location.href)
+                    .then(() => {
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1600);
+                    })
+                    .catch(() => {});
+                }}
+              >
+                {copied ? "Link copied" : "Copy link to this page"}
+              </button>
+              <p className="nw-note">Use ← and → to turn, and hold an arrow to flick through. Press C for the contents.</p>
+            </div>
           </div>
         )}
       </nav>

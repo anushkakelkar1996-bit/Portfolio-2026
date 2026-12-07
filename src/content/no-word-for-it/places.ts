@@ -111,3 +111,64 @@ function hexA(hex: string, a: number) {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
 }
+
+// The Contents list groups the words by region, keyed by each word's `place`.
+// Georgia sits with Europe and Turkey with the Middle East; Hawaiʻi with the Pacific.
+export const REGIONS = ["Europe", "Middle East and Africa", "Asia and Pacific", "Americas"] as const;
+export type Region = (typeof REGIONS)[number];
+
+const REGION_OF: Record<string, Region> = {
+  Portugal: "Europe",
+  Wales: "Europe",
+  Netherlands: "Europe",
+  Denmark: "Europe",
+  Sweden: "Europe",
+  Finland: "Europe",
+  Norway: "Europe",
+  Germany: "Europe",
+  Austria: "Europe",
+  France: "Europe",
+  Spain: "Europe",
+  Italy: "Europe",
+  Greece: "Europe",
+  Russia: "Europe",
+  Czechia: "Europe",
+  Iceland: "Europe",
+  Scotland: "Europe",
+  Ireland: "Europe",
+  Hungary: "Europe",
+  Poland: "Europe",
+  Romania: "Europe",
+  Serbia: "Europe",
+  "Bosnia and Herzegovina": "Europe",
+  Georgia: "Europe",
+  Lebanon: "Middle East and Africa",
+  Egypt: "Middle East and Africa",
+  "South Africa": "Middle East and Africa",
+  Turkey: "Middle East and Africa",
+  Iran: "Middle East and Africa",
+  Israel: "Middle East and Africa",
+  Tanzania: "Middle East and Africa",
+  Nigeria: "Middle East and Africa",
+  Ghana: "Middle East and Africa",
+  Japan: "Asia and Pacific",
+  Indonesia: "Asia and Pacific",
+  Philippines: "Asia and Pacific",
+  India: "Asia and Pacific",
+  "South Korea": "Asia and Pacific",
+  China: "Asia and Pacific",
+  "Hawaiʻi": "Asia and Pacific",
+  Thailand: "Asia and Pacific",
+  Singapore: "Asia and Pacific",
+  Malaysia: "Asia and Pacific",
+  "Aotearoa New Zealand": "Asia and Pacific",
+  Australia: "Asia and Pacific",
+  "Nunavut, Canada": "Americas",
+  Brazil: "Americas",
+  Argentina: "Americas",
+  Mexico: "Americas",
+  Peru: "Americas",
+};
+
+// A place missing from the table falls into the last group rather than vanishing.
+export const regionOf = (place: string): Region => REGION_OF[place] ?? "Americas";

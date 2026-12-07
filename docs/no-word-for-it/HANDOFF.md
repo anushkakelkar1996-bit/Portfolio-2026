@@ -12,7 +12,9 @@ The book is modelled on cardendenboy.com:
 - an oversized serif title behind the book;
 - pages that bend as they turn;
 - a dark pill bar with ← label → controls; holding an arrow flicks through pages;
-- a Menu button that opens a Reading tools panel;
+- a Contents button (or `C`) beside it, opening the 50 words grouped by region;
+- a Menu button that opens a Reading tools panel (sound, English, copy link);
+- a small "No Word For It" wordmark top left that scrolls back up to the landing;
 - small credit text in the corners.
 
 A landing comes before the book, modelled on zapier.com/zapconnect: one wide illustration pinned while you scroll, running from day to dusk to night, then fading into the book.
@@ -29,7 +31,7 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
 | `src/components/nwfi/Flow.tsx` | Animated grainy gradient for each place (WebGL). |
 | `src/components/nwfi/voice.ts` | `speak()`, `stopVoice()`, `hasAudio()`. |
 | `src/content/no-word-for-it/words.json` | The 50 words. |
-| `src/content/no-word-for-it/places.ts` | `PLACES[id].lang` (BCP-47 code) for the browser voice. |
+| `src/content/no-word-for-it/places.ts` | `PLACES[id].lang` (BCP-47 code) for the browser voice. `REGIONS` and `regionOf(place)` group the Contents list; add any new `place` to `REGION_OF`. |
 | `scripts/generate-audio.mjs` | Generates the ElevenLabs audio (see Audio). |
 | `public/no-word-for-it/hero.jpg` | The landing illustration (made with Figma AI). |
 | `public/no-word-for-it/audio/` | Audio files plus `manifest.json`. The manifest is currently `[]`. |
@@ -57,6 +59,13 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
 - Fallback timers: letters are shown after 1.6 s and the meaning after 5 s, in case the voice never starts.
 
 **Pages caught mid-turn.** These render with `still = true`, so `Flow` shows a still CSS version and no extra WebGL context is created.
+
+**Navigation.**
+- `panel` is `null`, `"contents"` or `"tools"`. Contents and Reading tools are separate panels: Contents has its own pill so it is one press (or `C`) away, rather than a tab inside Menu, and Menu no longer needs tabs.
+- The pill's word label also opens Contents. Opening it centres and focuses the current word. Escape closes either panel and hands focus back to the button that opened it.
+- `C` only works while the book fills the screen, not from the landing. It ignores Cmd, Ctrl and Alt combinations.
+- The wordmark (`.nw-mark`) sits where the landing's own wordmark does. Clicking it stops the voice, drops the word from the URL and smooth-scrolls to the top (instantly under reduced motion), so the landing plays back from night to day.
+- On phones the page count leaves the pill label (it is already on the page) so three pills fit at 375 px, and the giant title steps down under the wordmark.
 
 ### Flow.tsx
 
@@ -105,6 +114,7 @@ Then it writes `manifest.json`. Files that already exist are skipped. Flags: `--
 - **Native-speaker checks:** iktsuarpok, yaaburnee, shemomedjamo, kuleana and dadirri still need checking.
 - **Font dependency:** `--font-newsreader` is defined in the uncommitted `src/app/layout.tsx` changes, which belong to separate portfolio work. If those changes are dropped, the book falls back to Georgia.
 - **Dev overlay:** the Next dev indicator ("N") overlaps the bottom-left corner text. This happens in development only.
+- **Arrow keys on the landing:** ← and → still turn pages while you are up on the landing, out of sight. `C` is already limited to when the book is on screen; the arrows could use the same check.
 - **Browser preview lag:** in the in-app browser pane, screenshots can lag behind animations. Check state with JavaScript (inline styles or computed styles) before trusting a screenshot.
 
 ## How to check work
@@ -117,9 +127,9 @@ Run `next dev` and open `localhost:3000/no-word-for-it`. Check:
 
 ## Planned next chats (in order)
 
-1. **Navigation:**
-   - add a top-left "No Word For It" wordmark that scrolls back to the landing;
-   - add an always-visible Contents button (keyboard shortcut `C`) that opens the 50 words grouped by region.
+1. ~~**Navigation:**~~ done:
+   - top-left "No Word For It" wordmark that scrolls back to the landing;
+   - always-visible Contents button (keyboard shortcut `C`) that opens the 50 words grouped by region.
 2. **Audio:**
    - generate the voices and place sounds;
    - fade in each place's sound when its page lands;

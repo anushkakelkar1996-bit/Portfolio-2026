@@ -34,6 +34,40 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* The wordmark sits where the landing's did, and takes you back up to it. */
+.nw-mark {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 11;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 19px;
+  color: var(--ink);
+  font: 500 14px var(--font-inter), sans-serif;
+  text-decoration: none;
+  touch-action: manipulation;
+  user-select: none;
+  transition: transform 160ms var(--ease-out), opacity 160ms ease;
+}
+.nw-mark:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nw-mark:hover {
+    opacity: 0.66;
+  }
+}
+.nw-mark:focus {
+  outline: none;
+}
+.nw-mark:focus-visible {
+  outline: 1.5px solid var(--sun);
+  outline-offset: 0;
+}
+
 /* The title sits behind the book, cropped by it. */
 .nw-giant {
   position: absolute;
@@ -650,12 +684,41 @@
   background: rgb(255 255 255 / 0.12);
   color: #f6efe0;
 }
+.nw-panel-toc {
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(560px, calc(100svh - 120px));
+}
 .nw-toc {
-  list-style: none;
-  margin: 0;
+  position: relative;
   padding: 0 8px 10px;
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+.nw-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Region names stay pinned while their words scroll under them. */
+.nw-toc-h {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 12px 10px 6px;
+  background: #1d2448;
+  font: 500 12px var(--font-inter), sans-serif;
+  color: rgb(246 239 224 / 0.6);
+}
+.nw-toc section:first-child .nw-toc-h {
+  padding-top: 4px;
+}
+.nw-toc-c {
+  font-weight: 400;
+  color: rgb(246 239 224 / 0.4);
+  font-variant-numeric: tabular-nums;
 }
 .nw-toc button {
   width: 100%;
@@ -672,8 +735,17 @@
   text-align: left;
   cursor: pointer;
 }
+.nw-toc button {
+  transition: transform 120ms var(--ease-out), background-color 160ms ease;
+}
+.nw-toc button:active {
+  transform: scale(0.97);
+}
 .nw-toc button[aria-current="true"] {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.12);
+}
+.nw-toc button[aria-current="true"] .nw-toc-n {
+  color: #f0813a;
 }
 @media (hover: hover) and (pointer: fine) {
   .nw-toc button:hover {
@@ -787,8 +859,26 @@
   .nw-text {
     padding: 9% 9% 7%;
   }
+  /* Room for three pills on a phone: the page count is already on the page. */
+  .nw-bar {
+    gap: 6px;
+  }
   .nw-label {
-    min-width: 130px;
+    min-width: 96px;
+  }
+  .nw-label .nw-count {
+    display: none;
+  }
+  .nw-menu {
+    padding: 0 15px;
+  }
+  .nw-mark {
+    top: 10px;
+    left: 8px;
+  }
+  /* The giant title steps down to make room for the wordmark above it. */
+  .nw-giant {
+    top: 54px;
   }
 }
 
@@ -796,6 +886,9 @@
   .nw-book,
   .nw-shadow {
     transition: none;
+  }
+  .nw-panel {
+    transition: opacity 180ms ease;
   }
   .nw-word span {
     transition: opacity 180ms ease;

@@ -87,13 +87,19 @@
   pointer-events: none;
 }
 
+/* A zero-height mark on the title's baseline, measured to place the book. */
+.nw-giant-base {
+  display: inline-block;
+  width: 0;
+  height: 0;
+}
+
 .nw-stage {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
-  padding-top: clamp(40px, 9vh, 110px);
-  padding-bottom: 70px;
+  /* Top-aligned so the book always meets the title's feet, even at full size. */
+  place-items: start center;
   perspective: 2200px;
 }
 
@@ -875,6 +881,9 @@
   .nw-mark {
     top: 10px;
     left: 8px;
+  }
+  .nw-stage {
+    place-items: center;
   }
   /* The giant title steps down to make room for the wordmark above it. */
   .nw-giant {

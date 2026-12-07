@@ -44,7 +44,7 @@ export function Book({ words }: { words: Word[] }) {
 
   const [spread, setSpread] = useState(-1);
   const [turn, setTurn] = useState<Turn | null>(null);
-  const [size, setSize] = useState({ P: 420, H: 600, single: false });
+  const [size, setSize] = useState({ P: 420, H: 600, single: false, top: 110 });
   const [panel, setPanel] = useState<null | "contents" | "tools">(null);
   const [sound, setSound] = useState(true);
   const [english, setEnglish] = useState(true);
@@ -73,6 +73,7 @@ export function Book({ words }: { words: Word[] }) {
   const reduced = useRef(false);
   const soundRef = useRef(sound);
   const rootRef = useRef<HTMLDivElement>(null);
+  const baseRef = useRef<HTMLSpanElement>(null);
   const tocRef = useRef<HTMLDivElement>(null);
   // The control that opened a panel, so Escape can hand focus back to it.
   const opener = useRef<HTMLElement | null>(null);
@@ -85,23 +86,33 @@ export function Book({ words }: { words: Word[] }) {
   }, [sound]);
 
   // Size the book to the window: two pages side by side, or one on a phone.
+  // Its top edge starts just above the giant title's baseline, so the whole
+  // title shows and the book covers only the feet of the letters.
   useLayoutEffect(() => {
     const fit = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const single = vw < 820;
       const ratio = 0.7;
-      let H = Math.min(vh - (single ? 170 : 210), 760);
+      const base = baseRef.current?.getBoundingClientRect().top ?? 0;
+      const giant = baseRef.current?.parentElement;
+      const font = giant ? parseFloat(getComputedStyle(giant).fontSize) : 0;
+      const rootTop = rootRef.current?.getBoundingClientRect().top ?? 0;
+      const top = base ? Math.round(base - rootTop - font * (single ? 0 : 0.1)) : 110;
+      const bottom = 84; // room for the pill bar
+      let H = Math.min(vh - top - bottom, 760);
       let P = H * ratio;
       const room = single ? vw - 32 : (vw - 96) / 2;
       if (P > room) {
         P = room;
         H = P / ratio;
       }
-      setSize({ P: Math.round(P), H: Math.round(H), single });
+      setSize({ P: Math.round(P), H: Math.round(H), single, top });
     };
     fit();
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // The title's baseline moves once Newsreader loads.
+    document.fonts?.ready.then(fit).catch(() => {});
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
@@ -441,9 +452,10 @@ export function Book({ words }: { words: Word[] }) {
       </a>
       <h1 className="nw-giant" aria-hidden="true">
         No Word For It
+        <span className="nw-giant-base" ref={baseRef} />
       </h1>
 
-      <div className="nw-stage">
+      <div className="nw-stage" style={{ paddingTop: size.top, paddingBottom: 84 }}>
         <div
           className={`nw-book ${closed ? "is-closed" : ""}`}
           style={{

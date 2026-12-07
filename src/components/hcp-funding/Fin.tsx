@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* eslint-disable */
 "use client";
-// GENERATED from the design canvas (Fin.dc.html, Ctx.dc.html) by dc2tsx.py.
+// Converted once from the design canvas (Fin.dc.html, Ctx.dc.html) by dc2tsx.py, then edited by hand.
 // The Business Financing prototype screens, with their own state, exactly as
 // on the canvas. Classes are prefixed fx- / cx- so nothing leaks either way.
 import { Fragment } from "react";
@@ -131,7 +131,7 @@ class FinLogic extends DCLogic {
         if (aist === 'rec') return { text: 'I recommend Fundbox. It’s the best fit for your business right now.', rows: [{ k: 'Confidence', v: 'High' }, { k: 'Best for', v: 'Materials for a job' }], actLabel: 'Apply with Fundbox', act: () => {} };
         if (aist === 'gen') return { text: 'Fundbox is your best bet here. It should cost you around $850 to $950, and you’d likely pay it back in about 10 weeks. Pipe runs about $2,100 and Stripe is close to $2,000.' };
         if (aist === 'stale') return { text: 'Stripe didn’t respond just now, so its numbers are from Nov 28. Pipe’s and Fundbox’s are from today.', rows: [{ k: 'Fundbox, today', v: fb.fee }, { k: 'Pipe, today', v: pi.fee }, { k: 'Stripe, Nov 28', v: st.fee }], foot: 'Refresh before you decide. Stripe’s terms may have changed.', actLabel: 'Refresh offers', act: () => this.say('refresh') };
-        const r = { text: 'Fundbox costs least in total, but it’s also the smallest offer. Per $1,000 you’d borrow, it’s still the cheapest. The catch is how you pay it back.', rows: offers.map(o => ({ k: `${o.short} · ${o.max}`, v: `${o.fee} (${o.perK})` })), foot: 'Used: today’s offers from Stripe, Pipe and Fundbox. Partners set the amounts.' };
+        const r = { text: 'Fundbox costs least in total, but it’s also the smallest offer. Per $1,000 you’d borrow, it’s still the cheapest. The catch is how you pay it back.', rows: offers.slice().sort((a, b) => a.feeN - b.feeN).map(o => ({ k: o.short, v: `${o.fee} total` })), foot: 'Used: today’s offers from Stripe, Pipe and Fundbox. Partners set the amounts.' };
         if (aist === 'lowconf') { r.text += ' I’m less sure how long Stripe and Pipe take to pay back: you’ve only had card payments for 5 weeks.'; r.foot = 'Fees are exact. Payback time is an estimate.'; }
         return r;
       }

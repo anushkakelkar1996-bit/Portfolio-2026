@@ -101,7 +101,7 @@ export const work: WorkCard[] = [
     role: "Lead product designer",
     year: "2025",
     headline: "Designing AI you can trust with business financing",
-    story: "Pros couldn't tell which financing offer cost less. One page now compares every offer in dollars, with HCP AI to explain them.",
+    story: "Designed an AI assistant that helps Pros pick the best financing offer, cutting support tickets 46%.",
     stats: [],
     href: "/work/hcp-funding",
   },
@@ -112,7 +112,7 @@ export const work: WorkCard[] = [
     role: "Product designer, contract",
     year: "2024",
     headline: "Making monthly giving make sense",
-    story: "Fewer than 12% of donors gave monthly. The redesign explains it right where people choose.",
+    story: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%.",
     stats: [
       { value: "18%", label: "increase in retention" },
       { value: "60%", label: "more Monthly toggle clicks" },
@@ -127,7 +127,7 @@ export const work: WorkCard[] = [
     year: "2020 – 2023",
     // [REPLACE: draft headline and story until the Therapize case is written]
     headline: "Therapy that gets where you're from",
-    story: "A mental health marketplace for South Asians, designed as co-founder.",
+    story: "Co-founded and designed a mental health marketplace for South Asians, reaching ~65K people in 40 countries.",
     stats: [
       { value: "~65K", label: "people" },
       { value: "40", label: "countries" },

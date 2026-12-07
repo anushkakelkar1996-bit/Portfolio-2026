@@ -5,7 +5,9 @@
 */
 
 .hf { width: auto; padding: 0 0 120px; background: transparent; font-family: inherit; letter-spacing: normal; }
-.hf h1, .hf h2, .hf h3 { text-wrap: balance; }
+.hf h1 { text-wrap: balance; }
+/* text runs the full column; pretty wrapping avoids one-word last lines */
+.hf p, .hf li, .hf h2, .hf h3 { text-wrap: pretty; }
 .hf-board .hf-sec.hf-first { padding-top: 120px; }
 .hf .hf-hero { margin-top: 0; }
 
@@ -26,6 +28,67 @@
 /* captions next to the pickers wrap instead of running off the column */
 .hf .hf-row .hf-seg { flex: none; }
 .hf .hf-row .hf-cap { min-width: 0; white-space: normal; text-align: right; text-wrap: balance; }
+
+/* stat cards: label and source line up across the row, whatever wraps */
+.hf .hf-stats { grid-auto-rows: auto; }
+.hf .hf-stats > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 2px; }
+.hf .hf-stats.hf-tied i { align-self: start; }
+
+/* boundaries: the same four rows, aligned across the three columns */
+.hf .hf-auto { grid-auto-rows: auto; }
+.hf .hf-ac { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 6px; padding-bottom: 12px; }
+.hf .hf-ac ul { display: contents; }
+.hf .hf-ac li { margin: 0 12px; }
+.hf .hf-ac li + li { margin-top: 0; }
+
+/* live prototypes say so */
+.hf .hf-tag.hf-live { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.hf .hf-live:before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #0057ff; box-shadow: 0 0 0 3px rgba(0, 87, 255, 0.16); animation: hf-pulse 2.4s ease-in-out infinite; }
+.hf .hf-tag.hf-tag-hero { position: relative; left: auto; top: auto; display: flex; width: max-content; max-width: calc(100% - 28px); margin: 32px auto -16px; }
+@keyframes hf-pulse { 50% { box-shadow: 0 0 0 6px rgba(0, 87, 255, 0.06); } }
+@media (prefers-reduced-motion: reduce) { .hf .hf-live:before { animation: none; } }
+
+/* dropped versions: marked plainly, not in alarm red */
+.hf .hf-bad .hf-mk { box-shadow: 0 0 0 1.5px #8f8b83; }
+.hf .hf-bad .hf-mk em { background: #5e5b55; }
+.hf .hf-bad .hf-vt > span { color: var(--ink3); }
+
+/* the no-recommendation decision: what HCP AI can say, what stays with the Pro */
+.hf .hf-cvs { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.hf .hf-cvs-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
+.hf .hf-cvs p.hf-q { font-size: 28px; }
+.hf .hf-say { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hf .hf-say-c { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; border-radius: 16px; background: var(--tint); }
+.hf .hf-say-c.hf-no { background: var(--sf); }
+.hf .hf-say-c > span { margin-bottom: 4px; color: var(--acc); font-size: 13px; font-weight: 500; }
+.hf .hf-say-c.hf-no > span { color: var(--ink2); }
+.hf .hf-say .hf-qb { font-size: 13px; line-height: 1.4; padding: 7px 12px; background: #fff; }
+.hf .hf-say .hf-no .hf-qb { color: var(--ink); font-family: inherit; font-weight: 400; box-shadow: inset 0 0 0 1px var(--line); }
+
+/* reflections: the case's art-header cards, each with a small piece of the product */
+.hf .hf-learns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.hf .hf-learn { display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: 22px; background: var(--sf); font-size: inherit; font-weight: 400; letter-spacing: normal; }
+.hf .hf-lv { height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 10px; padding: 0 24px; background: var(--tint); font-family: var(--font-manrope), Manrope, sans-serif; color: #15181d; }
+.hf .hf-lcard { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -14px rgba(20, 30, 60, 0.4); font-size: 13px; line-height: 1.45; }
+.hf .hf-lcard p { margin: 0; color: #15181d; }
+.hf .hf-lcard b { font-weight: 600; }
+.hf .hf-lcard .hf-lwas { color: #5e6573; text-decoration: line-through; text-decoration-color: rgba(94, 101, 115, 0.7); }
+.hf .hf-larr { align-self: center; width: 0; height: 14px; border-left: 1.5px solid #9fb2d6; position: relative; }
+.hf .hf-larr:after { content: ""; position: absolute; left: -5px; bottom: -2px; border: 4.5px solid transparent; border-top: 6px solid #9fb2d6; border-bottom: 0; }
+.hf .hf-lrow { display: flex; justify-content: space-between; gap: 8px; }
+.hf .hf-lrow span { color: #4b5468; }
+.hf .hf-lsrc { margin-top: 2px; padding-top: 8px; border-top: 1px solid #eef0f4; color: #5e6573; font-size: 11.5px; }
+.hf .hf-lnext { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hf .hf-lnext li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #fff; box-shadow: inset 0 0 0 1px #d5deef; font-size: 13px; line-height: 1.35; color: #15181d; }
+.hf .hf-lnext li i { flex: none; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%; background: #e5eeff; color: #0040c0; font-size: 11px; font-weight: 600; font-style: normal; }
+.hf .hf-lt { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 26px; }
+.hf .hf-lt > span { margin: 0; color: var(--acc); font-size: 13px; font-weight: 500; }
+.hf .hf-learn .hf-lrow span { display: inline; margin: 0; font-size: inherit; font-weight: 400; }
+.hf .hf-lt p { color: var(--ink); font-size: 16px; line-height: 1.55; }
+
+/* contrast: quiet text stays at 4.5:1 or better on white and on the sand cards */
+.hf { --ink3: #6c6860; --ink-3: #6c6860; }
+.hf .hf-mno { color: #5e6573; }
 
 /* the main column, not the window, decides when grids stack */
 @container case (max-width: 900px) {
@@ -53,8 +116,11 @@
   .hf .hf-two, .hf .hf-hmw, .hf .hf-cvs, .hf .hf-dhead { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .hf .hf-hmw, .hf .hf-cvs { padding: 28px; }
   .hf .hf-hmw p, .hf .hf-cvs p.hf-q { font-size: 24px; }
+  .hf .hf-learns { grid-template-columns: minmax(0, 1fr); }
+  .hf .hf-cvs-h { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 }
 @container case (max-width: 640px) {
+  .hf .hf-say { grid-template-columns: minmax(0, 1fr); }
   .hf .hf-three, .hf .hf-auto, .hf .hf-wq3, .hf .hf-vers, .hf .hf-shifts, .hf .hf-rules, .hf .hf-story { grid-template-columns: minmax(0, 1fr); }
   .hf .hf-flowx { padding: 20px; }
   .hf .hf-sh p { white-space: normal; flex-wrap: wrap; }

@@ -71,7 +71,13 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </div>
           <p className="who">
             <b>{site.name}</b>
-            <span className="soft">{site.bio}</span>
+            <span className="soft">
+              {site.bio.split("side project")[0]}
+              <Link className="sp" href={path === "/" ? "#projects" : "/#projects"}>
+                side project
+              </Link>
+              {site.bio.split("side project")[1]}
+            </span>
           </p>
         </div>
 

@@ -63,7 +63,7 @@
 .home .ix { margin-top: 64px; display: grid; gap: 20px; font-size: 17px; line-height: 1.6; }
 .home .ix p { margin: 0; }
 .home .who b { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 6px; }
-.home .who .soft { display: block; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; }
+.home .who .soft { display: block; max-width: 32ch; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
 
 /* experience sentence: same size and rhythm as the bio, lighter lead-ins */
 .home .xs { font-size: 15.5px; line-height: 1.6; color: var(--ink-3); }
@@ -609,3 +609,5 @@
   .home .chips { margin-left: -12px; }
 }
 @media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk { transition: none; } }
+.home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.home .who .sp:hover { text-decoration-color: currentColor; }

@@ -6,7 +6,7 @@ export const site = {
   shortName: "Ak",
   role: "Product designer",
   // The line under your name in the sidebar.
-  bio: "Product designer with 7 years across consumer fintech, health tech and AI-powered experiences.",
+  bio: "Product designer with 7 years in fintech, health tech and AI. I design in pixels and code, and I'm always cooking up a side project.",
   // [REPLACE: your public contact email]
   email: "hello@example.com",
   description:

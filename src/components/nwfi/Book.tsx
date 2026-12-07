@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, ReactNode, RefObject } from "react";
 import { PLACES, REGIONS, regionOf } from "@/content/no-word-for-it/places";
 import { Flow, stillFlow } from "./Flow";
+import { pageTurn } from "./sfx";
 import { hasAudio, speak, stopVoice } from "./voice";
 
 export type Word = {
@@ -70,6 +71,7 @@ export function Book({ words }: { words: Word[] }) {
   const interacted = useRef(false);
   const ambience = useRef<HTMLAudioElement | null>(null);
   const reduced = useRef(false);
+  const soundRef = useRef(sound);
   const rootRef = useRef<HTMLDivElement>(null);
   const tocRef = useRef<HTMLDivElement>(null);
   // The control that opened a panel, so Escape can hand focus back to it.
@@ -78,6 +80,9 @@ export function Book({ words }: { words: Word[] }) {
   useEffect(() => {
     spreadRef.current = spread;
   }, [spread]);
+  useEffect(() => {
+    soundRef.current = sound;
+  }, [sound]);
 
   // Size the book to the window: two pages side by side, or one on a phone.
   useLayoutEffect(() => {
@@ -172,6 +177,7 @@ export function Book({ words }: { words: Word[] }) {
         return;
       }
       stopVoice();
+      if (soundRef.current) pageTurn();
       if (reduced.current) {
         setSpread(to);
         return;

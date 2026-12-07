@@ -15,6 +15,8 @@ export type Speak = {
   onEnd: () => void;
 };
 
+import { audioCtx } from "./sfx";
+
 const BASE = "/no-word-for-it/audio";
 // Women's voices that ship with macOS, iOS, Windows, Chrome and Android, across the book's languages.
 const FEMALE =
@@ -46,9 +48,59 @@ async function alignment(id: string) {
   return cache.get(id)!;
 }
 
+// How loud the voice is right now, 0 to 1, for the gradients to move with.
+// ElevenLabs files are measured; the browser voice can't be, so it is
+// estimated from when each letter is said.
+let meter: (() => number) | null = null;
+export const voiceLevel = () => (meter ? Math.min(1, Math.max(0, meter())) : 0);
+
+const meters = new WeakMap<HTMLAudioElement, () => number>();
+function measure(el: HTMLAudioElement) {
+  if (meters.has(el)) return meters.get(el)!;
+  const c = audioCtx();
+  // Routing through a context that isn't running would silence the voice.
+  if (!c || c.state !== "running") return null;
+  try {
+    const an = c.createAnalyser();
+    an.fftSize = 512;
+    c.createMediaElementSource(el).connect(an).connect(c.destination);
+    const buf = new Uint8Array(an.fftSize);
+    const read = () => {
+      an.getByteTimeDomainData(buf);
+      let sum = 0;
+      for (const v of buf) sum += ((v - 128) / 128) ** 2;
+      return Math.sqrt(sum / buf.length) * 4;
+    };
+    meters.set(el, read);
+    return read;
+  } catch {
+    return null;
+  }
+}
+
+// Each letter lands as a soft swell that fades, like a syllable.
+const letterMeter = (starts: number[]) => {
+  const t0 = performance.now() / 1000;
+  return () => {
+    const t = performance.now() / 1000 - t0;
+    let v = 0;
+    for (const s of starts) if (t >= s) v = Math.max(v, Math.exp(-(t - s) * 7));
+    return v * 0.9;
+  };
+};
+// The meaning has no letter times, so it gets a gentle speech-like rhythm.
+const talkMeter = () => {
+  const t0 = performance.now() / 1000;
+  return () => {
+    const t = performance.now() / 1000 - t0;
+    return 0.3 + 0.3 * Math.abs(Math.sin(t * 9.5) * Math.sin(t * 2.3));
+  };
+};
+
 export function stopVoice() {
   current?.stop();
   current = null;
+  meter = null;
 }
 
 export async function speak(s: Speak) {
@@ -72,8 +124,17 @@ function playFiles(s: Speak, align: Alignment, token: { stop: () => void }) {
     word.pause();
     meaning.pause();
   };
-  word.addEventListener("playing", () => s.onLetters(align.character_start_times_seconds), { once: true });
+  word.addEventListener(
+    "playing",
+    () => {
+      s.onLetters(align.character_start_times_seconds);
+      meter = measure(word) ?? letterMeter(align.character_start_times_seconds);
+    },
+    { once: true },
+  );
+  meaning.addEventListener("playing", () => (meter = measure(meaning) ?? talkMeter()), { once: true });
   word.addEventListener("ended", () => {
+    meter = null;
     if (stopped) return;
     if (!s.english) return s.onEnd();
     setTimeout(() => {
@@ -82,7 +143,10 @@ function playFiles(s: Speak, align: Alignment, token: { stop: () => void }) {
       meaning.play().catch(() => s.onEnd());
     }, 450);
   });
-  meaning.addEventListener("ended", () => !stopped && s.onEnd());
+  meaning.addEventListener("ended", () => {
+    meter = null;
+    if (!stopped) s.onEnd();
+  });
   word.play().catch(() => playSynth(s, token));
 }
 
@@ -124,9 +188,12 @@ function playSynth(s: Speak, token: { stop: () => void }) {
   u.onstart = () => {
     const n = [...s.text].length;
     const per = Math.min(0.11, 0.9 / n);
-    s.onLetters([...s.text].map((_, i) => i * per));
+    const starts = [...s.text].map((_, i) => i * per);
+    s.onLetters(starts);
+    meter = letterMeter(starts);
   };
   u.onend = () => {
+    meter = null;
     if (stopped) return;
     if (!s.english) return s.onEnd();
     setTimeout(() => {
@@ -138,7 +205,11 @@ function playSynth(s: Speak, token: { stop: () => void }) {
       if (ev) m.voice = ev;
       // Unhurried, so the meaning lands softly.
       m.rate = 0.88;
-      m.onend = () => !stopped && s.onEnd();
+      m.onstart = () => !stopped && (meter = talkMeter());
+      m.onend = () => {
+        meter = null;
+        if (!stopped) s.onEnd();
+      };
       synth.speak(m);
     }, 450);
   };

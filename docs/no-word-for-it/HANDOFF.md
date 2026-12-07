@@ -29,7 +29,8 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
 | `src/components/nwfi/Book.tsx` | The book. The model is described below the table. |
 | `src/components/nwfi/Hero.tsx` | Scroll-scrubbed landing. Progress `p` is eased toward the scroll position, and layers are found by `data-l`. A `#word` link in the URL skips it. |
 | `src/components/nwfi/Flow.tsx` | Animated grainy gradient for each place (WebGL). |
-| `src/components/nwfi/voice.ts` | `speak()`, `stopVoice()`, `hasAudio()`. |
+| `src/components/nwfi/voice.ts` | `speak()`, `stopVoice()`, `hasAudio()`, `voiceLevel()` (0–1 loudness for the gradients). The browser fallback prefers women's voices. |
+| `src/components/nwfi/sfx.ts` | `pageTurn()`: the paper sound, synthesised (no file). `audioCtx()`: the one shared audio context. |
 | `src/content/no-word-for-it/words.json` | The 50 words. |
 | `src/content/no-word-for-it/places.ts` | `PLACES[id].lang` (BCP-47 code) for the browser voice. `REGIONS` and `regionOf(place)` group the Contents list; add any new `place` to `REGION_OF`. |
 | `scripts/generate-audio.mjs` | Generates the ElevenLabs audio (see Audio). |
@@ -130,11 +131,10 @@ Run `next dev` and open `localhost:3000/no-word-for-it`. Check:
 1. ~~**Navigation:**~~ done:
    - top-left "No Word For It" wordmark that scrolls back to the landing;
    - always-visible Contents button (keyboard shortcut `C`) that opens the 50 words grouped by region.
-2. **Audio:**
-   - generate the voices and place sounds;
-   - fade in each place's sound when its page lands;
-   - add a paper page-turn sound whose pitch follows how fast you flick.
-3. **Voice-reactive gradients:** the loudness of the spoken word drives the `Flow` gradient. Needs the audio from chat 2.
+2. **Audio:** mostly done.
+   - Done: the page-turn sound is made in code (`sfx.ts`) and rises in pitch the faster you flick. Ambience fade-in was already wired in `Book.tsx`.
+   - Left: the user runs `scripts/generate-audio.mjs` with a woman's ElevenLabs voice. Ambience costs far more credits than the voice (sound effects are billed per second), so `--no-ambience` is the cheap first run.
+3. ~~**Voice-reactive gradients:**~~ done. `Flow` reads `voiceLevel()` each frame: the colour ripples, brightens and speeds up with loudness. ElevenLabs files are measured with an analyser; the browser voice can't be, so it is estimated from letter timings. Desktop only: on phones the gradient is a still CSS band.
 4. **Say it back:** the reader holds a button and says the word; the microphone captures it and the site scores the pronunciation letter by letter, inking the letters as the narrator's voice does now.
 5. **Process page:** the case study write-up covering the decisions, how the letters sync to the voice, the page bend, and what was cut (stamps, illustrations).
 

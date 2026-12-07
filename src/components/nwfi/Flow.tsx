@@ -6,6 +6,7 @@
 // of the same colours, so only the open pages ever run a canvas.
 
 import { useEffect, useRef } from "react";
+import { voiceLevel } from "./voice";
 
 export const PALETTES: [string, string, string, string][] = [
   ["#3d8fc4", "#7fc8a9", "#f5b8c8", "#ffe08a"], // meadow
@@ -26,7 +27,7 @@ export function look(i: number) {
 const VERT = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const FRAG = `
 precision highp float;
-uniform vec2 res; uniform float t; uniform float seed; uniform int mode;
+uniform vec2 res; uniform float t; uniform float seed; uniform int mode; uniform float amp;
 uniform vec3 c0; uniform vec3 c1; uniform vec3 c2; uniform vec3 c3;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -38,7 +39,8 @@ void main(){
   vec2 uv = gl_FragCoord.xy / res;
   vec2 p = uv; p.x *= res.x / res.y;
   float tt = t * .045;
-  vec2 q = p * 1.5 + seed;
+  // While the voice speaks, the colour swells and ripples with its loudness.
+  vec2 q = p * 1.5 + seed + amp * .35 * vec2(noise(p * 3. + t * .9), noise(p * 3. - t * .9));
   float v;
   if (mode == 0) {
     vec2 w = vec2(fbm(q + tt), fbm(q + vec2(5.2, 1.3) - tt));
@@ -63,6 +65,7 @@ void main(){
   vec3 col = mix(c0, c1, smoothstep(.18, .46, v));
   col = mix(col, c2, smoothstep(.42, .62, v));
   col = mix(col, c3, smoothstep(.6, .82, v));
+  col += amp * .07;
   col += (hash(gl_FragCoord.xy + fract(t * 7.) * 91.) - .5) * .11;
   gl_FragColor = vec4(col, 1.);
 }`;
@@ -134,14 +137,20 @@ export function Flow({ index, live }: { index: number; live: boolean }) {
     fit();
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const t0 = performance.now() - seed * 9000;
+    // Time runs faster while the voice speaks, so the motion quickens without jumping.
+    let clock = seed * 9;
+    let amp = 0;
     let raf = 0;
     let last = 0;
     const draw = (now: number) => {
       raf = reduced ? 0 : requestAnimationFrame(draw);
       if (now - last < 33) return; // ~30fps is plenty for something this slow
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
-      gl.uniform1f(u("t"), (now - t0) / 1000);
+      amp += ((reduced ? 0 : voiceLevel()) - amp) * 0.3;
+      clock += dt * (1 + amp * 4);
+      gl.uniform1f(u("amp"), amp);
+      gl.uniform1f(u("t"), clock);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       canvas.classList.add("is-on");
     };

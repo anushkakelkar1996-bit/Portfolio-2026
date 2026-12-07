@@ -16,6 +16,9 @@ export type Speak = {
 };
 
 const BASE = "/no-word-for-it/audio";
+// Women's voices that ship with macOS, iOS, Windows, Chrome and Android, across the book's languages.
+const FEMALE =
+  /\b(female|woman|samantha|karen|moira|tessa|serena|kate|stephanie|martha|fiona|victoria|allison|ava|susan|zoe|kyoko|o-ren|joana|catarina|luciana|ellen|sara|alva|klara|nora|satu|anna|petra|helena|amelie|audrey|aurelie|marie|monica|paulina|marisol|alice|federica|melina|milena|katya|zuzana|lana|tingting|ting-ting|sin-ji|mei-jia|yuna|kanya|lekha|damayanti|laila|mariska|ewa|zosia|ioana|yelda|carmit|libby|sonia|hazel|aria|jenny|zira|nanami|haruka|heami|xiaoxiao|huihui|swara|kalpana|neerja|hoda|salma|tünde|amira|nicky|catherine)\b/i;
 let current: { stop: () => void } | null = null;
 const cache = new Map<string, Promise<Alignment | null>>();
 // The generator writes a list of the words it has voiced, so the page asks
@@ -97,8 +100,19 @@ function playSynth(s: Speak, token: { stop: () => void }) {
     synth.cancel();
   };
   const voices = synth.getVoices();
-  const pick = (lang: string) =>
-    voices.find((v) => v.lang === lang) ?? voices.find((v) => v.lang.startsWith(lang.split("-")[0]));
+  // Browsers don't say which voices are women's, so prefer known names,
+  // and the better-sounding Enhanced or Premium versions where installed.
+  const rank = (v: SpeechSynthesisVoice) =>
+    (FEMALE.test(v.name) ? 2 : 0) + (/enhanced|premium|natural|neural/i.test(v.name) ? 1 : 0);
+  const best = (list: SpeechSynthesisVoice[]) => list.sort((x, y) => rank(y) - rank(x))[0];
+  const pick = (lang: string) => {
+    const norm = (l: string) => l.replace("_", "-").toLowerCase();
+    const exact = voices.filter((v) => norm(v.lang) === lang.toLowerCase());
+    const near = voices.filter((v) => norm(v.lang).startsWith(lang.split("-")[0].toLowerCase()));
+    const e = best(exact);
+    // A woman's voice from a neighbouring accent beats a man's from the right one.
+    return e && FEMALE.test(e.name) ? e : best(near) ?? e;
+  };
 
   const u = new SpeechSynthesisUtterance(s.text);
   u.lang = s.lang;
@@ -122,7 +136,8 @@ function playSynth(s: Speak, token: { stop: () => void }) {
       m.lang = "en-GB";
       const ev = pick("en-GB");
       if (ev) m.voice = ev;
-      m.rate = 0.92;
+      // Unhurried, so the meaning lands softly.
+      m.rate = 0.88;
       m.onend = () => !stopped && s.onEnd();
       synth.speak(m);
     }, 450);

@@ -29,7 +29,9 @@ export default function Home() {
           <SectionTabs />
           <section id="work" aria-label="Work">
             <div className="cases">
-              {work.map((c, i) => (i === 0 ? <Lead key={c.id} card={c} /> : <Half key={c.id} card={c} />))}
+              {work.map((c) => (
+                <Case key={c.id} card={c} />
+              ))}
             </div>
           </section>
 
@@ -108,59 +110,28 @@ const COVERS: Record<Cover, (props: { bg: string }) => React.ReactNode> = {
   tz: TzCover,
 };
 
-// The parts every work card shares, in order: logo line with the open arrow,
-// then the headline. The whole card is the link.
-function CaseHead({ card, story }: { card: WorkCard; story?: boolean }) {
+// A case: the product on its tint, then the headline, label and story below.
+// The whole card is the link.
+function Case({ card }: { card: WorkCard }) {
+  const Cover = COVERS[card.cover];
   const logo = jobs.find((j) => j.company === card.company)?.logo;
   return (
-    <>
-      <div className="sid">
-        {logo && (
-          <span className="slogo" style={{ background: logo.bg, color: logo.fg }} aria-hidden="true">
-            {logo.img ? <img src={logo.img} alt="" /> : card.company[0]}
-          </span>
-        )}
-        <span>
-          {card.company} · {card.year}
-        </span>
-        {card.href && (
-          <span className="ext" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 3h7v7M13 3 4 12" />
-            </svg>
-          </span>
-        )}
-      </div>
-      <div>
-        <h3>{card.href ? <Link href={card.href} className="stretch">{card.headline}</Link> : card.headline}</h3>
-        {story && <p className="story">{card.story}</p>}
-      </div>
-    </>
-  );
-}
-
-// The lead: full width, story left, product right.
-function Lead({ card }: { card: WorkCard }) {
-  const Cover = COVERS[card.cover];
-  return (
-    <article className="card wide lead" id={card.id}>
-      <div className="sbody">
-        <CaseHead card={card} story />
-      </div>
+    <article className="card case" id={card.id}>
       <Cover bg={coverTints[card.cover]} />
-    </article>
-  );
-}
-
-// The pair: product on top, the same parts below.
-function Half({ card }: { card: WorkCard }) {
-  const Cover = COVERS[card.cover];
-  return (
-    <article className="card half" id={card.id} style={{ background: coverTints[card.cover] }}>
-      <div className="sbody">
-        <CaseHead card={card} story />
+      <div className="cbody">
+        <div className="crow">
+          <h3>{card.href ? <Link href={card.href} className="stretch">{card.headline}</Link> : card.headline}</h3>
+          <span className="cmeta">
+            {logo && (
+              <span className="slogo" style={{ background: logo.bg, color: logo.fg }} aria-hidden="true">
+                {logo.img ? <img src={logo.img} alt="" /> : card.company[0]}
+              </span>
+            )}
+            {card.company} · {card.year}
+          </span>
+        </div>
+        <p className="story">{card.story}</p>
       </div>
-      <Cover bg={coverTints[card.cover]} />
     </article>
   );
 }

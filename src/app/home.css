@@ -548,3 +548,36 @@
 }
 /* hover cards on the bio names only make sense with a mouse; on phones they pushed the page sideways */
 @media (max-width: 960px), (hover: none) { .home .side .tip { display: none; } }
+
+/* ---------- desktop layout: one composed spread, centred ----------
+   The sidebar gets more room; the work column is capped so cards don't stretch. */
+@media (min-width: 961px) {
+  .home .shell { max-width: 1440px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
+  .home .side { padding-right: 64px; padding-left: max(48px, env(safe-area-inset-left, 0px)); }
+  .home .main { max-width: 960px; width: 100%; justify-self: end; }
+}
+
+/* ---------- work cards: product on its tint, caption below ---------- */
+.home .cases { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.home .card.case { display: flex; flex-direction: column; height: auto; background: #fff; }
+.home .card.case > .media { position: relative; flex: none; height: 400px; margin: 0; border-radius: 0; aspect-ratio: auto; display: block; overflow: hidden; background: var(--bg); }
+/* the Business Financing window, centred, running off the bottom edge */
+.home .card.case .fv .stage { position: absolute; top: 52px; left: 0; right: 0; width: min(540px, 70%); margin: 0 auto; padding: 0; display: block; }
+/* phones rise from the bottom edge */
+.home .card.case .pcov .stage { position: absolute; top: 44px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
+.home .card.case .cbody { padding: 22px 28px 26px; }
+.home .card.case .crow h3 { font-size: 20px; line-height: 1.3; text-wrap: balance; }
+.home .card.case .cmeta { display: inline-flex; align-items: center; gap: 8px; }
+.home .card.case .cmeta .slogo { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
+.home .card.case .story { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
+
+@media (max-width: 960px) {
+  .home .cases { gap: 14px; }
+  .home .card.case > .media { height: 320px; }
+  .home .card.case .fv .stage { top: 28px; width: calc(100% - 40px); }
+  .home .card.case .pcov .stage { top: 28px; }
+  .home .card.case .cbody { padding: 18px 20px 22px; }
+  .home .card.case .crow { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
+  .home .card.case .crow h3 { font-size: 19px; }
+  .home .card.case .story { font-size: 15px; }
+}

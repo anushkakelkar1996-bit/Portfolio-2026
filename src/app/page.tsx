@@ -156,11 +156,11 @@ function Lead({ card }: { card: WorkCard }) {
 function Half({ card }: { card: WorkCard }) {
   const Cover = COVERS[card.cover];
   return (
-    <article className="card half" id={card.id}>
-      <Cover bg={coverTints[card.cover]} />
+    <article className="card half" id={card.id} style={{ background: coverTints[card.cover] }}>
       <div className="sbody">
-        <CaseHead card={card} />
+        <CaseHead card={card} story />
       </div>
+      <Cover bg={coverTints[card.cover]} />
     </article>
   );
 }

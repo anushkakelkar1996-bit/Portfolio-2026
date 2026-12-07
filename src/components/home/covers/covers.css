@@ -39,19 +39,20 @@
 /* ---------- the pair: same build as the lead ----------
    The tint fills the card, the label and headline sit at the top, and the
    phone rises from the bottom edge, cropped by it. */
-.home .card.half { height: 560px; }
-.home .card.half > .media { position: absolute; inset: 0; margin: 0; border-radius: inherit; aspect-ratio: auto; display: block; }
-.home .card.half .stage { position: absolute; top: 168px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
-.home .card.half .sbody { position: absolute; inset: 0 0 auto; z-index: 3; gap: 20px; padding: 32px 32px 0; pointer-events: none; }
+.home .card.half { height: 560px; display: flex; flex-direction: column; }
+.home .card.half > .media { position: relative; flex: 1; min-height: 0; margin: 0; border-radius: 0; aspect-ratio: auto; display: block; background: none; overflow: visible; }
+.home .card.half .stage { position: relative; top: 0; left: 0; right: 0; height: auto; padding: 28px 0 0; display: flex; justify-content: center; }
+.home .card.half .sbody { position: relative; z-index: 3; gap: 20px; padding: 32px 32px 0; pointer-events: none; }
 .home .card.half .sbody a { pointer-events: auto; }
 .home .card.half h3 { margin: 0; font-size: 21px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+.home .card.half .story { margin: 8px 0 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; max-width: 44ch; text-wrap: pretty; }
 .home .card.half .ext { background: rgba(255, 255, 255, 0.7); border-color: transparent; }
 .home .card.half:hover .ext { background: #fff; }
 
 @media (max-width: 960px) {
   .home .card.half { height: 520px; }
   .home .card.half .sbody { padding: 24px 22px 0; }
-  .home .card.half .stage { top: 150px; }
+  .home .card.half .stage { padding-top: 22px; }
 }
 
 /* ---------- Housecall Pro funding: the Business Financing page + HCP AI ---------- */
@@ -135,4 +136,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home .fv-skel i, .home .fv-dots i { animation: none; }
+}
+
+/* the grain covers the whole small card now that the text sits above the cover */
+.home .card.half > .media::after { display: none; }
+.home .card.half::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; background-image: var(--grain); }
+
+/* the pair shares its rows, so both phones start at the same height whatever the copy length */
+.home .card.half { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; height: auto; }
+.home .card.half > .media { height: 380px; flex: none; }
+@media (max-width: 960px) {
+  .home .card.half { display: flex; grid-row: auto; height: 520px; }
+  .home .card.half > .media { height: auto; flex: 1; }
 }

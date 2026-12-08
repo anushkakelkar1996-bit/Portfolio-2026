@@ -2,33 +2,30 @@
 
 .home.play { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); background: var(--paper); }
 
-/* The canvas: a quiet dot grid, wide and a little taller than the screen. */
+/* The canvas: one screen tall, edge to edge, a quiet dot grid that fades
+   out toward the edges so nothing looks boxed in. */
 .play .pg-canvas {
   position: relative;
-  max-width: 1360px;
-  margin: 0 auto;
-  aspect-ratio: 1.45;
-  min-height: 760px;
-  background-image: radial-gradient(circle, #d9d6cf 1px, transparent 1.3px);
-  background-size: 26px 26px;
+  height: calc(100dvh - var(--nav-h, 64px));
+  min-height: 640px;
+  max-height: 980px;
+  overflow: hidden;
+  background-image: radial-gradient(circle, #dedbd4 1px, transparent 1.2px);
+  background-size: 24px 24px;
   background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 60%, transparent 100%);
-  mask-image: radial-gradient(ellipse 75% 70% at 50% 48%, #000 60%, transparent 100%);
 }
-/* Mask only the dots, not the pieces: the pieces live in their own layer. */
-.play .pg-canvas { -webkit-mask-image: none; mask-image: none; }
 .play .pg-canvas::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 80% 75% at 50% 48%, transparent 55%, var(--paper) 100%);
+  background: radial-gradient(ellipse 70% 65% at 50% 46%, transparent 40%, var(--paper) 100%);
   pointer-events: none;
 }
 
-.play .pg-head { position: absolute; left: 50%; top: 33%; transform: translate(-50%, -50%); width: min(440px, 80%); text-align: center; z-index: 0; }
-.play .pg-ico { display: block; margin: 0 auto; width: 30px; height: 30px; color: var(--ink-3); }
-.play .pg-head h1 { margin: 12px 0 0; font-family: var(--font-inter), system-ui, sans-serif; font-variation-settings: "opsz" 32; font-weight: 500; font-size: clamp(56px, 6vw, 84px); line-height: 1; letter-spacing: -0.045em; }
-.play .pg-head p { margin: 18px auto 0; color: var(--ink-3); font-size: 17px; line-height: 1.5; text-wrap: balance; }
+.play .pg-head { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); width: min(380px, 70%); text-align: center; }
+.play .pg-ico { display: block; margin: 0 auto; width: 22px; height: 22px; color: var(--ink-3); }
+.play .pg-head h1 { margin: 14px 0 0; font-family: var(--font-inter), system-ui, sans-serif; font-variation-settings: "opsz" 32; font-weight: 500; font-size: clamp(44px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.04em; }
+.play .pg-head p { margin: 14px auto 0; color: var(--ink-3); font-size: 15px; line-height: 1.5; text-wrap: balance; }
 
 .play .pg-pieces { list-style: none; margin: 0; padding: 0; }
 .play .pg-piece {
@@ -41,24 +38,28 @@
 .play .pg-print {
   display: block;
   width: 100%;
-  padding: 8px;
+  padding: 5px;
   border: 0;
-  border-radius: 20px;
+  border-radius: 16px;
   background: #fff;
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04), 0 18px 36px -24px rgba(20, 19, 17, 0.22);
+  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 1px 2px rgba(20, 19, 17, 0.04), 0 12px 28px -18px rgba(20, 19, 17, 0.2);
   transform: rotate(var(--tilt));
   transition: transform 0.5s var(--spring), box-shadow 0.4s ease;
 }
-.play .pg-print .media { border-radius: 13px; pointer-events: none; }
-.play .pg-print:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 2px 4px rgba(20, 19, 17, 0.05), 0 28px 48px -28px rgba(20, 19, 17, 0.3); }
-.play .pg-piece.held .pg-print { cursor: grabbing; transform: rotate(calc(var(--tilt) * 0.4)) scale(1.04); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 4px 8px rgba(20, 19, 17, 0.06), 0 40px 60px -30px rgba(20, 19, 17, 0.34); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.play .pg-cap { margin: 16px auto 0; max-width: 88%; text-align: center; color: var(--ink-2); font-size: 15px; line-height: 1.45; text-wrap: balance; transform: rotate(calc(var(--tilt) * 0.5)); pointer-events: none; }
+.play .pg-print .media { border-radius: 11px; pointer-events: none; }
+.play .pg-print:hover { transform: rotate(calc(var(--tilt) * 0.3)) translateY(-3px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 2px 4px rgba(20, 19, 17, 0.04), 0 22px 40px -24px rgba(20, 19, 17, 0.28); }
+.play .pg-piece.held .pg-print { cursor: grabbing; transform: rotate(calc(var(--tilt) * 0.3)) scale(1.04); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 4px 8px rgba(20, 19, 17, 0.05), 0 34px 54px -28px rgba(20, 19, 17, 0.32); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.play .pg-cap { margin: 12px auto 0; max-width: 92%; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; text-wrap: balance; transform: rotate(calc(var(--tilt) * 0.4)); pointer-events: none; }
 
-.play .pg-hint { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; color: var(--ink-3); font-size: 13px; white-space: nowrap; }
+.play .pg-hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; color: var(--ink-3); font-size: 12.5px; white-space: nowrap; opacity: 0.8; }
+
+/* small prints: the receipt keeps its proportions at canvas size */
+.play .pg-print .rcpt { width: 74%; padding: 10px 10px 12px; font-size: 8.5px; line-height: 1.35; }
+.play .pg-print .rcpt .row { padding: 3px 0; }
 
 /* ---------- write-up sheet ---------- */
 .home.pg-portal { position: static; isolation: auto; flex: none; background: none; }
@@ -93,7 +94,7 @@
 
 /* ---------- phones: a plain column, no drag ---------- */
 @media (max-width: 820px) {
-  .play .pg-canvas { aspect-ratio: auto; min-height: 0; padding: 48px 20px 72px; }
+  .play .pg-canvas { height: auto; max-height: none; min-height: 0; overflow: visible; padding: 48px 20px 72px; }
   .play .pg-canvas::before { display: none; }
   .play .pg-head { position: static; transform: none; width: auto; margin: 0 auto 48px; }
   .play .pg-pieces { display: grid; gap: 44px; }

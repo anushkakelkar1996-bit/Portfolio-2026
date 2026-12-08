@@ -1,0 +1,48 @@
+:root { --accent: #2f8a8a; } /* portfolio signature deep teal (marbles) */
+@page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #f2f2f0; }
+  body {
+    font-family: Inter, -apple-system, sans-serif;
+    font-size: 9.2pt; line-height: 1.36; color: #1a1a1a;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff;
+    padding: 0.5in 0.62in; box-shadow: 0 1px 4px rgba(0,0,0,.08);
+  }
+  h1 { font-size: 18pt; font-weight: 500; letter-spacing: -0.02em; }
+  .contact { color: var(--accent); margin-top: 3px; }
+  .contact a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.5pt; text-underline-offset: 2px; }
+  .intro { margin-top: 9px; }
+  h2 {
+    font-size: 8.4pt; font-weight: 500; color: var(--accent); letter-spacing: 0.04em;
+    text-transform: uppercase; margin: 13px 0 6px;
+    padding-bottom: 5px; border-bottom: 0.75pt solid var(--accent);
+  }
+  .role { margin-bottom: 8px; }
+  .role-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .role-title { font-weight: 500; }
+  .role-title span { color: #6b6b6b; font-weight: 400; }
+  .meta { color: #6b6b6b; white-space: nowrap; }
+  .context { color: #6b6b6b; margin-top: 1px; }
+  ul { margin-top: 4px; padding-left: 13px; }
+  li { margin-bottom: 1.5px; padding-left: 2px; }
+  li::marker { color: var(--accent); }
+  .edu { display: flex; justify-content: space-between; margin-bottom: 3px; }
+  .skills p { margin-bottom: 3px; }
+  .skills span { color: #6b6b6b; }
+
+  /* Gaps: visible on screen and in print until resolved */
+  .gap {
+    background: #fff3b0; color: #6b5300; font-size: 8.4pt;
+    padding: 0 4px; border-radius: 2px; white-space: normal;
+  }
+  @media print {
+    html { background: #fff; }
+    .page { margin: 0; box-shadow: none; min-height: 0; padding-bottom: 0.2in; }
+    html, body { height: auto; }
+  }
+
+  .tagline { color: #6b6b6b; margin-top: 2px; }
+  .lbl { font-weight: 500; }

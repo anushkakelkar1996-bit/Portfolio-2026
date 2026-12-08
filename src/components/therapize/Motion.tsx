@@ -54,8 +54,7 @@ export function HeroFilm() {
     <div ref={ref} className="tzd hf" role="img" aria-label="Animated: a practitioner opens Emma's note after a session, the last plan is already in place, three prompts fill in, a line is sent to the client and the note is finished">
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </span>
         <span className="tzd-date">Tuesday, 14 March</span>
       </div>
@@ -159,7 +158,7 @@ export function ProtoPhone() {
           {scr === "today" && (
             <div className="pp-v" key="today">
               <div className="mp-top">
-                <span>therapize</span>
+                <span className="tz-wm">therapize.</span>
                 <span>Tue 14 Mar</span>
               </div>
               <b className="mp-h">Today</b>
@@ -431,7 +430,7 @@ export function StatusLoop() {
   return (
     <LoopPhone r={r}>
       <div className="mp-top">
-        <span>therapize</span>
+        <span className="tz-wm">therapize.</span>
         <span>Tue 14 Mar</span>
       </div>
       <b className="mp-h">Today</b>

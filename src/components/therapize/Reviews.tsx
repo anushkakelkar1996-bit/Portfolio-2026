@@ -13,7 +13,7 @@ export function Mini({ children, tone = "plain" }: { children: React.ReactNode; 
 export function Top({ l, r, rOn }: { l: string; r?: string; rOn?: boolean }) {
   return (
     <div className="mp-top">
-      <span>{l}</span>
+      {l === "therapize" ? <span className="tz-wm">therapize.</span> : <span>{l}</span>}
       {r && <span className={rOn ? "on" : ""}>{r}</span>}
     </div>
   );

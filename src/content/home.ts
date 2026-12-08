@@ -79,6 +79,8 @@ export type WorkCard = {
   company: string; // matches a job in `jobs`, for the logo chip
   role: string;
   year: string;
+  span: string; // full date range for the sidebar index
+  line: string; // one short line under the company in the sidebar index
   headline: string;
   story: string;
   stats: { value: string; label: string }[]; // kept for the case pages; not shown on the cards
@@ -101,6 +103,8 @@ export const work: WorkCard[] = [
     company: "Housecall Pro",
     role: "Product designer",
     year: "2026",
+    span: "2025–2026",
+    line: "AI that explains business financing",
     headline: "Designing AI you can trust with business financing",
     story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 46%.",
     stats: [],
@@ -112,6 +116,8 @@ export const work: WorkCard[] = [
     company: "GoFundMe",
     role: "Product designer, contract",
     year: "2024",
+    span: "2024",
+    line: "Monthly giving at checkout",
     headline: "Making monthly giving make sense",
     story: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%.",
     stats: [
@@ -126,6 +132,8 @@ export const work: WorkCard[] = [
     company: "Therapize",
     role: "Co-founder, senior product designer",
     year: "2021 – 2023",
+    span: "2021–2023",
+    line: "Co-founded a mental health platform",
     headline: "Helping therapists write session notes between clients",
     story: "Designed the workspace and session notes for 100+ vetted practitioners on a mental healthcare platform I co-founded, as it grew to 65K+ users in 40 countries.",
     stats: [

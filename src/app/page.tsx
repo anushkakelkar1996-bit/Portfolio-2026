@@ -21,7 +21,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="home">
+    <div className="home landing">
       <CleanUrl />
       <Intro />
       <div className="shell">

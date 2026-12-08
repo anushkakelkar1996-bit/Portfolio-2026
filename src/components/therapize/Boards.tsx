@@ -8,8 +8,7 @@ function Desk({ label, nav, children }: { label: string; nav: string; children: 
     <div className="tzd dx" role="img" aria-label={label}>
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </span>
         <span className="dx-nav">
           {["Today", "Clients", "Week"].map((n) => (
@@ -431,11 +430,11 @@ export function StateSheet() {
         <small>Colour</small>
         <div className="ss-sw">
           {[
-            ["#2e6b4f", "Moss", "Actions, done"],
-            ["#e2f0e8", "Mint", "Carried plan"],
+            ["#277a4b", "Green", "Actions, done"],
+            ["#e5eee7", "Sage", "Carried plan"],
             ["#141311", "Ink", "Text, primary button"],
             ["#fbefe6", "Clay", "Due, warnings"],
-            ["#f8fbf9", "Mist", "Note background"],
+            ["#f2f0eb", "Stone", "Surfaces"],
           ].map(([c, n, u]) => (
             <span key={n}>
               <i style={{ background: c }} />

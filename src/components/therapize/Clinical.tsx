@@ -92,8 +92,7 @@ export function CheckinPanel() {
     <div className="tzd cl-panel">
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          Emma S. · Check-ins
+                    Emma S. · Check-ins
         </span>
         <span className="cl-tabs" role="tablist" aria-label="Questionnaire">
           {(Object.keys(SCALES) as ScaleK[]).map((key) => (
@@ -418,8 +417,7 @@ export function CoSign() {
     <div className="tzd cs2">
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </span>
         <span className="cs2-steps">
           {COSIGN.map((c, i) => (

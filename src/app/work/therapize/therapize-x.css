@@ -253,7 +253,7 @@
 .db-row.after > small { color: var(--moss); }
 .db-track { position: relative; height: 64px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
 .db-s { position: absolute; top: 10px; height: 26px; display: flex; align-items: center; padding: 0 8px; border-radius: 7px; background: #e9e7e2; color: #3e3c38; font-size: 12px; }
-.after .db-s { background: #d6eadf; color: #1f3d2f; }
+.after .db-s { background: var(--tz-bg); color: #1f3d2f; }
 .db-n { position: absolute; top: 31px; left: 100%; margin-left: 4px; padding: 3px 7px; border-radius: 6px; background: var(--moss); color: #fff; font-size: 11px; font-style: normal; white-space: nowrap; opacity: 0; animation: tx-note 4.4s ease-out infinite; }
 .db-pile { position: absolute; top: 10px; height: 44px; display: flex; align-items: center; }
 .db-pile i { padding: 6px 10px; border-radius: 8px; background: #fbefe6; color: #9a5a2e; font-size: 12px; font-style: normal; white-space: nowrap; box-shadow: 3px 3px 0 #f3dccb, 6px 6px 0 #ecd0bc; }

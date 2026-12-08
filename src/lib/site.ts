@@ -7,6 +7,8 @@ export const site = {
   role: "Senior product designer",
   // The line under your name in the sidebar.
   bio: "Senior product designer with 7 years in fintech, health tech and AI. I design in pixels and code, and I'm always cooking up a side project.",
+  // The quiet line above the contact links. Set to "" to hide it.
+  status: "Open to senior product design roles",
   email: "anushkakelkar1996@gmail.com",
   description:
     "Senior product designer and ex-founder with 7 years designing AI, fintech and health tech products, in Figma and in code.",

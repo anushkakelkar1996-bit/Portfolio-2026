@@ -26,8 +26,7 @@ export function NoteDesk() {
     <div className="tzd" role="img" aria-label="Therapize for practitioners: today's sessions, a session note with three prompts, and the client's past sessions">
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </span>
         <span className="tzd-date">Tuesday, 14 March</span>
       </div>
@@ -104,8 +103,7 @@ export function PhoneNote() {
           <span>•••</span>
         </div>
         <div className="tz-hd">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </div>
         <div className="tz-pane in">
           <span className="tz-k">Session ended · Emma S.</span>

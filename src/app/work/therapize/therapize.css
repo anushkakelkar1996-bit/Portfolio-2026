@@ -5,9 +5,8 @@
    (#2C8A53, darkened a touch for contrast) on warm stone neutrals (#E8E5DE),
    a sage tint (#A1C3AF) for highlights and the slab wordmark. No textures. */
 .tzc { --moss: #277a4b; --tz: #277a4b; --tz-bg: #e5eee7; --mint-bg: #f2f0eb; --stone: #e8e5de; --sage: #a1c3af; }
-.tzc .cs-hero { position: relative; overflow: hidden; isolation: isolate; background: #f2f0eb; }
-.tzc .cs-hero::before { content: ""; position: absolute; z-index: -1; top: -70px; right: -60px; width: 340px; height: 300px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 300'%3E%3Cg fill='%23a1c3af'%3E%3Ccircle cx='200' cy='120' r='120' opacity='.32'/%3E%3Cellipse cx='62' cy='196' rx='26' ry='19' opacity='.3' transform='rotate(-20 62 196)'/%3E%3Cellipse cx='92' cy='246' rx='17' ry='12' opacity='.26' transform='rotate(-30 92 246)'/%3E%3Cellipse cx='40' cy='250' rx='9' ry='7' opacity='.22'/%3E%3Cellipse cx='140' cy='272' rx='11' ry='8' opacity='.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; pointer-events: none; }
-.tzc .cs-hero::after { content: ""; position: absolute; z-index: -1; bottom: -40px; left: -50px; width: 260px; height: 160px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 160'%3E%3Cg fill='%23e0d9cc'%3E%3Cellipse cx='70' cy='120' rx='90' ry='60'/%3E%3Cellipse cx='185' cy='128' rx='34' ry='24'/%3E%3Cellipse cx='232' cy='96' rx='14' ry='10'/%3E%3Cellipse cx='160' cy='70' rx='10' ry='7'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; opacity: 0.7; pointer-events: none; }
+.tzc .cs-hero { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 32px; border-radius: 28px; background-color: #edf4ef; background-image: radial-gradient(55% 45% at 22% 18%, #dcebe1 0%, transparent 70%), radial-gradient(60% 50% at 50% 100%, #d2e5d8 0%, transparent 70%); }
+@media (min-width: 961px) { .tzc .cs-hero { margin-inline: -24px; } }
 .tzc h1 { color: #0f2419; }
 .tzc .cs-hero-top p { color: #555a54; }
 .tz-wm { font-family: var(--font-slab), Rockwell, Georgia, serif; font-weight: 300; letter-spacing: -0.01em; color: #141311; }

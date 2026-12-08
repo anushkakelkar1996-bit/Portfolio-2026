@@ -1,26 +1,15 @@
 // Larger coded boards for the Therapize case: desktop screens, the research
 // wall, explorations and the component sheet. Names and text are illustrative.
 
+import { AppShell, type Nav } from "./Web";
+
 /* ---------- desktop chrome ---------- */
 
-function Desk({ label, nav, children }: { label: string; nav: string; children: React.ReactNode }) {
+function Desk({ label, nav, crumbs, children }: { label: string; nav: Nav; crumbs: string[]; children: React.ReactNode }) {
   return (
-    <div className="tzd dx" role="img" aria-label={label}>
-      <div className="tzd-bar">
-        <span className="tzd-logo">
-          <span className="tz-wm">therapize.</span>
-        </span>
-        <span className="dx-nav">
-          {["Today", "Clients", "Week"].map((n) => (
-            <i key={n} className={n === nav ? "on" : ""}>
-              {n}
-            </i>
-          ))}
-        </span>
-        <span className="tzd-date">Dr. A. Ellis</span>
-      </div>
+    <AppShell nav={nav} crumbs={crumbs} label={label} className="tzd dx">
       {children}
-    </div>
+    </AppShell>
   );
 }
 
@@ -34,7 +23,7 @@ const TIMELINE = [
 /** A client's history as a chain of sessions, each plan leading into the next. */
 export function ClientTimeline() {
   return (
-    <Desk label="A client's history on Therapize: every session with its note, the plan carried forward, and what was sent to the client" nav="Clients">
+    <Desk label="A client's history on Therapize: every session with its note, the plan carried forward, and what was sent to the client" nav="Clients" crumbs={["Clients", "Emma S.", "Sessions"]}>
       <div className="dx-tl">
         <aside className="dx-prof">
           <span className="dx-av">ES</span>
@@ -87,8 +76,8 @@ export function ClientTimeline() {
 
 const DAYS = ["Mon 13", "Tue 14", "Wed 15", "Thu 16", "Fri 17"];
 const WEEK: Record<string, [string, string, "d" | "w" | "due" | "up"][]> = {
-  "Mon 13": [["10:00", "Ethan M.", "d"], ["2:00", "Sara P.", "d"], ["6:00", "Noah R.", "due"]],
-  "Tue 14": [["9:00", "Ethan M.", "d"], ["11:30", "Olivia K.", "d"], ["5:00", "Emma S.", "w"], ["7:00", "Jacob T.", "up"]],
+  "Mon 13": [["10:00", "Ethan M.", "d"], ["2:00", "Sara P.", "d"], ["6:00", "Noah R.", "d"]],
+  "Tue 14": [["9:00", "Ethan M.", "d"], ["11:30", "Olivia K.", "d"], ["5:00", "Emma S.", "due"], ["7:00", "Jacob T.", "up"]],
   "Wed 15": [["10:00", "Liam B.", "up"], ["4:00", "Grace J.", "up"]],
   "Thu 16": [["9:00", "Sara P.", "up"], ["12:00", "Olivia K.", "up"], ["6:00", "Chloe V.", "up"]],
   "Fri 17": [["11:00", "Noah R.", "up"]],
@@ -98,7 +87,7 @@ const ST = { d: "Note done", w: "Writing", due: "Note due", up: "" };
 /** The week, with each session's note state, so nothing slips to Sunday. */
 export function WeekView() {
   return (
-    <Desk label="A practitioner's week on Therapize: sessions per day with each note's state, and notes still due" nav="Week">
+    <Desk label="A practitioner's week on Therapize: sessions per day with each note's state, and notes still due" nav="Schedule" crumbs={["Schedule", "Week of 13 March"]}>
       <div className="dx-wk">
         <div className="dx-wk-h">
           <b>13 – 17 March</b>

@@ -6,6 +6,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { NOTE } from "./Screens";
+import { IcBack, IcCheck, StatusBar, TabBar } from "./Icons";
+import { AppShell } from "./Web";
 
 function useLoop(durations: number[], rest = durations.length - 1) {
   const ref = useRef<HTMLDivElement>(null);
@@ -51,13 +53,13 @@ export function HeroFilm() {
   const lines = Math.max(0, Math.min(3, s - 1));
   const riya = s >= 8 ? ["Note done", "done"] : s >= 1 ? ["Writing note", "now"] : ["Session ended", "now"];
   return (
-    <div ref={ref} className="tzd hf" role="img" aria-label="Animated: a practitioner opens Emma's note after a session, the last plan is already in place, three prompts fill in, a line is sent to the client and the note is finished">
-      <div className="tzd-bar">
-        <span className="tzd-logo">
-          <span className="tz-wm">therapize.</span>
-        </span>
-        <span className="tzd-date">Tuesday, 14 March</span>
-      </div>
+    <div ref={ref} className="hf-wrap">
+    <AppShell
+      nav="Today"
+      crumbs={["Today", "Emma S.", "Session 6"]}
+      className="tzd hf"
+      label="Animated: a practitioner opens Emma's note after a session, the last plan is already in place, three prompts fill in, a line is sent to the client and the note is finished"
+    >
       <div className="tzd-body">
         <aside className="tzd-day">
           <span className="tzd-k">Today</span>
@@ -130,6 +132,7 @@ export function HeroFilm() {
           ))}
         </aside>
       </div>
+    </AppShell>
     </div>
   );
 }
@@ -155,6 +158,7 @@ export function ProtoPhone() {
     <div className="pp">
       <div className="mp pp-phone">
         <div className={`mp-sc pp-sc ${scr}`}>
+          <StatusBar t="5:52" />
           {scr === "today" && (
             <div className="pp-v" key="today">
               <div className="mp-top">
@@ -191,15 +195,14 @@ export function ProtoPhone() {
                   Talk about the new role.
                 </div>
               </div>
+              <TabBar on="today" />
             </div>
           )}
 
           {(scr === "note" || scr === "line") && (
             <div className="pp-v" key="note">
               <div className="mp-top">
-                <button type="button" onClick={() => setScr("today")}>
-                  ‹ Today
-                </button>
+                <button type="button" onClick={() => setScr("today")}><span className="mp-back"><IcBack s={18} />Today</span></button>
                 <span className={n ? "on" : ""}>{n ? "Saved" : ""}</span>
               </div>
               <div className="mp-who">
@@ -269,7 +272,7 @@ export function ProtoPhone() {
           {scr === "done" && (
             <div className="pp-v" key="done">
               <div className="mx-done">
-                <i>✓</i>
+                <i><IcCheck s={20} /></i>
                 <b>Note finished</b>
                 <span>
                   {filled[2]
@@ -289,6 +292,7 @@ export function ProtoPhone() {
               </button>
             </div>
           )}
+          <i className="mp-home" />
         </div>
       </div>
       <div className="pp-side">
@@ -309,10 +313,15 @@ export function ProtoPhone() {
 
 /* ---------- interaction loops ---------- */
 
-function LoopPhone({ children, tone = "soft", r }: { children: React.ReactNode; tone?: string; r: React.Ref<HTMLDivElement> }) {
+function LoopPhone({ children, tone = "soft", r, tb }: { children: React.ReactNode; tone?: string; r: React.Ref<HTMLDivElement>; tb?: boolean }) {
   return (
-    <div ref={r} className={`mp ${tone}`} aria-hidden="true">
-      <div className="mp-sc">{children}</div>
+    <div ref={r} className={`mp ${tone}${tb ? " has-tb" : ""}`} aria-hidden="true">
+      <div className="mp-sc">
+        <StatusBar />
+        {children}
+        {tb && <TabBar on="today" />}
+        <i className="mp-home" />
+      </div>
     </div>
   );
 }
@@ -323,7 +332,7 @@ export function CarryLoop() {
   return (
     <LoopPhone r={r}>
       <div className="mp-top">
-        <span>‹ Today</span>
+        <span className="mp-back"><IcBack s={18} />Today</span>
         <span />
       </div>
       <div className="mp-who">
@@ -356,7 +365,7 @@ export function CollapseLoop() {
   return (
     <LoopPhone r={r}>
       <div className="mp-top">
-        <span>‹ Today</span>
+        <span className="mp-back"><IcBack s={18} />Today</span>
         <span className="on">Saved</span>
       </div>
       <div className="mp-who">
@@ -377,7 +386,7 @@ export function CollapseLoop() {
         <small>Next time</small>
         <span>Check in on the wind-down.</span>
       </div>
-      <span className={`mp-cta${s === 1 ? " press" : ""}`}>{s >= 2 ? "Finished ✓" : "Finish note"}</span>
+      <span className={`mp-cta${s === 1 ? " press" : ""}`}>{s >= 2 ? "Note finished" : "Finish note"}</span>
     </LoopPhone>
   );
 }
@@ -395,7 +404,7 @@ export function SaveLoop() {
   return (
     <LoopPhone r={r}>
       <div className="mp-top">
-        <span>‹ Today</span>
+        <span className="mp-back"><IcBack s={18} />Today</span>
         <span key={st[1]} className={`lp-st ${st[0]}`}>
           {st[1]}
         </span>
@@ -428,7 +437,7 @@ export function StatusLoop() {
   const lab = { due: "Note due", w: "Writing", done: "Done" } as const;
   const left = (neha !== "done" ? 1 : 0) + (riya !== "done" ? 1 : 0);
   return (
-    <LoopPhone r={r}>
+    <LoopPhone r={r} tb>
       <div className="mp-top">
         <span className="tz-wm">therapize.</span>
         <span>Tue 14 Mar</span>

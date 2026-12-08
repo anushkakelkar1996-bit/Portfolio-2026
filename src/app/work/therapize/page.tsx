@@ -14,6 +14,7 @@ import {
 } from "@/components/therapize/Boards";
 import { CheckinPanel, ClientCheckin, CoSign, FormatView, GoalsBoard, NoteCheckin, SafetyFlow } from "@/components/therapize/Clinical";
 import { CarryLoop, CollapseLoop, HeroFilm, ProtoPhone, SaveLoop, StatusLoop } from "@/components/therapize/Motion";
+import { MessagesWeb, NoteWeb, TodayWeb } from "@/components/therapize/Web";
 import "../../home.css";
 import "../gofundme/case.css";
 import "@/components/gofundme/phone.css";
@@ -21,6 +22,7 @@ import "@/components/home/covers/covers.css";
 import "./therapize.css";
 import "./therapize-x.css";
 import "./therapize-c.css";
+import "./therapize-ds.css";
 import "../case-type.css";
 
 // Brand wordmark: a light slab, standing in for the Museo Slab 300 logotype.
@@ -52,14 +54,14 @@ const META = [
   ["Role", "Co-founder, senior product designer"],
   ["Team", "2 co-founders, 5 across engineering, product and operations"],
   ["Timeline", "February 2021 – July 2023"],
-  ["Platforms", "Phone and desktop"],
+  ["Platforms", "Web, with a mobile companion"],
 ];
 
 const TLDR = [
-  ["My role", "Led research, two design reviews, interaction and visual design, and engineering handoff for the practitioner workspace, beginning with clinical documentation."],
-  ["The challenge", "Platform growth depended on practitioner supply. Therapists accepted bookings on Therapize but managed scheduling, documentation and client communication across four separate tools."],
-  ["The solution", "A post-session documentation flow with treatment-plan carry-forward, structured prompts, autosave and a separate client-messaging channel, on mobile and desktop."],
-  ["Key learning", "In a two-sided marketplace, provider experience is a growth lever. Designing for the full clinical workflow mattered more than any single screen."],
+  ["My role", "Research, interaction and visual design, and handoff for the practitioner workspace."],
+  ["The challenge", "Therapists took bookings on Therapize but ran their practice across four other tools."],
+  ["The solution", "A web workspace for notes, plans and client messaging, with a mobile companion."],
+  ["Key learning", "In a two-sided marketplace, the practitioner experience drives supply."],
 ];
 
 const STATS = [
@@ -410,12 +412,80 @@ export default function TherapizeCase() {
 
           {/* ---------- final ---------- */}
           <section id="final" className="cs-sec" aria-labelledby="final-h">
-            <span className="cs-lab">Final design</span>
+            <span className="cs-lab">Final design · Web workspace</span>
             <h2 id="final-h">Post-session documentation, end to end</h2>
             <p className="cs-lead">
-              The shipped mobile flow. The note opens at session end with the prior plan in place, and is completed before the next client joins.
+              Therapize is web-first. Practitioners run their day from the browser between sessions: the schedule with documentation status, the session note with
+              the client&rsquo;s context beside it, and client messaging kept apart from clinical records.
+            </p>
+            <figure className="tx-desk">
+              <TodayWeb />
+              <figcaption>
+                <b>Today.</b> Sessions with documentation status in one table, outstanding notes flagged in place, and the next client&rsquo;s carried-forward plan and
+                latest check-in scores in the side panel.
+              </figcaption>
+            </figure>
+            <figure className="tx-desk">
+              <NoteWeb />
+              <figcaption>
+                <b>Session note.</b> The prior plan pinned above three prompts, goals tagged per session and autosave in the header. The client summary stays
+                open alongside, so no rereading of past notes is needed.
+              </figcaption>
+            </figure>
+            <figure className="tx-desk">
+              <MessagesWeb />
+              <figcaption>
+                <b>Client messaging.</b> Resources and follow-ups go through a separate channel. The thread states that session notes are never shared.
+              </figcaption>
+            </figure>
+            <figure className="tx-desk">
+              <ClientTimeline />
+              <figcaption>
+                <b>Client record &amp; treatment timeline.</b> Each session links to the next through its plan, with every client communication marked in place.
+              </figcaption>
+            </figure>
+            <figure className="tx-desk">
+              <WeekView />
+              <figcaption>
+                <b>Weekly schedule &amp; documentation status.</b> Every session shows its note status, so outstanding documentation surfaces the same week.
+              </figcaption>
+            </figure>
+          </section>
+
+          <section className="cs-sec" aria-labelledby="mob-h">
+            <span className="cs-lab">Mobile companion</span>
+            <h2 id="mob-h">The same note, completed between sessions on a phone</h2>
+            <p className="cs-lead">
+              The companion app covers the moments away from a desk: opening the note at session end, completing the prompts and messaging the client. It shares the
+              web workspace&rsquo;s components, states and data.
             </p>
             <Flow steps={FINAL} tone="mint" />
+
+            <figure className="an" aria-label="Anatomy of the session note">
+              <div className="an-col l">
+                <div className="an-n" style={{ top: 140 }}>
+                  <b>Treatment-plan carry-forward</b>
+                  The prior session&rsquo;s Next time, pinned above the prompts and visually distinct from today&rsquo;s writing.
+                </div>
+                <div className="an-n" style={{ top: 292 }}>
+                  <b>Plain-language prompts</b>
+                  Three optional questions in place of clinical fields. Empty prompts never block completion.
+                </div>
+              </div>
+              <div className="an-ph">
+                <F3Note />
+              </div>
+              <div className="an-col r">
+                <div className="an-n" style={{ top: 44 }}>
+                  <b>Persistent save status</b>
+                  Autosave on every keystroke, confirmed in the navigation bar rather than with a save button.
+                </div>
+                <div className="an-n" style={{ top: 500 }}>
+                  <b>Privacy, stated</b>
+                  A persistent line confirms the note is visible only to the practitioner.
+                </div>
+              </div>
+            </figure>
 
             <div className="tx-proto">
               <div className="tx-proto-t">
@@ -442,27 +512,6 @@ export default function TherapizeCase() {
                 <ClientApp />
               </div>
             </div>
-          </section>
-
-          <section className="cs-sec" aria-labelledby="desk-h">
-            <span className="cs-lab">Practitioner workspace · Desktop</span>
-            <h2 id="desk-h">Client records, scheduling &amp; documentation status in one view</h2>
-            <p className="cs-lead">
-              The desktop workspace brings the same documentation into a wider view: the client record as a continuous treatment timeline, and a weekly schedule with every note&rsquo;s status.
-            </p>
-            <figure className="tx-desk">
-              <ClientTimeline />
-              <figcaption>
-                <b>Client record &amp; treatment timeline.</b> Each session links to the next through its plan, with every client communication
-                marked in place.
-              </figcaption>
-            </figure>
-            <figure className="tx-desk">
-              <WeekView />
-              <figcaption>
-                <b>Weekly schedule &amp; documentation status.</b> Every session shows its note status, so outstanding documentation surfaces the same week.
-              </figcaption>
-            </figure>
           </section>
 
           {/* ---------- details ---------- */}

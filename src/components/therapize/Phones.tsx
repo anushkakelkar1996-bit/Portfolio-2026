@@ -2,6 +2,7 @@
 // used before, review flows, the shipped flow and edge-case states.
 // Client names and note text are illustrative; no real client data.
 
+import { IcCheck, IcChev, IcPlay, IcPlus } from "./Icons";
 import { Card, Carry, Mini, Top, Who } from "./Reviews";
 
 /* ---------- before: one practice, four apps ---------- */
@@ -90,7 +91,7 @@ export function A1Index() {
       {["Emma S. · 7 Mar", "Untitled · 6 Mar", "Jacob T. · 6 Mar", "Untitled · 2 Mar", "Olivia K. · 1 Mar"].map((n) => (
         <div key={n} className="mx-li">
           <span>{n}</span>
-          <i>›</i>
+          <i><IcChev /></i>
         </div>
       ))}
     </Mini>
@@ -106,7 +107,7 @@ export function A3Saved() {
       {["Untitled · 14 Mar", "Emma S. · 7 Mar", "Untitled · 6 Mar", "Jacob T. · 6 Mar"].map((n, i) => (
         <div key={n} className={`mx-li${i ? "" : " warn"}`}>
           <span>{n}</span>
-          <i>{i ? "›" : "No client"}</i>
+          <i>{i ? <IcChev /> : "No client"}</i>
         </div>
       ))}
     </Mini>
@@ -176,7 +177,7 @@ export function C3Done() {
     <Mini tone="soft">
       <Top l="therapize" r="Today" />
       <div className="mx-done">
-        <i>✓</i>
+        <i><IcCheck s={20} /></i>
         <b>Note saved</b>
         <span>Your plan will be waiting before Emma&rsquo;s next session.</span>
       </div>
@@ -204,7 +205,7 @@ export function R2ClientView() {
 
 export function F1Today() {
   return (
-    <Mini tone="soft">
+    <Mini tone="soft" tab="today">
       <Top l="therapize" r="Tue 14 Mar" />
       <b className="mp-h">Today</b>
       <small className="mx-sum">4 sessions · 1 note due</small>
@@ -303,7 +304,7 @@ export function F5ClientLine() {
           <small>Message</small>
           <span>Here&rsquo;s the wind-down audio we tried today.</span>
         </div>
-        <div className="mx-att">▶ Wind-down, 10 min</div>
+        <div className="mx-att"><IcPlay /> Wind-down audio · 10 min</div>
         <div className="mp-btns">
           <span>Cancel</span>
           <span className="pri">Send to Emma</span>
@@ -315,7 +316,7 @@ export function F5ClientLine() {
 
 export function F6Finished() {
   return (
-    <Mini tone="soft">
+    <Mini tone="soft" tab="today">
       <Top l="therapize" r="Tue 14 Mar" />
       <div className="mx-toast ok">Note finished · Sent to Emma</div>
       <b className="mp-h">Today</b>
@@ -345,7 +346,7 @@ export function ClientApp() {
       <Top l="‹ Messages" r="Emma’s app" />
       <Who k="From your therapist" n="Dr. Ellis" />
       <div className="mx-msg in">Here&rsquo;s the wind-down audio we tried today.</div>
-      <div className="mx-att">▶ Wind-down, 10 min</div>
+      <div className="mx-att"><IcPlay /> Wind-down audio · 10 min</div>
       <div className="mx-next">
         <small>Next session</small>
         <b>Tue 21 Mar · 5:00 pm</b>
@@ -375,7 +376,7 @@ export function EFirst() {
 
 export function EOverdue() {
   return (
-    <Mini tone="soft">
+    <Mini tone="soft" tab="today">
       <Top l="therapize" r="Wed 15 Mar" />
       <div className="mx-due">
         <b>2 notes from yesterday</b>
@@ -425,7 +426,7 @@ export function ELocked() {
         <small>Added 9 Mar</small>
         Emma messaged: the audio helped on two nights.
       </div>
-      <span className="mx-ghost">+ Add a dated note</span>
+      <span className="mx-ghost"><IcPlus s={14} /> Add a dated note</span>
     </Mini>
   );
 }
@@ -445,7 +446,7 @@ export function EOffline() {
 
 export function EEmpty() {
   return (
-    <Mini tone="soft">
+    <Mini tone="soft" tab="today">
       <Top l="therapize" r="Sun 19 Mar" />
       <b className="mp-h">Today</b>
       <div className="mx-empty">

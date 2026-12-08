@@ -2,18 +2,45 @@
 // They mirror the design canvas ("Therapize session notes: design reviews").
 // Client names and note text are illustrative.
 
-export function Mini({ children, tone = "plain" }: { children: React.ReactNode; tone?: "plain" | "soft" | "dim" | "paper" }) {
+import { IcBack, StatusBar, TabBar, type Tab } from "./Icons";
+
+export function Mini({
+  children,
+  tone = "plain",
+  tab,
+  t,
+}: {
+  children: React.ReactNode;
+  tone?: "plain" | "soft" | "dim" | "paper";
+  tab?: Tab;
+  t?: string;
+}) {
   return (
-    <div className={`mp ${tone}`} aria-hidden="true">
-      <div className="mp-sc">{children}</div>
+    <div className={`mp ${tone}${tab ? " has-tb" : ""}`} aria-hidden="true">
+      <div className="mp-sc">
+        <StatusBar t={t} dark={tone === "dim"} />
+        {children}
+        {tab && <TabBar on={tab} />}
+        <i className="mp-home" />
+      </div>
     </div>
   );
 }
 
 export function Top({ l, r, rOn }: { l: string; r?: string; rOn?: boolean }) {
+  const back = l.startsWith("‹");
   return (
     <div className="mp-top">
-      {l === "therapize" ? <span className="tz-wm">therapize.</span> : <span>{l}</span>}
+      {l === "therapize" ? (
+        <span className="tz-wm">therapize.</span>
+      ) : back ? (
+        <span className="mp-back">
+          <IcBack s={18} />
+          {l.replace(/^‹\s*/, "")}
+        </span>
+      ) : (
+        <span>{l}</span>
+      )}
       {r && <span className={rOn ? "on" : ""}>{r}</span>}
     </div>
   );
@@ -96,7 +123,7 @@ export function R1Prompts() {
 
 export function R2Today() {
   return (
-    <Mini tone="soft">
+    <Mini tone="soft" tab="today">
       <Top l="therapize" r="Tue 14 Mar" />
       <b className="mp-h">Today</b>
       <div className="mp-row">

@@ -5,6 +5,7 @@
 // formats. Designed as prototypes; names, scores and text are illustrative.
 
 import { useState } from "react";
+import { IcCheck, IcPlus } from "./Icons";
 import { Mini, Top, Who } from "./Reviews";
 
 /* ---------- 1. symptom check-ins ---------- */
@@ -352,7 +353,7 @@ export function GoalsBoard() {
               className={on[i] ? "on" : ""}
               onClick={() => setOn((a) => a.map((v, j) => (j === i ? !v : v)))}
             >
-              {on[i] ? "✓ " : "+ "}
+              {on[i] ? <IcCheck s={14} /> : <IcPlus s={14} />}
               {g.t}
             </button>
           ))}

@@ -8,7 +8,7 @@ import "./hero.css";
 
 export const metadata: Metadata = {
   title: "No Word For It",
-  description: "Fifty words with no English equivalent, each spoken in its own language by one voice.",
+  description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
 };
 
 // The book's own type, loaded only on this page. EB Garamond is a revival of

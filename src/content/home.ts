@@ -149,7 +149,7 @@ export const projects: ProjectCard[] = [
     mock: "nw",
     title: "No Word For It",
     tags: "Side project · Audio",
-    description: "Fifty words with no English equivalent, each spoken in its own language by one voice.",
+    description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
     href: "/no-word-for-it",
   },
   {

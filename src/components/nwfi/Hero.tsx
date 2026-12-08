@@ -141,7 +141,7 @@ export function Hero() {
           <h1>
             <span>No</span> <span>Word</span> <span>For</span> <span>It</span>
           </h1>
-          <p>Fifty words with no English equivalent, each spoken in its own language.</p>
+          <p>Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.</p>
         </div>
 
         <button type="button" className="nwh-cue" data-l="cue" onClick={open}>

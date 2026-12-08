@@ -127,7 +127,7 @@ export const work: WorkCard[] = [
     year: "2020 – 2023",
     // [REPLACE: draft headline and story until the Therapize case is written]
     headline: "Therapy that gets where you're from",
-    story: "Co-founded a therapy booking platform and designed note-taking for its practitioners, growing it to ~65K people in 40 countries.",
+    story: "Co-founded a therapy booking platform and designed its practitioner notes, growing it to ~65K people in 40 countries.",
     stats: [
       { value: "~65K", label: "people" },
       { value: "40", label: "countries" },

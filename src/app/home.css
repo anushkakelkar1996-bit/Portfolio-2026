@@ -226,7 +226,7 @@
 .home .crow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .home .crow h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 .home .crow .cmeta { color: var(--ink-3); font-size: 14px; white-space: nowrap; }
-.home .cbody p { margin: 8px 0 0; color: var(--ink-2); max-width: 62ch; }
+.home .cbody p { margin: 8px 0 0; color: var(--ink-2); text-wrap: pretty; }
 
 /* The lead case study: the tint fills the whole card. The story sits on it at
    the left; the estimate window is anchored bottom right and runs off the
@@ -360,7 +360,7 @@
 .home .prow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .home .prow h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
 .home .ptags { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
-.home .pdesc { color: var(--ink-3); font-size: 15px; margin: 12px 0 0; }
+.home .pdesc { color: var(--ink-3); font-size: 15px; margin: 12px 0 0; text-wrap: balance; }
 .home .ext { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; flex: none; color: var(--ink-2); transition: background-color 0.2s, color 0.2s, transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
 /* Light hover, in keeping with the white system: a soft fill and a nudge toward where it goes. */
 .home .pcard:hover .ext, .home .card:hover .ext { background: var(--surface-2); color: var(--ink); border-color: transparent; transform: translate(2px, -2px); }
@@ -569,7 +569,7 @@
 .home .card.case .crow h3 { font-size: 20px; line-height: 1.3; text-wrap: balance; }
 .home .card.case .cmeta { display: inline-flex; align-items: center; gap: 8px; }
 .home .card.case .cmeta .slogo { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
-.home .card.case .story { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; max-width: 60ch; text-wrap: pretty; }
+.home .card.case .story { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; text-wrap: balance; }
 
 @media (max-width: 960px) {
   .home .cases { gap: 14px; }

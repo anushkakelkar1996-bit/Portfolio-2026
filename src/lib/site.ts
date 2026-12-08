@@ -4,13 +4,13 @@
 export const site = {
   name: "Anushka Kelkar",
   shortName: "Ak",
-  role: "Product designer",
+  role: "Senior product designer",
   // The line under your name in the sidebar.
-  bio: "Product designer with 7 years in fintech, health tech and AI. I design in pixels and code, and I'm always cooking up a side project.",
+  bio: "Senior product designer with 7 years in fintech, health tech and AI. I design in pixels and code, and I'm always cooking up a side project.",
   // [REPLACE: your public contact email]
   email: "hello@example.com",
   description:
-    "Product designer with 7 years across consumer fintech, health tech and AI-powered experiences.",
+    "Senior product designer and ex-founder with 7 years designing AI, fintech and health tech products, in Figma and in code.",
 };
 
 export type NavLink = {
@@ -20,8 +20,7 @@ export type NavLink = {
 
 // Contact links. All leave the site.
 export const links: NavLink[] = [
-  // [REPLACE: your LinkedIn URL]
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/anushkakelkar/" },
   // [REPLACE: link to your resume PDF]
   { label: "Résumé", href: "/resume.pdf" },
 ];

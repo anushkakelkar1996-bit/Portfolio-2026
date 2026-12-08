@@ -34,20 +34,33 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The wordmark sits where the landing's did, and takes you back up to it. */
-.nw-mark {
+/* Header: the wordmark alone, on the same 28px margin as the corners. */
+.nw-head {
   position: absolute;
-  top: 20px;
-  left: 20px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 11;
-  height: 38px;
+  height: 72px;
   display: flex;
   align-items: center;
+  padding: 0 28px;
+  pointer-events: none;
+}
+/* It takes you back up to the landing. */
+.nw-mark {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  /* Padding for the hit area; the negative margin keeps the text on the grid. */
+  margin-left: -8px;
   padding: 0 8px;
-  border-radius: 19px;
+  border-radius: 18px;
   color: var(--ink);
   font: 500 14px var(--font-inter), sans-serif;
+  letter-spacing: -0.005em;
   text-decoration: none;
+  pointer-events: auto;
   touch-action: manipulation;
   user-select: none;
   transition: transform 160ms var(--ease-out), opacity 160ms ease;
@@ -68,38 +81,13 @@
   outline-offset: 0;
 }
 
-/* The title sits above the book, in full. */
-.nw-giant {
-  position: absolute;
-  /* The book starts just below the baseline, so nothing covers the title. */
-  top: max(14px, 2.2vh);
-  left: 0;
-  right: 0;
-  margin: 0;
-  text-align: center;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(56px, min(12.6vw, 24vh), 230px);
-  line-height: 1.05;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-}
-
-/* A zero-height mark on the title's baseline, measured to place the book. */
-.nw-giant-base {
-  display: inline-block;
-  width: 0;
-  height: 0;
-}
-
+/* The book sits centred in the room between the header and the bar;
+   Book.tsx sets the top and bottom padding to match. */
 .nw-stage {
   position: absolute;
   inset: 0;
   display: grid;
-  /* Top-aligned so the book always sits just under the title, even at full size. */
-  place-items: start center;
+  place-items: center;
   perspective: 2200px;
 }
 
@@ -216,6 +204,8 @@
 
 /* Pages ---------------------------------------------------------------- */
 .nw-page {
+  /* One margin for every page, in proportion to the page. */
+  --pad: calc(0.1 * var(--P));
   position: relative;
   width: 100%;
   height: 100%;
@@ -260,8 +250,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: calc(0.04 * var(--P));
-  padding: 9% 9% 8%;
+  gap: calc(0.5 * var(--pad));
+  padding: var(--pad);
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.11 0 0 0 0 0.14 0 0 0 0 0.28 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
     var(--cover);
@@ -322,25 +312,25 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(0.04 * var(--P));
-  padding: 12%;
+  align-items: flex-start;
+  padding: var(--pad) calc(1.2 * var(--pad));
 }
 .nw-title-t {
   margin: 0;
   font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.085 * var(--P));
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: calc(0.072 * var(--P));
+  line-height: 1.05;
+  letter-spacing: -0.025em;
 }
 .nw-title-d {
-  margin: 0;
+  margin: calc(0.4 * var(--pad)) 0 calc(0.8 * var(--pad));
   font-family: var(--font-newsreader), Georgia, serif;
   font-size: calc(0.038 * var(--P));
-  line-height: 1.45;
+  line-height: 1.5;
   color: #3b4166;
 }
 .nw-title-n {
-  margin: 0;
+  margin: calc(0.4 * var(--pad)) 0 0;
   font-size: max(12px, calc(0.026 * var(--P)));
   color: var(--pencil);
 }
@@ -363,8 +353,8 @@
 .nw-light {
   display: flex;
   flex-direction: column;
-  gap: calc(0.03 * var(--P));
-  padding: 9% 9% 7%;
+  gap: calc(0.4 * var(--pad));
+  padding: var(--pad);
 }
 .nw-photo {
   position: relative;
@@ -393,8 +383,18 @@
 .nw-text-top {
   display: flex;
   justify-content: space-between;
+  margin: 0;
   font-size: max(11px, calc(0.027 * var(--P)));
+  line-height: 1.4;
   color: var(--pencil);
+}
+/* Two pages open: the plate already names the place, so the word page
+   shows only its number. On a phone the place comes back. */
+.nw-text-top {
+  justify-content: flex-end;
+}
+.nw-text-place {
+  display: none;
 }
 .nw-num {
   font-variant-numeric: tabular-nums;
@@ -403,27 +403,28 @@
 .nw-text {
   display: flex;
   flex-direction: column;
-  padding: 9% 10% 8%;
+  padding: var(--pad);
 }
 .nw-band {
   display: none;
 }
+/* Set slightly above centre, where the eye expects the middle of a page. */
 .nw-text-mid {
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(0.022 * var(--P));
+  padding-bottom: calc(0.5 * var(--pad));
 }
 .nw-script {
-  margin: 0;
-  font-size: calc(0.042 * var(--P));
+  margin: 0 0 calc(0.2 * var(--pad));
+  font-size: calc(0.04 * var(--P));
   color: var(--pencil);
 }
 .nw-word {
-  margin: 0 0 calc(0.01 * var(--P));
+  margin: 0;
   font-family: var(--font-newsreader), Georgia, serif;
-  line-height: 1;
+  line-height: 1.02;
   letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
@@ -437,15 +438,15 @@
   transition: none;
 }
 .nw-lang {
-  margin: 0;
+  margin: calc(0.3 * var(--pad)) 0 0;
   font-family: var(--font-newsreader), Georgia, serif;
   font-style: italic;
   font-size: calc(0.034 * var(--P));
   color: var(--pencil);
 }
 .nw-meaning {
-  margin: calc(0.03 * var(--P)) 0 0;
-  max-width: 34ch;
+  margin: calc(0.55 * var(--pad)) 0 0;
+  max-width: 30ch;
   font-family: var(--font-newsreader), Georgia, serif;
   font-size: calc(0.046 * var(--P));
   line-height: 1.38;
@@ -459,6 +460,7 @@
   align-items: center;
   gap: 12px;
   min-height: 44px;
+  margin-left: -2px;
   font-size: max(11px, calc(0.027 * var(--P)));
   color: var(--pencil);
 }
@@ -493,8 +495,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: calc(0.025 * var(--P));
-  padding: 14% 12%;
+  gap: calc(0.3 * var(--pad));
+  padding: var(--pad) calc(1.2 * var(--pad));
   background: #efebe2;
 }
 .nw-colophon p {
@@ -524,31 +526,31 @@
   align-self: center;
 }
 
-/* Bar ------------------------------------------------------------------ */
+/* Bar: one dark pill. Contents | previous, word, next | Settings. -------- */
 .nw-bar {
   position: absolute;
   left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 8px;
+  bottom: 24px;
   z-index: 10;
-}
-.nw-pill {
   height: 44px;
-  border-radius: 22px;
-  background: #1d2448;
-  color: #f6efe0;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 24px -10px rgb(0 0 0 / 0.5);
-}
-.nw-pager {
   display: flex;
   align-items: center;
   padding: 0 4px;
+  border-radius: 22px;
+  /* Ink, slightly translucent, with a hairline of light on its top edge. */
+  background: rgb(29 36 72 / 0.94);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
+  color: #f6efe0;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    0 1px 2px rgb(29 36 72 / 0.2),
+    0 16px 32px -14px rgb(29 36 72 / 0.5);
+  transform: translateX(-50%);
 }
+.nw-tool,
 .nw-arrow,
 .nw-label,
-.nw-menu,
 .nw-x {
   border: 0;
   background: transparent;
@@ -557,24 +559,44 @@
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
-}
-.nw-arrow {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 20px;
   transition: transform 120ms var(--ease-out), background-color 160ms ease;
 }
+.nw-tool {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px 0 12px;
+  border-radius: 18px;
+}
+.nw-tool svg,
 .nw-arrow svg,
 .nw-x svg {
   width: 16px;
   height: 16px;
+  flex: none;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+.nw-rule {
+  width: 1px;
+  height: 20px;
+  margin: 0 2px;
+  background: rgb(246 239 224 / 0.1);
+}
+.nw-arrow {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+}
+.nw-tool:active,
+.nw-label:active {
+  transform: scale(0.97);
 }
 .nw-arrow:active {
   transform: scale(0.92);
@@ -583,31 +605,34 @@
   opacity: 0.3;
   cursor: default;
 }
+/* A fixed width, so the bar doesn't jump as the word changes. */
 .nw-label {
-  min-width: 172px;
-  height: 40px;
+  width: 184px;
+  overflow: hidden;
+  height: 36px;
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 8px;
-  padding: 0 6px;
-  line-height: 40px;
+  padding: 0 8px;
+  border-radius: 18px;
+  line-height: 36px;
+  white-space: nowrap;
+}
+.nw-label-w {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .nw-count {
+  flex: none;
   color: rgb(246 239 224 / 0.5);
   font-variant-numeric: tabular-nums;
   font-weight: 400;
 }
-.nw-menu {
-  padding: 0 20px;
-  background: #1d2448;
-  color: #f6efe0;
-  transition: transform 120ms var(--ease-out);
-}
-.nw-menu:active {
-  transform: scale(0.97);
-}
 @media (hover: hover) and (pointer: fine) {
+  .nw-tool:hover,
+  .nw-label:hover,
   .nw-arrow:not(:disabled):hover {
     background: rgb(255 255 255 / 0.08);
   }
@@ -622,28 +647,32 @@
 .nw-panel button:focus-visible,
 .nw-page button:focus-visible {
   outline: 1.5px solid rgb(246 239 224 / 0.55);
-  outline-offset: -4px;
+  outline-offset: -2px;
   border-radius: 999px;
 }
 .nw-page button:focus-visible,
 .nw-panel button:focus-visible {
   outline-color: #f0813a;
-  outline-offset: 2px;
+  outline-offset: -2px;
+  border-radius: 10px;
 }
 
-/* Reading tools ---------------------------------------------------------- */
+/* Panels: light paper cards, like an index page of the book. ----------- */
 .nw-panel {
   position: absolute;
   bottom: 56px;
   left: 50%;
-  width: min(340px, calc(100vw - 32px));
+  width: min(360px, calc(100vw - 32px));
   max-height: min(460px, 62vh);
   display: flex;
   flex-direction: column;
-  border-radius: 18px;
-  background: #1d2448;
-  color: #f6efe0;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 24px 48px -16px rgb(0 0 0 / 0.55);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px rgb(29 36 72 / 0.08),
+    0 2px 4px rgb(29 36 72 / 0.06),
+    0 28px 56px -20px rgb(29 36 72 / 0.38);
   transform: translateX(-50%);
   transform-origin: bottom center;
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
@@ -659,9 +688,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 10px 6px 18px;
-  font-size: 13px;
-  font-weight: 500;
+  padding: 16px 12px 12px 20px;
+  border-bottom: 1px solid rgb(29 36 72 / 0.08);
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.01em;
 }
 .nw-x {
   width: 32px;
@@ -669,36 +701,33 @@
   display: grid;
   place-items: center;
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.08);
+  color: var(--pencil);
 }
-.nw-tabs {
-  display: flex;
-  gap: 4px;
-  padding: 6px 14px 10px;
+.nw-x svg {
+  width: 14px;
+  height: 14px;
 }
-.nw-tabs button {
-  height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 15px;
-  background: transparent;
-  color: rgb(246 239 224 / 0.6);
-  font: 500 12px var(--font-inter), sans-serif;
-  cursor: pointer;
+.nw-x:active {
+  transform: scale(0.94);
 }
-.nw-tabs button[aria-selected="true"] {
-  background: rgb(255 255 255 / 0.12);
-  color: #f6efe0;
+@media (hover: hover) and (pointer: fine) {
+  .nw-x:hover {
+    background: rgb(29 36 72 / 0.06);
+    color: var(--ink);
+  }
 }
 .nw-panel-toc {
-  width: min(380px, calc(100vw - 32px));
+  width: min(400px, calc(100vw - 32px));
   max-height: min(560px, calc(100svh - 120px));
 }
 .nw-toc {
   position: relative;
-  padding: 0 8px 10px;
+  padding: 0 8px 16px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Rows fade out at the bottom edge instead of being cut off. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
 .nw-toc ol {
   list-style: none;
@@ -713,94 +742,102 @@
   display: flex;
   justify-content: space-between;
   margin: 0;
-  padding: 12px 10px 6px;
-  background: #1d2448;
-  font: 500 12px var(--font-inter), sans-serif;
-  color: rgb(246 239 224 / 0.6);
-}
-.nw-toc section:first-child .nw-toc-h {
-  padding-top: 4px;
+  padding: 16px 12px 8px;
+  background: var(--paper);
+  font: 500 12px/16px var(--font-inter), sans-serif;
+  color: var(--ink);
 }
 .nw-toc-c {
   font-weight: 400;
-  color: rgb(246 239 224 / 0.4);
+  color: var(--pencil);
   font-variant-numeric: tabular-nums;
 }
 .nw-toc button {
   width: 100%;
-  min-height: 40px;
+  height: 40px;
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 8px;
-  padding: 0 10px;
+  column-gap: 12px;
+  padding: 0 12px;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: inherit;
   text-align: left;
+  line-height: 40px;
   cursor: pointer;
-}
-.nw-toc button {
   transition: transform 120ms var(--ease-out), background-color 160ms ease;
 }
 .nw-toc button:active {
   transform: scale(0.97);
 }
 .nw-toc button[aria-current="true"] {
-  background: rgb(255 255 255 / 0.12);
+  background: rgb(29 36 72 / 0.06);
 }
 .nw-toc button[aria-current="true"] .nw-toc-n {
-  color: #f0813a;
+  color: var(--sun);
 }
 @media (hover: hover) and (pointer: fine) {
   .nw-toc button:hover {
-    background: rgb(255 255 255 / 0.06);
+    background: rgb(29 36 72 / 0.04);
   }
 }
 .nw-toc-n {
   font-size: 12px;
-  color: rgb(246 239 224 / 0.45);
+  color: var(--pencil);
   font-variant-numeric: tabular-nums;
-  line-height: 40px;
 }
 .nw-toc-w {
   font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 17px;
+  font-size: 18px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .nw-toc-p {
   font-size: 12px;
-  color: rgb(246 239 224 / 0.5);
+  color: var(--pencil);
   white-space: nowrap;
 }
 .nw-settings {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 0 14px 16px;
+  padding: 8px 8px 16px;
 }
 .nw-toggle,
 .nw-row-btn {
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 14px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.07);
+  border-radius: 10px;
+  background: transparent;
   color: inherit;
-  font: 400 13px var(--font-inter), sans-serif;
+  font: 400 14px var(--font-inter), sans-serif;
   text-align: left;
   cursor: pointer;
+  transition: transform 120ms var(--ease-out), background-color 160ms ease;
+}
+.nw-toggle + .nw-toggle,
+.nw-toggle + .nw-row-btn {
+  box-shadow: 0 -1px 0 rgb(29 36 72 / 0.08);
 }
 .nw-row-btn {
-  justify-content: center;
   font-weight: 500;
+}
+.nw-toggle:active,
+.nw-row-btn:active {
+  transform: scale(0.98);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nw-toggle:hover,
+  .nw-row-btn:hover {
+    background: rgb(29 36 72 / 0.04);
+  }
 }
 .nw-switch {
   position: relative;
@@ -808,7 +845,7 @@
   height: 20px;
   flex: none;
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.2);
+  background: rgb(29 36 72 / 0.16);
   transition: background-color 160ms ease;
 }
 .nw-switch::after {
@@ -819,75 +856,79 @@
   width: 16px;
   height: 16px;
   border-radius: 8px;
-  background: #f6efe0;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(29 36 72 / 0.25);
   transition: transform 180ms var(--ease-out);
 }
 .nw-toggle[aria-checked="true"] .nw-switch {
-  background: #f0813a;
+  background: var(--ink);
 }
 .nw-toggle[aria-checked="true"] .nw-switch::after {
   transform: translateX(14px);
 }
 .nw-note {
-  margin: 6px 2px 0;
+  margin: 8px 12px 0;
   font-size: 12px;
   line-height: 1.5;
-  color: rgb(246 239 224 / 0.5);
+  color: var(--pencil);
 }
 
-/* Corners --------------------------------------------------------------- */
+/* Corners: one line each, level with the middle of the bar. ------------- */
 .nw-corner {
   position: absolute;
-  bottom: 22px;
+  bottom: 38px;
   margin: 0;
   font-size: 12px;
-  line-height: 1.45;
+  line-height: 16px;
   color: var(--pencil);
 }
 .nw-corner-l {
-  left: 24px;
+  left: 28px;
 }
 .nw-corner-r {
-  right: 24px;
-  text-align: right;
+  right: 28px;
 }
-
-/* Phone: one page at a time, the light becomes a band on the word page. --- */
-@media (max-width: 819px) {
+/* Corners give way before they could touch the bar. */
+@media (max-width: 1080px) {
   .nw-corner {
     display: none;
   }
+}
+
+/* Phone: one page at a time; the light becomes a band on the word page. -- */
+@media (max-width: 819px) {
+  .nw-head {
+    height: 56px;
+    padding: 0 16px;
+  }
   .nw-band {
     display: block;
-    height: 30%;
-    margin: -10% -11% 7%;
+    height: 32%;
+    margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--pad);
   }
-  .nw-text {
-    padding: 9% 9% 7%;
+  .nw-text-top {
+    justify-content: space-between;
   }
-  /* Room for three pills on a phone: the page count is already on the page. */
+  .nw-text-place {
+    display: inline;
+  }
+  /* The bar keeps its order; Contents and Settings become icons. */
   .nw-bar {
-    gap: 6px;
+    bottom: 16px;
+  }
+  .nw-tool {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .nw-tool span {
+    display: none;
   }
   .nw-label {
-    min-width: 96px;
+    width: 128px;
   }
   .nw-label .nw-count {
     display: none;
-  }
-  .nw-menu {
-    padding: 0 15px;
-  }
-  .nw-mark {
-    top: 10px;
-    left: 8px;
-  }
-  .nw-stage {
-    place-items: center;
-  }
-  /* The giant title steps down to make room for the wordmark above it. */
-  .nw-giant {
-    top: 54px;
   }
 }
 

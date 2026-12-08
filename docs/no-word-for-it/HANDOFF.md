@@ -9,13 +9,13 @@ A side project for Anushka's portfolio, made to impress ElevenLabs, Wispr Flow a
 ## Structure
 
 The book is modelled on cardendenboy.com:
-- an oversized serif title behind the book;
 - pages that bend as they turn;
-- a dark pill bar with ← label → controls; holding an arrow flicks through pages;
-- a Contents button (or `C`) beside it, opening the 50 words grouped by region;
-- a Menu button that opens a Reading tools panel (sound, English, copy link);
-- a small "No Word For It" wordmark top left that scrolls back up to the landing;
-- small credit text in the corners.
+- one dark pill bar at the bottom: Contents | ← word → | Settings; holding an arrow flicks through pages; `C` opens Contents;
+- Settings holds sound, English and copy link;
+- a small "No Word For It" wordmark top left, the only title outside the book, that scrolls back up to the landing;
+- one line of credit in each bottom corner, level with the bar (hidden under 1080 px wide).
+
+The giant title that used to sit behind the book was removed in the redesign (user: the title must not repeat).
 
 A landing comes before the book, modelled on zapier.com/zapconnect: one wide illustration pinned while you scroll, running from day to dusk to night, then fading into the book.
 
@@ -62,11 +62,17 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
 **Pages caught mid-turn.** These render with `still = true`, so `Flow` shows a still CSS version and no extra WebGL context is created.
 
 **Navigation.**
-- `panel` is `null`, `"contents"` or `"tools"`. Contents and Reading tools are separate panels: Contents has its own pill so it is one press (or `C`) away, rather than a tab inside Menu, and Menu no longer needs tabs.
+- `panel` is `null`, `"contents"` or `"tools"` (shown as Settings). They are separate panels, each one press away from the bar; Contents also opens with `C`.
+- Panels are light paper cards (paper background, hairlines, Newsreader heading) over the dark bar, so they read as part of the book rather than as app chrome.
 - The pill's word label also opens Contents. Opening it centres and focuses the current word. Escape closes either panel and hands focus back to the button that opened it.
 - `C` only works while the book fills the screen, not from the landing. It ignores Cmd, Ctrl and Alt combinations.
 - The wordmark (`.nw-mark`) sits where the landing's own wordmark does. Clicking it stops the voice, drops the word from the URL and smooth-scrolls to the top (instantly under reduced motion), so the landing plays back from night to day.
-- On phones the page count leaves the pill label (it is already on the page) so three pills fit at 375 px, and the giant title steps down under the wordmark.
+- On phones Contents and Settings shrink to icons and the count leaves the label.
+
+**Layout and spacing.**
+- `fit()` gives the book the same margin above and below: the bar's distance from the bottom plus the same gap again (24 + 44 + 24 on desktop, 16 + 44 + 16 on phones). On phones the single page may grow taller (up to width / 0.58) so it fills the height.
+- Every page uses one padding, `--pad` = 10% of the page width, and spaces its lines in fractions of it. Change spacing there, not with one-off values.
+- The plate's caption names the place; the word page then shows only `05 / 50`. On phones, where there is no plate, the word page shows the place too.
 
 ### Flow.tsx
 

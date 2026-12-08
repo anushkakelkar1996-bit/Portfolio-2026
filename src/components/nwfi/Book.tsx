@@ -44,7 +44,7 @@ export function Book({ words }: { words: Word[] }) {
 
   const [spread, setSpread] = useState(-1);
   const [turn, setTurn] = useState<Turn | null>(null);
-  const [size, setSize] = useState({ P: 420, H: 600, single: false, top: 110 });
+  const [size, setSize] = useState({ P: 420, H: 600, single: false, top: 80, bottom: 104 });
   const [panel, setPanel] = useState<null | "contents" | "tools">(null);
   const [sound, setSound] = useState(true);
   const [english, setEnglish] = useState(true);
@@ -73,7 +73,6 @@ export function Book({ words }: { words: Word[] }) {
   const reduced = useRef(false);
   const soundRef = useRef(sound);
   const rootRef = useRef<HTMLDivElement>(null);
-  const baseRef = useRef<HTMLSpanElement>(null);
   const tocRef = useRef<HTMLDivElement>(null);
   // The control that opened a panel, so Escape can hand focus back to it.
   const opener = useRef<HTMLElement | null>(null);
@@ -85,34 +84,32 @@ export function Book({ words }: { words: Word[] }) {
     soundRef.current = sound;
   }, [sound]);
 
-  // Size the book to the window: two pages side by side, or one on a phone.
-  // Its top edge starts a little below the giant title's baseline, so the
-  // whole title stays in view above the book.
+  // Size the book to the room between the header and the control bar,
+  // with the same margin above and below it.
   useLayoutEffect(() => {
     const fit = () => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const single = vw < 820;
       const ratio = 0.7;
-      const base = baseRef.current?.getBoundingClientRect().top ?? 0;
-      const giant = baseRef.current?.parentElement;
-      const font = giant ? parseFloat(getComputedStyle(giant).fontSize) : 0;
-      const rootTop = rootRef.current?.getBoundingClientRect().top ?? 0;
-      const top = base ? Math.round(base - rootTop + font * (single ? 0 : 0.1)) : 110;
-      const bottom = 84; // room for the pill bar
+      // The bar sits 24 (16 on a phone) from the bottom and the book keeps
+      // the same distance clear of it. The top margin matches, so the book
+      // sits in the true middle with the wordmark well clear above it.
+      const bottom = single ? 16 + 44 + 16 : 24 + 44 + 24;
+      const top = bottom;
       let H = Math.min(vh - top - bottom, 760);
       let P = H * ratio;
-      const room = single ? vw - 32 : (vw - 96) / 2;
+      const room = single ? vw - 32 : (vw - 112) / 2;
       if (P > room) {
         P = room;
-        H = P / ratio;
+        // A phone is tall and narrow: let the single page take the height,
+        // up to a tall paperback shape, instead of floating in empty space.
+        H = single ? Math.min(vh - top - bottom, P / 0.58) : P / ratio;
       }
-      setSize({ P: Math.round(P), H: Math.round(H), single, top });
+      setSize({ P: Math.round(P), H: Math.round(H), single, top, bottom });
     };
     fit();
     reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // The title's baseline moves once Newsreader loads.
-    document.fonts?.ready.then(fit).catch(() => {});
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
@@ -417,7 +414,7 @@ export function Book({ words }: { words: Word[] }) {
     ) : null;
 
   const label =
-    spread === -1 ? "Cover" : spread === 0 ? "Title" : spread === LAST ? "Colophon" : words[spread - 1].word;
+    spread === -1 ? "Cover" : spread === 0 ? "Introduction" : spread === LAST ? "About this book" : words[spread - 1].word;
   const count = spread >= 1 && spread <= N ? `${spread} of ${N}` : "";
 
   const strip = (i: number): ReactNode =>
@@ -447,15 +444,13 @@ export function Book({ words }: { words: Word[] }) {
 
   return (
     <div className={`nw ${single ? "nw-single" : ""}`} ref={rootRef}>
-      <a className="nw-mark" href="/no-word-for-it" onClick={home} aria-label="No Word For It, back to the start">
-        No Word For It
-      </a>
-      <h1 className="nw-giant" aria-hidden="true">
-        No Word For It
-        <span className="nw-giant-base" ref={baseRef} />
-      </h1>
+      <header className="nw-head">
+        <a className="nw-mark" href="/no-word-for-it" onClick={home} aria-label="No Word For It, back to the start">
+          No Word For It
+        </a>
+      </header>
 
-      <div className="nw-stage" style={{ paddingTop: size.top, paddingBottom: 84 }}>
+      <div className="nw-stage" style={{ paddingTop: size.top, paddingBottom: size.bottom }}>
         <div
           className={`nw-book ${closed ? "is-closed" : ""}`}
           style={{
@@ -491,56 +486,60 @@ export function Book({ words }: { words: Word[] }) {
       </div>
 
       <nav className="nw-bar" aria-label="Book">
-        <div className="nw-pill nw-pager">
-          <button
-            type="button"
-            className="nw-arrow"
-            aria-label="Previous page, hold to flick"
-            disabled={spread === -1 && !t}
-            data-dir="-1"
-            onPointerDown={press}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
-          </button>
-          <button
-            type="button"
-            className="nw-label"
-            aria-label={`${label}${count ? `, ${count}` : ""}. Open contents`}
-            onClick={(e) => (panel === "contents" ? close() : show("contents", e.currentTarget))}
-          >
-            <span>{label}</span>
-            {count && <span className="nw-count">{count}</span>}
-          </button>
-          <button
-            type="button"
-            className="nw-arrow"
-            aria-label="Next page, hold to flick"
-            disabled={spread === LAST && !t}
-            data-dir="1"
-            onPointerDown={press}
-          >
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
-          </button>
-        </div>
         <button
           type="button"
           id="nw-contents-btn"
-          className="nw-pill nw-menu"
+          className="nw-tool"
+          aria-label="Contents"
           aria-expanded={panel === "contents"}
           aria-controls="nw-contents"
           aria-keyshortcuts="C"
           title="Contents (C)"
           onClick={(e) => (panel === "contents" ? close() : show("contents", e.currentTarget))}
         >
-          Contents
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h7.5M5.5 8h7.5M5.5 12h7.5M2.5 4h.5M2.5 8h.5M2.5 12h.5" /></svg>
+          <span>Contents</span>
+        </button>
+        <span className="nw-rule" aria-hidden="true" />
+        <button
+          type="button"
+          className="nw-arrow"
+          aria-label="Previous page, hold to flick"
+          disabled={spread === -1 && !t}
+          data-dir="-1"
+          onPointerDown={press}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
         </button>
         <button
           type="button"
-          className="nw-pill nw-menu"
+          className="nw-label"
+          aria-label={`${label}${count ? `, ${count}` : ""}. Open contents`}
+          onClick={(e) => (panel === "contents" ? close() : show("contents", e.currentTarget))}
+        >
+          <span className="nw-label-w">{label}</span>
+          {count && <span className="nw-count">{count}</span>}
+        </button>
+        <button
+          type="button"
+          className="nw-arrow"
+          aria-label="Next page, hold to flick"
+          disabled={spread === LAST && !t}
+          data-dir="1"
+          onPointerDown={press}
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
+        <span className="nw-rule" aria-hidden="true" />
+        <button
+          type="button"
+          className="nw-tool"
+          aria-label="Settings"
           aria-expanded={panel === "tools"}
           onClick={(e) => (panel === "tools" ? close() : show("tools", e.currentTarget))}
         >
-          Menu
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h6M11.5 5h2M2.5 11h2M7.5 11h6" /><circle cx="10" cy="5" r="1.5" /><circle cx="6" cy="11" r="1.5" /></svg>
+          <span>Settings</span>
         </button>
 
         {panel === "contents" && (
@@ -580,9 +579,9 @@ export function Book({ words }: { words: Word[] }) {
         )}
 
         {panel === "tools" && (
-          <div className="nw-panel" role="dialog" aria-label="Reading tools">
+          <div className="nw-panel" role="dialog" aria-label="Settings">
             <div className="nw-panel-head">
-              <span>Reading tools</span>
+              <span>Settings</span>
               <button type="button" className="nw-x" aria-label="Close" onClick={close}>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
               </button>
@@ -611,15 +610,8 @@ export function Book({ words }: { words: Word[] }) {
         )}
       </nav>
 
-      <p className="nw-corner nw-corner-l">
-        Fifty words with no English equivalent.
-        <br />
-        Collected and designed by Anushka Kelkar.
-      </p>
-      <p className="nw-corner nw-corner-r">
-        Voices by ElevenLabs.
-        <br />© 2026
-      </p>
+      <p className="nw-corner nw-corner-l">Collected and designed by Anushka Kelkar</p>
+      <p className="nw-corner nw-corner-r">Voices by ElevenLabs</p>
 
       <section className="sr-only" aria-label="All words as text">
         <h2>No Word For It</h2>
@@ -689,7 +681,7 @@ function PageView({
   if (p.k === "title")
     return (
       <div className="nw-page nw-title">
-        <p className="nw-title-t">No Word For It</p>
+        <p className="nw-title-t">Fifty words, fifty places</p>
         <p className="nw-title-d">
           Fifty words that never made it into English, from fifty places. Turn a page and each one is spoken in its own
           language, then explained.
@@ -710,10 +702,7 @@ function PageView({
         <div className="nw-photo">
           <Flow index={p.i} live={!still} />
         </div>
-        <div className="nw-caption">
-          <span>{w.place}</span>
-          <span className="nw-num">{String(p.i + 1).padStart(2, "0")}</span>
-        </div>
+        <p className="nw-caption">{w.place}</p>
       </div>
     );
   }
@@ -730,9 +719,9 @@ function PageView({
       <div className="nw-page nw-text">
         <div className="nw-band" style={{ background: stillFlow(p.i) }} />
         <div className="nw-text-top">
-          <span>{w.place}</span>
+          <span className="nw-text-place">{w.place}</span>
           <span className="nw-num">
-            {p.i + 1} of {N}
+            {String(p.i + 1).padStart(2, "0")} / {N}
           </span>
         </div>
         <div className="nw-text-mid">

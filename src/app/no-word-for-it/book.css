@@ -44,8 +44,13 @@
   height: 72px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   padding: 0 28px;
   pointer-events: none;
+}
+.nw-mark.nw-back {
+  margin-left: 0;
+  margin-right: -8px;
 }
 /* It takes you back up to the landing. */
 .nw-mark {
@@ -550,6 +555,12 @@
   align-items: center;
   justify-content: center;
   gap: 20px;
+}
+.nw-home {
+  color: var(--ink);
+  font: 500 14px var(--nw-sans), sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .nw-end p {
   margin: 0;

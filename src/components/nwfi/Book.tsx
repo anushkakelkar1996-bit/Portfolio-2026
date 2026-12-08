@@ -453,6 +453,9 @@ export function Book({ words }: { words: Word[] }) {
         <a className="nw-mark" href="/no-word-for-it" onClick={home} aria-label="No Word For It, back to the start">
           No Word For It
         </a>
+        <a className="nw-mark nw-back" href="/#projects">
+          <span aria-hidden="true">←</span>&nbsp;Portfolio
+        </a>
       </header>
 
       <div className="nw-stage" style={{ paddingTop: size.top, paddingBottom: size.bottom }}>
@@ -791,6 +794,9 @@ function PageView({
           Start again
         </button>
       )}
+      <a className="nw-home" href="/#projects">
+        Back to the portfolio
+      </a>
     </div>
   );
 }

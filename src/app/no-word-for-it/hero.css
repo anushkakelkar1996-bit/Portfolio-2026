@@ -126,6 +126,16 @@
   color: var(--cream);
   font: 500 14px var(--nw-sans), sans-serif;
 }
+.nwh-back {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nwh-back:hover {
+    opacity: 0.7;
+  }
+}
 .nwh-top button {
   height: 38px;
   padding: 0 18px;

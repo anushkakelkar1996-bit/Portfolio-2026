@@ -129,7 +129,9 @@ export function Hero() {
         <div className="nwh-grain" />
 
         <header className="nwh-top">
-          <span>No Word For It</span>
+          <a className="nwh-back" href="/#projects">
+            <span aria-hidden="true">←</span> Portfolio
+          </a>
           <button type="button" onClick={open}>
             Open the book
           </button>

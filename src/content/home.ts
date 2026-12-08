@@ -28,13 +28,13 @@ export const jobs: Job[] = [
     years: "2024",
     short: "Consumer fundraising and giving",
     // [REPLACE: a fuller line about your GoFundMe work]
-    long: "Consumer fundraising and giving.",
+    long: "Monthly giving: helping donors choose to give every month at checkout.",
     logo: { bg: "#02a95c", fg: "#fff", img: "/work/gofundme/sun.png" },
     anchor: "gofundme",
   },
   {
     company: "Therapize",
-    role: "Co-founder, lead designer",
+    role: "Co-founder, senior product designer",
     years: "2021 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
@@ -100,10 +100,10 @@ export const work: WorkCard[] = [
     cover: "fund",
     id: "hcp-funding",
     company: "Housecall Pro",
-    role: "Lead product designer",
+    role: "Product designer",
     year: "2026",
     headline: "Designing AI you can trust with business financing",
-    story: "Designed an AI assistant that helps Pros pick the best financing offer, cutting support tickets 46%.",
+    story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 46%.",
     stats: [],
     href: "/work/hcp-funding",
   },
@@ -125,9 +125,9 @@ export const work: WorkCard[] = [
     cover: "tz",
     id: "therapize",
     company: "Therapize",
-    role: "Co-founder, lead designer",
+    role: "Co-founder, senior product designer",
     year: "2021 – 2023",
-    headline: "Giving practitioners one place to run their practice",
+    headline: "Helping therapists write session notes between clients",
     story: "Designed the workspace and session notes for 100+ vetted practitioners on a mental healthcare platform I co-founded, as it grew to 65K+ users in 40 countries.",
     stats: [
       { value: "~65K", label: "people" },
@@ -151,7 +151,6 @@ export const projects: ProjectCard[] = [
     title: "Margin",
     tags: "Side project · AI",
     description: "An AI reading partner that leaves notes in the margin instead of answering for you.",
-    href: "/work/margin",
   },
   {
     mock: "nw",
@@ -177,8 +176,8 @@ export const projects: ProjectCard[] = [
 export const education = {
   school: "University of Washington",
   degree: "Masters in HCI",
-  // [REPLACE: graduation year]
-  year: "20XX",
+  // [REPLACE: graduation year] Empty hides it on the homepage.
+  year: "",
 };
 
 export const offClock = [

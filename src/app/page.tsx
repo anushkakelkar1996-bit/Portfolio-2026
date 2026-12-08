@@ -81,7 +81,7 @@ export default function Home() {
                     <b>{education.school}</b>
                     <span>{education.degree}</span>
                   </div>
-                  <span className="yr">{education.year}</span>
+                  {education.year && <span className="yr">{education.year}</span>}
                 </div>
                 <p className="alabel" style={{ marginTop: 28 }}>
                   Off the clock

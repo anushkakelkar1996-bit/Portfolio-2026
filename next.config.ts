@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BUILD_DATE: new Date().toISOString(),
   },
+  // Placeholder pages that aren't ready yet. Send visitors home instead
+  // of showing [REPLACE] text. Remove a line once its page is real.
+  async redirects() {
+    return [
+      { source: "/about", destination: "/", permanent: false },
+      { source: "/work/margin", destination: "/", permanent: false },
+      { source: "/work/housecall-pro", destination: "/", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

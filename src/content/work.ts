@@ -87,21 +87,6 @@ export const caseStudies: CaseStudy[] = [
     meta,
     sections: placeholderSections(),
   },
-  {
-    slug: "margin",
-    number: "003",
-    title: "Margin",
-    years: "[YYYY]",
-    tagline: "[REPLACE: the outcome, in a few words]",
-    summary:
-      "[REPLACE: one specific sentence about this self-directed AI reading tool.]",
-    tone: "sage",
-    shape: "wide",
-    artifact: "desktop",
-    tags: ["Self-directed", "AI"],
-    meta,
-    sections: placeholderSections(),
-  },
 ];
 
 export function getCaseStudy(slug: string) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Three glass marbles, each holding a soft painted flower close-up. All three
 // share one colour mix (teal, aqua, blue-teal and leaf green) and only the
@@ -122,9 +122,26 @@ function Marble({ index, tone }: { index: number; tone?: BloomTone }) {
   );
 }
 
+// The aura: the marbles' own colours, bled out behind them as a faint wash
+// that drifts very slowly. Three of the flower colours, toned like the marbles.
+const AURA = ["#2f8a8a", "#6aa7bf", "#8ea36d"];
+
 export function Bloom({ tone }: { tone?: BloomTone }) {
+  const swap = tone ? TONES[tone].swap : {};
+  const aura = Object.fromEntries(AURA.map((c, i) => [`--a${i + 1}`, swap[c] ?? c])) as React.CSSProperties;
+  // Touch has no hover, so a tap lights the marbles for a moment instead.
+  const [lit, setLit] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const onDown = (e: React.PointerEvent) => {
+    if (e.pointerType === "mouse") return;
+    setLit(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setLit(false), 1600);
+  };
   return (
-    <div className="bloom" aria-hidden="true">
+    <div className={lit ? "bloom lit" : "bloom"} aria-hidden="true" style={aura} onPointerDown={onDown}>
+      <span className="aura" />
       {BLOOMS.map((_, i) => (
         <Marble key={i} index={i} tone={tone} />
       ))}

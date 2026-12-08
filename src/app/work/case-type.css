@@ -1,17 +1,20 @@
 /*
+  One type system for every case study. Production CSS bundling does not
+  preserve import order across chunks, so these rules win on specificity
+  alone: doubled root classes (.cs.cs / .hf.hf) and root-scoped descendants.
   One type system for every case study, loaded last so it wins.
   Inter for everything; Inter Display (Inter at its large optical size,
   tracked tight) for headings and pull quotes, matching the homepage
   .sec-title. Weights stay at 400/500. Text runs the full column.
 */
 
-.cs, .hf {
+.cs.cs, .hf.hf {
   --display: var(--font-inter), system-ui, -apple-system, sans-serif;
   --serif: var(--display); /* anything still pointing at the old serif gets Inter */
 }
 
 /* ---------- scale ---------- */
-.cs h1, .hf h1 {
+.cs.cs h1, .hf.hf h1 {
   font-family: var(--display);
   font-variation-settings: "opsz" 32;
   font-weight: 500;
@@ -20,7 +23,7 @@
   letter-spacing: -0.045em;
   max-width: none;
 }
-.cs h2, .hf h2 {
+.cs.cs h2, .hf.hf h2 {
   font-family: var(--display);
   font-variation-settings: "opsz" 32;
   font-weight: 500;
@@ -28,7 +31,7 @@
   line-height: 1.08;
   letter-spacing: -0.038em;
 }
-.cs h3, .hf h3 {
+.cs.cs h3, .hf.hf h3 {
   font-family: var(--display);
   font-variation-settings: "opsz" 32;
   font-weight: 500;
@@ -38,8 +41,8 @@
 }
 
 /* pull quotes and "how might we" lines: display face, regular weight */
-.cs-hmw p, .cs-q p, .cs-crit p, .cs-note p,
-.hf .hf-hmw p, .hf .hf-cvs p.hf-q, .tx-hmw {
+.cs .cs-hmw p, .cs .cs-q p, .cs .cs-crit p, .cs .cs-note p,
+.hf.hf .hf-hmw p, .hf.hf .hf-cvs p.hf-q, .cs .tx-hmw {
   font-family: var(--display);
   font-variation-settings: "opsz" 32;
   font-style: normal;
@@ -48,17 +51,17 @@
   line-height: 1.3;
   letter-spacing: -0.024em;
 }
-.cs-voice blockquote {
+.cs .cs-voice blockquote {
   font-family: var(--display);
   font-weight: 400;
   font-size: 19px;
   line-height: 1.45;
   letter-spacing: -0.012em;
 }
-.cs-voice figure::before { font-family: var(--display); font-weight: 400; }
+.cs .cs-voice figure::before { font-family: var(--display); font-weight: 400; }
 
 /* body: one size, one colour */
-.cs-lead, .hf .hf-lead, .hf .hf-prose p {
+.cs .cs-lead, .hf.hf .hf-lead, .hf.hf .hf-prose p {
   font-size: 17px;
   line-height: 1.6;
   letter-spacing: -0.006em;
@@ -67,23 +70,23 @@
 
 /* ---------- full-width text ---------- */
 /* headings fill the line instead of balancing into a short first line */
-.cs h2, .cs h3, .hf h2, .hf h3,
-.cs-hmw p, .cs-q p, .cs-crit p, .cs-note p,
-.hf .hf-hmw p, .hf .hf-cvs p.hf-q, .tx-hmw, .hf .hf-qb { text-wrap: wrap; }
+.cs.cs h2, .cs.cs h3, .hf.hf h2, .hf.hf h3,
+.cs .cs-hmw p, .cs .cs-q p, .cs .cs-crit p, .cs .cs-note p,
+.hf.hf .hf-hmw p, .hf.hf .hf-cvs p.hf-q, .cs .tx-hmw, .hf.hf .hf-qb { text-wrap: wrap; }
 /* centred hero title stays balanced so it never ends on one word */
-.cs h1, .hf h1, .cs-hero-top p, .hf .hf-hero-top p { text-wrap: balance; }
-.cs-hero-top p, .hf .hf-hero-top p, .hf .hf-dhead p.hf-d { max-width: none; }
+.cs.cs h1, .hf.hf h1, .cs .cs-hero-top p, .hf.hf .hf-hero-top p { text-wrap: balance; }
+.cs .cs-hero-top p, .hf.hf .hf-hero-top p, .hf.hf .hf-dhead p.hf-d { max-width: none; }
 
 /* ---------- phones ---------- */
 @media (max-width: 960px) {
-  .cs h1, .hf h1 { font-size: 44px; }
-  .cs h2, .hf h2 { font-size: 34px; }
-  .cs h3, .hf h3 { font-size: 25px; }
+  .cs.cs h1, .hf.hf h1 { font-size: 44px; }
+  .cs.cs h2, .hf.hf h2 { font-size: 34px; }
+  .cs.cs h3, .hf.hf h3 { font-size: 25px; }
 }
 @media (max-width: 600px) {
-  .cs h1, .hf h1 { font-size: 36px; line-height: 1.06; letter-spacing: -0.04em; }
-  .cs h2, .hf h2 { font-size: 29px; line-height: 1.12; }
-  .cs h3, .hf h3 { font-size: 23px; }
-  .cs-hmw p, .cs-q p, .cs-crit p, .hf .hf-hmw p, .hf .hf-cvs p.hf-q, .tx-hmw { font-size: 22px; }
-  .cs-lead, .hf .hf-lead, .hf .hf-prose p { font-size: 16px; }
+  .cs.cs h1, .hf.hf h1 { font-size: 36px; line-height: 1.06; letter-spacing: -0.04em; }
+  .cs.cs h2, .hf.hf h2 { font-size: 29px; line-height: 1.12; }
+  .cs.cs h3, .hf.hf h3 { font-size: 23px; }
+  .cs .cs-hmw p, .cs .cs-q p, .cs .cs-crit p, .hf.hf .hf-hmw p, .hf.hf .hf-cvs p.hf-q, .cs .tx-hmw { font-size: 22px; }
+  .cs .cs-lead, .hf.hf .hf-lead, .hf.hf .hf-prose p { font-size: 16px; }
 }

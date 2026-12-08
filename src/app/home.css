@@ -811,7 +811,7 @@
 
 /* contact foot: a quiet availability line over the links */
 .home .foot { display: grid; gap: 10px; }
-.home .status { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-3); font-size: 14px; }
+.home .status { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; color: var(--ink-3); font-size: 14px; }
 .home .status i { width: 6px; height: 6px; border-radius: 50%; background: #2f8a8a; box-shadow: 0 0 0 3px rgba(47, 138, 138, 0.14); }
 
 /* contact links: the same soft-pill family as the section tabs */

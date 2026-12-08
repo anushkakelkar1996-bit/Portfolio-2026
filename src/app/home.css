@@ -684,9 +684,12 @@
 /* ---------- desktop layout: one composed spread, centred ----------
    The sidebar gets more room; the work column is capped so cards don't stretch. */
 @media (min-width: 961px) {
-  .home .shell { max-width: 1440px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
+  /* Wide screens: the shell keeps growing past 1440 so a 1920 window fills
+     the same share of the screen as a 1500 window does locally, instead of
+     sitting small in the middle. */
+  .home .shell { max-width: 1728px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
   .home .side { padding-right: 64px; padding-left: max(48px, env(safe-area-inset-left, 0px)); }
-  .home .main { max-width: 960px; width: 100%; justify-self: end; }
+  .home .main { max-width: 1200px; width: 100%; justify-self: end; }
 }
 
 /* ---------- work cards: product on its tint, caption below ---------- */

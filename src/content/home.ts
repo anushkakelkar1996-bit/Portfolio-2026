@@ -16,7 +16,7 @@ export const jobs: Job[] = [
   {
     company: "Housecall Pro",
     role: "Product designer",
-    years: "2026",
+    years: "2025 – 2026",
     short: "AI pricing and payments",
     long: "AI pricing and payments: drafting what a job costs, then getting it paid.",
     logo: { bg: "#fff", fg: "var(--sky-ink)", img: "/logos/housecall-pro.png" },
@@ -27,8 +27,7 @@ export const jobs: Job[] = [
     role: "Product designer, contract",
     years: "2024",
     short: "Consumer fundraising and giving",
-    // [REPLACE: a fuller line about your GoFundMe work]
-    long: "Monthly giving: helping donors choose to give every month at checkout.",
+    long: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%, shipped to 8M+ users.",
     logo: { bg: "#02a95c", fg: "#fff", img: "/work/gofundme/sun.png" },
     anchor: "gofundme",
   },
@@ -44,7 +43,7 @@ export const jobs: Job[] = [
   {
     company: "Dasra",
     role: "Product designer",
-    years: "2019 – 2020",
+    years: "2019 – 2021",
     short: "Learning tools reaching ~50K people",
     long: "Websites and learning tools for programs backed by partners like the Gates Foundation, reaching ~50K people.",
     logo: { bg: "#f6e7b0", fg: "#9a7b1c" },
@@ -147,12 +146,6 @@ export type ProjectCard = {
 
 export const projects: ProjectCard[] = [
   {
-    mock: "mar",
-    title: "Margin",
-    tags: "Side project · AI",
-    description: "An AI reading partner that leaves notes in the margin instead of answering for you.",
-  },
-  {
     mock: "nw",
     title: "No Word For It",
     tags: "Side project · Audio",
@@ -175,9 +168,8 @@ export const projects: ProjectCard[] = [
 
 export const education = {
   school: "University of Washington",
-  degree: "Masters in HCI",
-  // [REPLACE: graduation year] Empty hides it on the homepage.
-  year: "",
+  degree: "MS in Human Centered Design & Engineering",
+  year: "2025",
 };
 
 export const offClock = [

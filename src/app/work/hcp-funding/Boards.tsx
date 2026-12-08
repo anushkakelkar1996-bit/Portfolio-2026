@@ -131,7 +131,7 @@ class CaseShippedLogic extends DCLogic {
     const dtabs = DL.map(([k, label]) => ({ label, bg: d === k ? '#fff' : 'transparent', sh: d === k ? '0 1px 3px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ d: k }) }));
     const out = { tabs, cap: C[v], dtabs, dcap: DD[d][0], dtag: DD[d][1], dlab: DD[d][2], dtxt: DD[d][3], dcol: d === 'S' ? '#3563b5' : '#141311',
       outcomes: [
-        { n: '−71%', t: 'Tickets about cost or which to pick', s: 'Tickets tagged cost, fees or which offer' },
+        { n: '−71%', t: 'Tickets about cost or which to pick', s: 'The cost-and-fees subset of financing tickets, down 46% overall' },
         { n: '58%', t: 'Offer views from a job or Home', s: 'Offer views by entry point' },
         { n: '−38%', t: 'Partner hand-offs abandoned', s: 'Clicked through, never applied' },
         { n: '4%', t: 'Job components hidden by Pros', s: 'Hides per component shown' }

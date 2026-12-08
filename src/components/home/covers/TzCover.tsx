@@ -11,9 +11,9 @@ import { PhoneStage, useStory } from "./Story";
 // Beats: 0-2 today, 3-6 the note fills in, 7-9 saved.
 
 const DAY = [
-  { t: "11:30", who: "Neha K.", s: "Note done", st: "" },
-  { t: "5:00", who: "Riya S.", s: "Write note", st: "now" },
-  { t: "7:00", who: "Kabir T.", s: "Next time: the new role", st: "" },
+  { t: "11:30", who: "Olivia K.", s: "Note done", st: "" },
+  { t: "5:00", who: "Emma S.", s: "Write note", st: "now" },
+  { t: "7:00", who: "Jacob T.", s: "Next time: the new role", st: "" },
 ];
 
 export function TzCover({ bg }: { bg: string }) {
@@ -46,7 +46,7 @@ export function TzCover({ bg }: { bg: string }) {
           </div>
 
           <div className={`tz-pane${screen === "note" ? " in" : ""}`}>
-            <span className="tz-k">Session ended · Riya S.</span>
+            <span className="tz-k">Session ended · Emma S.</span>
             <div className="tz-carry">
               <small>Next time, from session 5</small>
               Try a 10-minute wind-down before bed.

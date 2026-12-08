@@ -34,6 +34,22 @@ export default function NoWordForIt() {
       <div id="book">
         <Book words={words as Word[]} />
       </div>
+      <section className="nw-story">
+        <h2>Why this book exists</h2>
+        <p>
+          I have always lived in between the literary and the visual. I love words, and I love
+          making art. After I moved countries, I started noticing how differently every culture
+          looks at feelings, and how every language keeps words for emotions that exist nowhere
+          else.
+        </p>
+        <p>
+          So I built a small experiment with voice AI: a book of fifty of those words, each one
+          spoken out loud in its own language, the way it deserves to be heard.
+        </p>
+        <p>
+          <a href="/play">How I built it, over in the Playground</a>
+        </p>
+      </section>
     </main>
   );
 }

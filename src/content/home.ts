@@ -167,16 +167,16 @@ export const projects: ProjectCard[] = [
   },
   {
     mock: "wip",
-    title: "[REPLACE: project name]",
-    tags: "Design + code",
-    description: "[REPLACE: one line, in your voice, on what it is]",
+    title: "Emulsion",
+    tags: "Design + code · Coming soon",
+    description: "A darkroom for your camera roll. Develop photos through old film stocks and lenses, grain and all.",
     building: true,
   },
   {
     mock: "wip",
-    title: "[REPLACE: project name]",
-    tags: "Design + code",
-    description: "[REPLACE: one line, in your voice, on what it is]",
+    title: "Marginalia",
+    tags: "Design + code · Coming soon",
+    description: "Talk, scribble, publish. Voice notes and margin doodles turned into pages worth keeping.",
     building: true,
   },
 ];

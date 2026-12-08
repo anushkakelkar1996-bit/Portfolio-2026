@@ -168,7 +168,7 @@ function Sheet({ piece, onClose }: { piece: Piece; onClose: () => void }) {
         >
           <div className="pg-sheet-top">
             <span className="pg-kind">
-              {piece.building ? "Building now" : piece.kind}
+              {piece.building ? "Coming soon" : piece.kind}
             </span>
             <button
               ref={close}

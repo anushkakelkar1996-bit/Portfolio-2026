@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Phone } from "@/components/gofundme/Phone";
+import { NwCover } from "@/components/home/covers/NwCover";
 import { tints, type Mock } from "@/content/home";
 
 // Small live mockups inside the work and project cards. Their buttons sit
@@ -147,6 +148,7 @@ const MOCKS: Record<Mock, () => React.ReactNode> = {
   hcp: Estimate,
   pay: Payment,
   mar: MarginPage,
+  nw: NwCover,
   goal: Jars,
   dig: Digest,
 };

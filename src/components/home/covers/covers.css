@@ -149,3 +149,52 @@
   .home .card.half { display: flex; grid-row: auto; height: 520px; }
   .home .card.half > .media { height: auto; flex: 1; }
 }
+
+/* ---------- No Word For It: a type specimen the book opens out of ----------
+   Sizes are em; each layer's font-size is 1/64 of the card's width, so 1em is
+   10px at the 640px the cover was designed at, and it scales with the card. */
+.home .media:has(.nwc) .stage { padding: 0; display: block; }
+.home .nwc { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: #1d2448; }
+.home .nwc p { margin: 0; }
+.home .nwc-rows { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.6em; font-size: 1.5625cqw; }
+.home .nwc-row { display: flex; width: max-content; gap: 0.72em; font-size: 5em; line-height: 1.2; white-space: nowrap; color: rgba(29, 36, 72, 0.16); animation: nwc-run 60s linear infinite; }
+.home .nwc-row.rev { animation-direction: reverse; }
+.home .nwc-row.lead { font-style: italic; color: #1d2448; }
+@keyframes nwc-run { to { transform: translateX(-50%); } }
+.home .nwc-dim { position: absolute; inset: 0; background: #fbf7ee; opacity: 0; animation: nwc-dim 8s ease-in-out infinite; }
+@keyframes nwc-dim { 0%, 22% { opacity: 0; } 34%, 84% { opacity: 0.62; } 96%, 100% { opacity: 0; } }
+.home .nwc-card { position: absolute; left: 50%; top: 50%; width: 30em; margin: -10.7em 0 0 -15em; box-sizing: border-box; padding: 2em 2.2em 2.2em; border-radius: 0.6em; background: #fff; font-size: 1.5625cqw; box-shadow: 0 0 0 1px rgba(29, 36, 72, 0.08), 0 1px 2px rgba(29, 36, 72, 0.08), 0 2.2em 4em -2.2em rgba(29, 36, 72, 0.5); opacity: 0; animation: nwc-card 8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+@keyframes nwc-card { 0%, 24% { opacity: 0; transform: translateY(3.6em) scale(0.97); } 34%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-1.4em) scale(0.98); } }
+.home .nwc-pages { position: relative; height: 17.2em; }
+/* one page per 8s turn; it changes while the card is out of sight */
+.home .nwc-page { position: absolute; inset: 0; opacity: 0; animation: nwc-cyc 48s steps(1, end) infinite; animation-delay: calc(var(--i) * 8s); }
+@keyframes nwc-cyc { 0% { opacity: 1; } 16.66% { opacity: 0; } }
+.home .nwc-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 1.1em; color: rgba(29, 36, 72, 0.66); }
+.home .nwc-pill { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.35em 0.9em 0.35em 0.8em; border-radius: 999px; background: #f3ecdd; color: #1d2448; }
+.home .nwc-wave { display: inline-flex; align-items: center; gap: 0.18em; height: 1.1em; }
+.home .nwc-wave i { width: 0.18em; height: 100%; border-radius: 1px; background: currentColor; animation: nwc-talk 0.9s ease-in-out infinite alternate; }
+.home .nwc-wave i:nth-child(2) { animation-delay: -0.3s; }
+.home .nwc-wave i:nth-child(3) { animation-delay: -0.6s; }
+.home .nwc-wave i:nth-child(4) { animation-delay: -0.15s; }
+.home .nwc-wave i:nth-child(5) { animation-delay: -0.45s; }
+@keyframes nwc-talk { from { transform: scaleY(0.25); } }
+.home .nwc-script { margin-top: 0.35em !important; font-size: 4em; line-height: 1.15; }
+.home .nwc-word { font-size: 1.9em; font-style: italic; color: rgba(29, 36, 72, 0.8); }
+.home .nwc-mean { margin-top: 0.7em !important; font-size: 1.4em; line-height: 1.35; color: rgba(29, 36, 72, 0.82); text-wrap: pretty; }
+/* at card size the page is drawn larger than the rows, so its words stay readable */
+@container (max-width: 520px) {
+  .home .nwc-card { font-size: 2.05cqw; }
+}
+/* small cards: a bigger page without the definition */
+@container (max-width: 380px) {
+  .home .nwc-card { font-size: 2.3cqw; margin-top: -7.6em; }
+  .home .nwc-pages { height: 11.6em; }
+  .home .nwc-mean { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .nwc-row, .home .nwc-wave i { animation: none; }
+  .home .nwc-dim { animation: none; opacity: 0.62; }
+  .home .nwc-card { animation: none; opacity: 1; }
+  .home .nwc-page { animation: none; }
+  .home .nwc-page:first-child { opacity: 1; }
+}

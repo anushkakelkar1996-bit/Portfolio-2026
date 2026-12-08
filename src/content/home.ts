@@ -51,7 +51,7 @@ export const jobs: Job[] = [
   },
 ];
 
-export type Mock = "gfm" | "hcp" | "pay" | "mar" | "goal" | "dig";
+export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig";
 
 // Background tint behind each mockup.
 export const tints: Record<Mock, string> = {
@@ -59,6 +59,7 @@ export const tints: Record<Mock, string> = {
   hcp: "linear-gradient(160deg,#eef3fb,#d9e5f7)",
   pay: "linear-gradient(160deg,#fcf1f5,#f4dce6)",
   mar: "linear-gradient(160deg,#fcf3f6,#f2e0e9)",
+  nw: "#fbf7ee",
   goal: "linear-gradient(160deg,#fdf8e6,#f4e7bc)",
   dig: "#faf5e2",
 };
@@ -152,6 +153,13 @@ export const projects: ProjectCard[] = [
     tags: "Side project · AI",
     description: "An AI reading partner that leaves notes in the margin instead of answering for you.",
     href: "/work/margin",
+  },
+  {
+    mock: "nw",
+    title: "No Word For It",
+    tags: "Side project · Audio",
+    description: "Fifty words with no English equivalent, each spoken in its own language by one voice.",
+    href: "/no-word-for-it",
   },
   {
     mock: "goal",

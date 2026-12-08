@@ -68,10 +68,10 @@
   outline-offset: 0;
 }
 
-/* The title sits behind the book, cropped by it. */
+/* The title sits above the book, in full. */
 .nw-giant {
   position: absolute;
-  /* The full cap height sits on screen; the book overlaps only the feet. */
+  /* The book starts just below the baseline, so nothing covers the title. */
   top: max(14px, 2.2vh);
   left: 0;
   right: 0;
@@ -98,7 +98,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  /* Top-aligned so the book always meets the title's feet, even at full size. */
+  /* Top-aligned so the book always sits just under the title, even at full size. */
   place-items: start center;
   perspective: 2200px;
 }

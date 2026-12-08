@@ -86,8 +86,8 @@ export function Book({ words }: { words: Word[] }) {
   }, [sound]);
 
   // Size the book to the window: two pages side by side, or one on a phone.
-  // Its top edge starts just above the giant title's baseline, so the whole
-  // title shows and the book covers only the feet of the letters.
+  // Its top edge starts a little below the giant title's baseline, so the
+  // whole title stays in view above the book.
   useLayoutEffect(() => {
     const fit = () => {
       const vw = window.innerWidth;
@@ -98,7 +98,7 @@ export function Book({ words }: { words: Word[] }) {
       const giant = baseRef.current?.parentElement;
       const font = giant ? parseFloat(getComputedStyle(giant).fontSize) : 0;
       const rootTop = rootRef.current?.getBoundingClientRect().top ?? 0;
-      const top = base ? Math.round(base - rootTop - font * (single ? 0 : 0.1)) : 110;
+      const top = base ? Math.round(base - rootTop + font * (single ? 0 : 0.1)) : 110;
       const bottom = 84; // room for the pill bar
       let H = Math.min(vh - top - bottom, 760);
       let P = H * ratio;

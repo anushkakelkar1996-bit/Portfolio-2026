@@ -21,7 +21,7 @@
   overflow: hidden;
   background: var(--room);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--nw-sans), system-ui, sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 .nw::before {
@@ -57,7 +57,7 @@
   padding: 0 8px;
   border-radius: 18px;
   color: var(--ink);
-  font: 500 14px var(--font-inter), sans-serif;
+  font: 500 14px var(--nw-sans), sans-serif;
   letter-spacing: -0.005em;
   text-decoration: none;
   pointer-events: auto;
@@ -271,16 +271,16 @@
 }
 .nw-cover-t {
   margin: 0 0 8px;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.085 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.092 * var(--P));
   line-height: 1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.012em;
 }
 .nw-cover-d {
   margin: 0;
   max-width: 82%;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.036 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.042 * var(--P));
   line-height: 1.35;
   color: rgb(29 36 72 / 0.72);
 }
@@ -301,9 +301,9 @@
   margin: 0;
   max-width: 70%;
   text-align: center;
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--nw-serif), Georgia, serif;
   font-style: italic;
-  font-size: calc(0.036 * var(--P));
+  font-size: calc(0.042 * var(--P));
   line-height: 1.4;
   color: var(--pencil);
 }
@@ -317,15 +317,15 @@
 }
 .nw-title-t {
   margin: 0;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.072 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.08 * var(--P));
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.012em;
 }
 .nw-title-d {
   margin: calc(0.4 * var(--pad)) 0 calc(0.8 * var(--pad));
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.038 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.044 * var(--P));
   line-height: 1.5;
   color: #3b4166;
 }
@@ -342,7 +342,7 @@
   border-radius: 20px;
   background: var(--ink);
   color: var(--cream);
-  font: 500 14px var(--font-inter), sans-serif;
+  font: 500 14px var(--nw-sans), sans-serif;
   cursor: pointer;
   transition: transform 160ms var(--ease-out);
 }
@@ -423,9 +423,9 @@
 }
 .nw-word {
   margin: 0;
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--nw-serif), Georgia, serif;
   line-height: 1.02;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
   overflow-wrap: anywhere;
 }
 .nw-word span {
@@ -439,17 +439,17 @@
 }
 .nw-lang {
   margin: calc(0.3 * var(--pad)) 0 0;
-  font-family: var(--font-newsreader), Georgia, serif;
+  font-family: var(--nw-serif), Georgia, serif;
   font-style: italic;
-  font-size: calc(0.034 * var(--P));
+  font-size: calc(0.042 * var(--P));
   color: var(--pencil);
 }
 .nw-meaning {
   margin: calc(0.55 * var(--pad)) 0 0;
   max-width: 30ch;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.046 * var(--P));
-  line-height: 1.38;
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.052 * var(--P));
+  line-height: 1.4;
   transition: opacity 300ms var(--ease-out);
 }
 .nw-meaning.is-waiting {
@@ -501,8 +501,8 @@
 }
 .nw-colophon p {
   margin: 0;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.034 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.04 * var(--P));
   line-height: 1.5;
   color: #3b4166;
 }
@@ -519,8 +519,8 @@
 }
 .nw-end p {
   margin: 0;
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: calc(0.06 * var(--P));
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: calc(0.066 * var(--P));
 }
 .nw-end .nw-begin {
   align-self: center;
@@ -555,7 +555,7 @@
   border: 0;
   background: transparent;
   color: inherit;
-  font: 500 13px var(--font-inter), sans-serif;
+  font: 500 13px var(--nw-sans), sans-serif;
   cursor: pointer;
   touch-action: manipulation;
   user-select: none;
@@ -690,10 +690,10 @@
   justify-content: space-between;
   padding: 16px 12px 12px 20px;
   border-bottom: 1px solid rgb(29 36 72 / 0.08);
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 20px;
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: 22px;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 .nw-x {
   width: 32px;
@@ -744,7 +744,7 @@
   margin: 0;
   padding: 16px 12px 8px;
   background: var(--paper);
-  font: 500 12px/16px var(--font-inter), sans-serif;
+  font: 500 12px/16px var(--nw-sans), sans-serif;
   color: var(--ink);
 }
 .nw-toc-c {
@@ -789,8 +789,8 @@
   font-variant-numeric: tabular-nums;
 }
 .nw-toc-w {
-  font-family: var(--font-newsreader), Georgia, serif;
-  font-size: 18px;
+  font-family: var(--nw-serif), Georgia, serif;
+  font-size: 19px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -817,7 +817,7 @@
   border-radius: 10px;
   background: transparent;
   color: inherit;
-  font: 400 14px var(--font-inter), sans-serif;
+  font: 400 14px var(--nw-sans), sans-serif;
   text-align: left;
   cursor: pointer;
   transition: transform 120ms var(--ease-out), background-color 160ms ease;

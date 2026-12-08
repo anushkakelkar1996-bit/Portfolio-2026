@@ -94,7 +94,7 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
   - navy ink `#1d2448`;
   - periwinkle cover `#8d9ee6`;
   - orange accent `#f0813a`.
-- **Fonts:** Newsreader for display type and Inter for UI. Both come from the root layout as `--font-newsreader` and `--font-inter`.
+- **Fonts:** EB Garamond for display and reading type, Hanken Grotesk for UI labels, loaded only on this route in `page.tsx` as `--nw-serif` and `--nw-sans` (Newsreader and Inter were dropped as too generic). Garamond sets small, so its sizes run about 10% larger than the old Newsreader ones.
 - **Pictures on the left pages:** animated gradients, not illustrations. The user rejected inconsistent AI illustrations, so don't bring them back unless asked.
 - **No kitsch props:** no drawn stamps, airmail stripes, postmarks or handwriting fonts.
 - **No Figma AI credits left.** Don't call image generation tools.
@@ -119,7 +119,6 @@ Then it writes `manifest.json`. Files that already exist are skipped. Flags: `--
 ## Known issues and caveats
 
 - **Native-speaker checks:** iktsuarpok, yaaburnee, shemomedjamo, kuleana and dadirri still need checking.
-- **Font dependency:** `--font-newsreader` is defined in the uncommitted `src/app/layout.tsx` changes, which belong to separate portfolio work. If those changes are dropped, the book falls back to Georgia.
 - **Dev overlay:** the Next dev indicator ("N") overlaps the bottom-left corner text. This happens in development only.
 - **Arrow keys on the landing:** ← and → still turn pages while you are up on the landing, out of sight. `C` is already limited to when the book is on screen; the arrows could use the same check.
 - **Browser preview lag:** in the in-app browser pane, screenshots can lag behind animations. Check state with JavaScript (inline styles or computed styles) before trusting a screenshot.

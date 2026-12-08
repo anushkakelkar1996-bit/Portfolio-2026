@@ -773,7 +773,7 @@ function PageView({
           rather the point.
         </p>
         <p>Every word is spoken by one ElevenLabs voice, in its own language, then in English.</p>
-        <p>Set in Newsreader and Inter. Corrections from native speakers are very welcome.</p>
+        <p>Set in EB Garamond and Hanken Grotesk. Corrections from native speakers are very welcome.</p>
       </div>
     );
 

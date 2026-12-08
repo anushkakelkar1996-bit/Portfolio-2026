@@ -38,8 +38,8 @@
 /* Fine noise, fixed so it doesn't swim on scroll. Landing only: case pages
    have a solid white sticky bar that would cut a clean strip through it. */
 .home { position: relative; isolation: isolate; }
-.home::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); background-size: 140px; opacity: 0.32; mix-blend-mode: multiply; }
-.home:has(.cs)::before { content: none; }
+/* (The grain itself is one layer over the whole site, in globals.css, so solid
+   bands like the tab bar match the page exactly.) */
 
 /* ---------- shell ---------- */
 .home .shell {
@@ -64,6 +64,7 @@
 .home .ix p { margin: 0; }
 .home .who b { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 6px; }
 .home .who .soft { display: block; max-width: 32ch; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+.home .who .soft2 { margin-top: 12px; }
 
 /* experience sentence: same size and rhythm as the bio, lighter lead-ins */
 .home .xs { font-size: 15.5px; line-height: 1.6; color: var(--ink-3); }
@@ -190,20 +191,21 @@
 
 /* section tabs, pinned top right; a frosted pill once cards scroll under */
 .home .topnav { position: sticky; top: 16px; z-index: 20; display: flex; justify-content: flex-end; margin: 0 0 20px; pointer-events: none; }
-.home .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); pointer-events: auto; }
+/* a frosted pill that floats over the cards as they scroll, with its own edge and shadow */
+.home .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(241, 240, 236, 0.82); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.07), 0 6px 20px -8px rgba(20, 19, 17, 0.18); pointer-events: auto; }
 .home .tabs button {
   height: 36px;
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: none;
-  color: var(--ink-3);
+  color: var(--ink-2);
   font-size: 15px;
   cursor: var(--cursor-marble-hover, pointer);
   transition: background-color 0.2s, color 0.2s;
 }
 .home .tabs button:hover { color: var(--ink); }
-.home .tabs button.on { background: var(--surface-2); color: var(--ink); }
+.home .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 0.5px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.1); }
 .home section { scroll-margin-top: 24px; }
 .home .sec-title { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 28px; }
 
@@ -466,7 +468,8 @@
   .home .ix { margin-top: 0; }
   /* A full-width frosted bar on phones, so content never shows through. */
   .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
-  .home .tabs { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+  .home .tabs { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
+  .home .tabs button.on { background: var(--surface-2); box-shadow: none; }
   .home .cases, .home .labg, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }
@@ -560,16 +563,46 @@
 /* ---------- work cards: product on its tint, caption below ---------- */
 .home .cases { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .home .card.case { display: flex; flex-direction: column; height: auto; background: #fff; }
+/* one warm white under every cover */
+.home .card.case { background: #fdfcfa; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1), 0 1px 2px rgba(20, 19, 17, 0.03); }
+.home .card.case:hover { box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.12), 0 2px 4px rgba(20, 19, 17, 0.03), 0 12px 28px -18px rgba(20, 19, 17, 0.16); }
+/* lit, not tinted: a soft glow in the product's own colour behind each screen,
+   on the same neutral stone. The page's one grain layer is enough here. */
+.home .card.case > .media::after { content: none; }
+.home .card.case > .media::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 78% at 50% 72%, var(--glow, transparent), transparent 70%); opacity: 0.72; transition: opacity 0.5s ease; }
+.home .card.case[data-cover="hcp"], .home .card.case[data-cover="fund"] { --glow: rgba(0, 87, 255, 0.2); }
+.home .card.case[data-cover="gfm"] { --glow: rgba(2, 169, 92, 0.22); }
+.home .card.case[data-cover="tz"] { --glow: rgba(186, 142, 84, 0.3); }
+/* on hover the card lifts (shared .card rule) and its light comes up a little */
+@media (hover: hover) { .home .card.case:hover > .media::before { opacity: 1; } }
+/* the devices sit on the set rather than flat against it */
+.home .card.case .pcov-ph { filter: drop-shadow(0 26px 30px rgba(20, 19, 17, 0.13)) drop-shadow(0 4px 8px rgba(20, 19, 17, 0.06)); }
+/* a real edge, so the window and the HCP AI panel don't melt into the light top of the card */
+.home .card.case .fv-page { box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.13), 0 2px 4px rgba(15, 26, 51, 0.05), 0 30px 60px -26px rgba(15, 26, 51, 0.3); }
+.home .card.case .fv-ai { box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.14), 0 2px 4px rgba(15, 26, 51, 0.05), 0 28px 60px -22px rgba(15, 26, 51, 0.38); }
 .home .card.case > .media { position: relative; flex: none; height: 400px; margin: 0; border-radius: 0; aspect-ratio: auto; display: block; overflow: hidden; background: var(--bg); }
 /* the Business Financing window, centred, running off the bottom edge */
 .home .card.case .fv .stage { position: absolute; top: 52px; left: 0; right: 0; width: min(540px, 70%); margin: 0 auto; padding: 0; display: block; }
 /* phones rise from the bottom edge */
 .home .card.case .pcov .stage { position: absolute; top: 44px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
 .home .card.case .cbody { padding: 22px 28px 26px; }
-.home .card.case .crow h3 { font-size: 20px; line-height: 1.3; text-wrap: balance; }
+.home .card.case .crow h3 { font-size: 20px; line-height: 1.3; text-wrap: wrap; }
+.home .card.case .crow > * { max-width: 100%; }
+.home .card.case .crow { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
 .home .card.case .cmeta { display: inline-flex; align-items: center; gap: 8px; }
 .home .card.case .cmeta .slogo { width: 20px; height: 20px; border-radius: 6px; font-size: 10px; }
-.home .card.case .story { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; text-wrap: balance; }
+.home .card.case .story { margin: 6px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; text-wrap: wrap; max-width: none; }
+
+/* the lead runs full width; the cases after it pair up half and half */
+@media (min-width: 961px) {
+  .home .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home .cases > .case:first-child { grid-column: 1 / -1; }
+  .home .cases > .case:not(:first-child) > .media { height: 360px; }
+  .home .cases > .case:not(:first-child) .pcov .stage { top: 36px; }
+  .home .cases > .case:not(:first-child) .cbody { padding: 20px 24px 24px; }
+  .home .cases > .case:not(:first-child) .crow h3 { font-size: 19px; }
+  .home .cases > .case:not(:first-child) .story { font-size: 15px; }
+}
 
 @media (max-width: 960px) {
   .home .cases { gap: 14px; }

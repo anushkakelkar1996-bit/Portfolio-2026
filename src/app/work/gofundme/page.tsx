@@ -643,10 +643,10 @@ export default function GoFundMeCase() {
             </div>
           </section>
 
-          <Link href="/work/housecall-pro" className="cs-next">
+          <Link href="/work/therapize" className="cs-next">
             <span className="cs-cap">Next case study</span>
             <span className="cs-next-t">
-              Housecall Pro <span className="arr" aria-hidden="true">→</span>
+              Therapize <span className="arr" aria-hidden="true">→</span>
             </span>
           </Link>
         </main>

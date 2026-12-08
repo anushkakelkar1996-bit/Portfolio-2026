@@ -137,6 +137,7 @@ export function FundCover({ bg }: { bg: string }) {
               <small>On: Business Financing</small>
             </div>
             <div className="fv-ai-b">
+              <span className={cls("fv-hi", ["gone", on(6)])}>Ask about these offers.</span>
               <span className={cls("fv-chip", ["press", beat === 5], ["gone", on(6)])}>Which offer costs less for me?</span>
               <span className={cls("fv-q", ["in", on(6)])}>Which offer costs less for me?</span>
               <span className={cls("fv-dots", ["in", beat === 7])}>

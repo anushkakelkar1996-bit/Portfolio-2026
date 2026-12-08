@@ -1,27 +1,24 @@
 "use client";
 
 import "@/components/gofundme/phone.css";
+import { NOTE } from "@/components/therapize/Screens";
 import { PhoneStage, useStory } from "./Story";
 
-// Therapize: a mental health marketplace for South Asians, in its brand green. The cover plays
-// the core loop: say what you need, get matched by language and culture,
-// book an intro call. [REPLACE: swap in real screens once the case is ready;
-// therapist names here are placeholders.]
+// Therapize: the practitioner side, in its brand green. The cover plays the
+// hour after a session: today's list, the note with last time's "next time"
+// carried in, then saved. Client names are illustrative.
 
-// Beats: 0-2 say what you need, 3-5 matches, 6-7 book a time, 8-9 booked.
+// Beats: 0-2 today, 3-6 the note fills in, 7-9 saved.
 
-const NEEDS = ["Anxiety", "Family", "Work stress", "Relationships", "Grief"];
-const LANGS = ["English", "Hindi", "Tamil", "Urdu", "Bengali"];
-const PEOPLE = [
-  { i: "AR", name: "Ananya R.", meta: "Hindi, English · Family, anxiety", next: "Tue 6:00 pm", tone: "#8fbfa4" },
-  { i: "KM", name: "Kabir M.", meta: "Hindi, Urdu · Family, work", next: "Wed 7:30 pm", tone: "#a3b37f" },
-  { i: "SQ", name: "Sana Q.", meta: "Urdu, English · Family", next: "Thu 5:00 pm", tone: "#9fb9cf" },
+const DAY = [
+  { t: "11:30", who: "Neha K.", s: "Note done", st: "" },
+  { t: "5:00", who: "Riya S.", s: "Write note", st: "now" },
+  { t: "7:00", who: "Kabir T.", s: "Next time: the new role", st: "" },
 ];
-const TIMES = ["Tue 6:00 pm", "Tue 7:00 pm", "Wed 6:30 pm"];
 
 export function TzCover({ bg }: { bg: string }) {
-  const [ref, beat] = useStory(10, 1100, 4);
-  const screen = beat < 3 ? "need" : beat < 6 ? "match" : beat < 8 ? "book" : "done";
+  const [ref, beat] = useStory(10, 1100, 5);
+  const screen = beat < 3 ? "day" : beat < 7 ? "note" : "done";
 
   return (
     <PhoneStage bg={bg} stageRef={ref}>
@@ -29,7 +26,7 @@ export function TzCover({ bg }: { bg: string }) {
         <div className="gp-sc">
           <div className="gp-isl" />
           <div className="gp-sb">
-            <span>9:41</span>
+            <span>5:52</span>
             <span>•••</span>
           </div>
           <div className="tz-hd">
@@ -37,66 +34,31 @@ export function TzCover({ bg }: { bg: string }) {
             therapize
           </div>
 
-          <div className={`tz-pane${screen === "need" ? " in" : ""}`}>
-            <b className="tz-h">What would help right now?</b>
-            <div className="tz-chips">
-              {NEEDS.map((n) => (
-                <span key={n} className={`tz-chip${beat >= 1 && n === "Family" ? " on" : ""}`}>
-                  {n}
-                </span>
-              ))}
-            </div>
-            <span className="tz-k">Languages you&rsquo;d like to speak in</span>
-            <div className="tz-chips">
-              {LANGS.map((l) => (
-                <span key={l} className={`tz-chip${l === "English" || (beat >= 2 && l === "Hindi") ? " on" : ""}`}>
-                  {l}
-                </span>
-              ))}
-            </div>
-            <span className={`tz-cta${beat === 2 ? " press" : ""}`}>Find my matches</span>
-          </div>
-
-          <div className={`tz-pane${screen === "match" ? " in" : ""}`}>
-            <b className="tz-h">3 therapists who get it</b>
-            <span className="tz-k">Family · Hindi, English</span>
-            {PEOPLE.map((p, n) => (
-              <div
-                key={p.i}
-                className={`tz-card${n === 0 && beat === 5 ? " press" : ""}`}
-                style={{ "--d": `${n * 90}ms` } as React.CSSProperties}
-              >
-                <span className="tz-av" style={{ background: p.tone }}>
-                  {p.i}
-                </span>
-                <span className="tz-who">
-                  <b>{p.name}</b>
-                  <small>{p.meta}</small>
-                  <small className="tz-next">Next: {p.next}</small>
-                </span>
+          <div className={`tz-pane${screen === "day" ? " in" : ""}`}>
+            <b className="tz-h">Today</b>
+            {DAY.map((d) => (
+              <div key={d.who} className={`tz-ses ${d.st}${d.st && beat === 2 ? " press" : ""}`}>
+                <small>{d.t}</small>
+                <b>{d.who}</b>
+                <small>{d.s}</small>
               </div>
             ))}
           </div>
 
-          <div className={`tz-pane${screen === "book" ? " in" : ""}`}>
-            <div className="tz-card big">
-              <span className="tz-av" style={{ background: PEOPLE[0].tone }}>
-                {PEOPLE[0].i}
-              </span>
-              <span className="tz-who">
-                <b>{PEOPLE[0].name}</b>
-                <small>{PEOPLE[0].meta}</small>
-              </span>
+          <div className={`tz-pane${screen === "note" ? " in" : ""}`}>
+            <span className="tz-k">Session ended · Riya S.</span>
+            <div className="tz-carry">
+              <small>Next time, from session 5</small>
+              Try a 10-minute wind-down before bed.
             </div>
-            <span className="tz-k">Pick a time for an intro call</span>
-            <div className="tz-times">
-              {TIMES.map((t, n) => (
-                <span key={t} className={`tz-chip${n === 0 ? " on" : ""}`}>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <span className={`tz-cta${beat === 7 ? " press" : ""}`}>Book intro call</span>
+            {NOTE.map((p, i) => (
+              <div key={p.k} className="tz-f">
+                <small>{p.k}</small>
+                <span className={`tz-line${beat >= 3 + i ? "" : " off"}`}>{p.v}</span>
+              </div>
+            ))}
+            <span className="tz-k soft2">Only you can see this note.</span>
+            <span className={`tz-cta${beat === 6 ? " press" : ""}`}>Finish note</span>
           </div>
 
           <div className={`tz-pane done${screen === "done" ? " in" : ""}`}>
@@ -105,9 +67,8 @@ export function TzCover({ bg }: { bg: string }) {
                 <path d="M5 10.5l3.2 3.2L15 7" />
               </svg>
             </span>
-            <b className="tz-h">You&rsquo;re booked</b>
-            <span className="tz-k">Tue 6:00 pm with Ananya R.</span>
-            <span className="tz-k soft">She&rsquo;ll call you in Hindi or English, whichever feels easier.</span>
+            <b className="tz-h">Note saved</b>
+            <span className="tz-k soft">&ldquo;Check in on the wind-down routine&rdquo; will be waiting before your next session.</span>
           </div>
         </div>
       </div>

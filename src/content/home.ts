@@ -35,10 +35,10 @@ export const jobs: Job[] = [
   {
     company: "Therapize",
     role: "Co-founder, lead designer",
-    years: "2020 – 2023",
+    years: "2021 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
-    logo: { bg: "#e2f0e8", fg: "#2e6b4f" },
+    logo: { bg: "#efe6d6", fg: "#7a5f3a" },
     anchor: "therapize",
   },
   {
@@ -86,12 +86,13 @@ export type WorkCard = {
   href?: string;
 };
 
-// Tints behind each cover.
+// One light, warm stone behind every cover, lit from the top, so the products
+// carry the colour. Each cover adds a faint glow in its product colour (home.css).
 export const coverTints: Record<Cover, string> = {
-  hcp: "linear-gradient(160deg,#eef3fb,#d9e5f7)",
-  fund: "linear-gradient(160deg,#edf2fb,#d6e2f7)",
-  gfm: "linear-gradient(160deg,#f2f7ef,#dcead6)",
-  tz: "linear-gradient(160deg,#eef6f2,#cfe6dc)",
+  hcp: "linear-gradient(180deg,#f9f8f5,#efede8)",
+  fund: "linear-gradient(180deg,#f9f8f5,#efede8)",
+  gfm: "linear-gradient(180deg,#f9f8f5,#efede8)",
+  tz: "linear-gradient(180deg,#f9f8f5,#efede8)",
 };
 
 export const work: WorkCard[] = [
@@ -125,15 +126,13 @@ export const work: WorkCard[] = [
     id: "therapize",
     company: "Therapize",
     role: "Co-founder, lead designer",
-    year: "2020 – 2023",
-    // [REPLACE: draft headline and story until the Therapize case is written]
-    headline: "Therapy that gets where you're from",
-    story: "Co-founded a therapy booking platform and designed its practitioner notes, growing it to ~65K people in 40 countries.",
+    year: "2021 – 2023",
+    headline: "Giving practitioners one place to run their practice",
+    story: "Designed the workspace and session notes for 100+ vetted practitioners on a mental healthcare platform I co-founded, as it grew to 65K+ users in 40 countries.",
     stats: [
       { value: "~65K", label: "people" },
       { value: "40", label: "countries" },
     ],
-    // [REPLACE: build this page; until then the link 404s]
     href: "/work/therapize",
   },
 ];

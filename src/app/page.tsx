@@ -118,7 +118,7 @@ function Case({ card }: { card: WorkCard }) {
   const Cover = COVERS[card.cover];
   const logo = jobs.find((j) => j.company === card.company)?.logo;
   return (
-    <article className="card case" id={card.id}>
+    <article className="card case" id={card.id} data-cover={card.cover}>
       <Cover bg={coverTints[card.cover]} />
       <div className="cbody">
         <div className="crow">

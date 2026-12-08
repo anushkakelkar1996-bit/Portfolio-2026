@@ -11,10 +11,11 @@ import { Bloom, type BloomTone } from "./Bloom";
 // studies that follows the page, and contact links at the bottom. The case in
 // view turns dark in the index, and the marbles drift towards its colour.
 
-// How far to turn the marbles' teal for each case: blue, green, teal.
-const HUE: Record<Cover, number> = { hcp: 22, fund: 22, gfm: -42, tz: 0 };
+// The marbles keep their teal and the marker stays ink for every case, so the
+// page holds one palette. (Kept per case so a case can be tuned later.)
+const HUE: Record<Cover, number> = { hcp: 0, fund: 0, gfm: 0, tz: 0 };
 // The index marker takes the same colour, a shade deeper.
-const INK: Record<Cover, string> = { hcp: "#3563b5", fund: "#3563b5", gfm: "#3f7a46", tz: "#2f8a8a" };
+const INK: Record<Cover, string> = { hcp: "#141311", fund: "#141311", gfm: "#141311", tz: "#141311" };
 export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -55,16 +56,43 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
     }
     const cards = work.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
     if (!cards.length) return;
+    // The lead is in view on arrival, so it starts marked. After that the
+    // mark stays on the last case passed, so it never blinks off between cards.
+    setActive((a) => a ?? work[0].id);
     const seen = new Map<string, boolean>();
+    let hovered: string | null = null;
+    const pick = () => {
+      // GoFundMe and Therapize share a row: the one under the pointer wins.
+      const id = (hovered && seen.get(hovered) ? hovered : null) ?? work.find((c) => seen.get(c.id))?.id;
+      if (id) setActive(id);
+    };
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => seen.set(e.target.id, e.isIntersecting));
-        setActive(work.find((c) => seen.get(c.id))?.id ?? null);
+        pick();
       },
       { rootMargin: "-35% 0px -45% 0px" },
     );
-    cards.forEach((c) => io.observe(c));
-    return () => io.disconnect();
+    const enter = (e: Event) => {
+      hovered = (e.currentTarget as HTMLElement).id;
+      setActive(hovered);
+    };
+    const leave = () => {
+      hovered = null;
+      pick();
+    };
+    cards.forEach((c) => {
+      io.observe(c);
+      c.addEventListener("pointerenter", enter);
+      c.addEventListener("pointerleave", leave);
+    });
+    return () => {
+      io.disconnect();
+      cards.forEach((c) => {
+        c.removeEventListener("pointerenter", enter);
+        c.removeEventListener("pointerleave", leave);
+      });
+    };
   }, [path]);
   const now = work.find((c) => c.id === active);
   const hue = !tone && now ? HUE[now.cover] : 0;
@@ -79,8 +107,9 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </div>
           <p className="who">
             <b>{site.name}</b>
-            <span className="soft">
-              {site.bio.split("side project")[0]}
+            <span className="soft">{site.bio.split(" I design")[0]}</span>
+            <span className="soft soft2">
+              {("I design" + site.bio.split(" I design")[1]).split("side project")[0]}
               <Link className="sp" href={path === "/" ? "#projects" : "/#projects"} onClick={jump("projects")}>
                 side project
               </Link>

@@ -50,7 +50,7 @@ export const jobs: Job[] = [
   },
 ];
 
-export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig";
+export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig" | "wip";
 
 // Background tint behind each mockup.
 export const tints: Record<Mock, string> = {
@@ -61,6 +61,7 @@ export const tints: Record<Mock, string> = {
   nw: "#fbf7ee",
   goal: "linear-gradient(160deg,#fdf8e6,#f4e7bc)",
   dig: "#faf5e2",
+  wip: "linear-gradient(160deg,#f4f8f7,#e3efec)",
 };
 
 // One screen in a case study reel. Set `src` to an image or a short muted
@@ -144,33 +145,39 @@ export const work: WorkCard[] = [
   },
 ];
 
+// The Projects row on the homepage: only things designed AND built in code.
+// Everything else (concepts, the Digest) lives on /play. Cards still being
+// built link to /play until they have a home of their own.
 export type ProjectCard = {
   mock: Mock;
   title: string;
   tags: string;
   description: string;
   href?: string;
+  building?: boolean;
 };
 
 export const projects: ProjectCard[] = [
   {
     mock: "nw",
     title: "No Word For It",
-    tags: "Side project · Audio",
+    tags: "Design + code · Voice AI",
     description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
     href: "/no-word-for-it",
   },
   {
-    mock: "goal",
-    title: "Goals app",
-    tags: "iOS concept",
-    description: "Goals you collect like sunsets in jars, not boxes you tick.",
+    mock: "wip",
+    title: "[REPLACE: project name]",
+    tags: "Design + code",
+    description: "[REPLACE: one line, in your voice, on what it is]",
+    building: true,
   },
   {
-    mock: "dig",
-    title: "The Digest",
-    tags: "Monthly · 11 issues",
-    description: "A guest-check of everything I loved each month.",
+    mock: "wip",
+    title: "[REPLACE: project name]",
+    tags: "Design + code",
+    description: "[REPLACE: one line, in your voice, on what it is]",
+    building: true,
   },
 ];
 

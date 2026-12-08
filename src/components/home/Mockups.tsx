@@ -143,6 +143,26 @@ function Digest() {
   );
 }
 
+// Stand-in for a project still being built: a quiet window with lines that
+// shimmer, so the slot reads as "in progress", not as missing.
+function Wip() {
+  return (
+    <div className="mk wip">
+      <div className="wip-bar">
+        <i />
+        <i />
+        <i />
+      </div>
+      <div className="sklines">
+        <i style={{ width: "62%" }} />
+        <i style={{ width: "88%" }} />
+        <i style={{ width: "74%" }} />
+      </div>
+      <span className="wip-chip">Building now</span>
+    </div>
+  );
+}
+
 const MOCKS: Record<Mock, () => React.ReactNode> = {
   gfm: GoFundMe,
   hcp: Estimate,
@@ -151,6 +171,7 @@ const MOCKS: Record<Mock, () => React.ReactNode> = {
   nw: NwCover,
   goal: Jars,
   dig: Digest,
+  wip: Wip,
 };
 
 export function Media({ mock, ratio }: { mock: Mock; ratio: string }) {

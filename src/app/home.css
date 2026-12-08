@@ -465,21 +465,37 @@
 .home .skok { width: 40px; height: 40px; border-radius: 50%; background: #e3eedc; color: var(--moss); display: grid; place-items: center; margin-bottom: 4px; }
 .home .skok svg { width: 20px; height: 20px; }
 
-/* projects */
+/* projects: built work as a loose fan of prints */
 .home .lab { margin-top: 120px; }
-.home .labg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.home .labcol { display: grid; gap: 12px; }
-.home .pcard { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
-.home .pcard:hover { border-color: #dcd9d2; box-shadow: 0 12px 28px -20px rgba(20, 19, 17, 0.14); }
-.home .prow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.home .prow h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
-.home .ptags { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
-.home .pdesc { color: var(--ink-3); font-size: 15px; margin: 12px 0 0; text-wrap: balance; }
+.home .labhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
+.home .labhead .sec-title { margin-bottom: 10px; }
+.home .labsub { margin: 0; color: var(--ink-3); }
+.home .labmore { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.home .labmore svg { width: 15px; height: 15px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.home .labmore:hover { background: var(--surface-2); border-color: transparent; color: var(--ink); }
+.home .labmore:hover svg { transform: translateX(3px); }
+
+.home .fan { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 10px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .fcard { position: relative; margin: 0 -6px; padding: 8px 8px 0; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04), 0 18px 36px -24px rgba(20, 19, 17, 0.22); transform: rotate(var(--tilt)) translateY(calc(var(--i) * 6px)); transition: transform 0.5s var(--spring), box-shadow 0.4s ease; }
+.home .fcard:nth-child(2) { z-index: 1; }
+.home .fcard:hover { z-index: 3; transform: rotate(0deg) translateY(-10px) scale(1.03); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 2px 4px rgba(20, 19, 17, 0.05), 0 30px 50px -28px rgba(20, 19, 17, 0.3); }
+.home .fcard .media { border-radius: 15px; }
+.home .fcap { padding: 14px 14px 16px; }
+.home .fcap h3 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.home .ptags { color: var(--ink-3); font-size: 14px; margin: 2px 0 0; }
+/* pointing at the fan spreads the cards you aren't holding a little */
+.home .fan:has(.fcard:hover) .fcard:not(:hover) { box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 10px 24px -20px rgba(20, 19, 17, 0.18); }
+.home .fan:has(.fcard:nth-child(2):hover) .fcard:first-child { transform: rotate(-6deg) translateX(-10px); }
+.home .fan:has(.fcard:nth-child(2):hover) .fcard:last-child { transform: rotate(6deg) translateX(10px) translateY(12px); }
+
+/* placeholder for a project still being built */
+.home .mk.wip { width: min(240px, 72%); padding: 12px 16px 16px; display: grid; gap: 14px; }
+.home .wip-bar { display: flex; gap: 5px; }
+.home .wip-bar i { width: 7px; height: 7px; border-radius: 50%; background: #e4e1da; }
+.home .wip-chip { justify-self: start; font-size: 11px; color: #2f6f6c; background: #e3f0ed; padding: 4px 9px; border-radius: 999px; }
 .home .ext { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; flex: none; color: var(--ink-2); transition: background-color 0.2s, color 0.2s, transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
-/* Light hover, in keeping with the white system: a soft fill and a nudge toward where it goes. */
-.home .pcard:hover .ext, .home .card:hover .ext { background: var(--surface-2); color: var(--ink); border-color: transparent; transform: translate(2px, -2px); }
+.home .card:hover .ext { background: var(--surface-2); color: var(--ink); border-color: transparent; transform: translate(2px, -2px); }
 .home .ext svg { width: 16px; height: 16px; }
-.home .pcard .media { margin-top: 18px; border-radius: 14px; }
 
 /* about */
 .home .about { margin-top: 120px; padding-bottom: 120px; }
@@ -582,7 +598,10 @@
   .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
   .home .tabs { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
   .home .tabs button.on { background: var(--surface-2); box-shadow: none; }
-  .home .cases, .home .labg, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
+  .home .cases, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
+  .home .fan { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .home .fcard, .home .fan .fcard:not(:hover) { margin: 0; transform: none !important; }
+  .home .labhead { align-items: flex-start; flex-direction: column; }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }
   /* Phone: story on top of the tint, the window below it, still bleeding off the right and bottom. */
@@ -605,7 +624,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home .marble .fl { animation: none; }
-  .home .card .stage, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
+  .home .card .stage, .home .fcard, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
   .home .sklines i, .home .hc-spark.on, .home .hc-dots i { animation: none; }
   .home .hc-row, .home .hc-note, .home .hc-paid, .home .hc-check { transition: none; }
 }
@@ -653,11 +672,9 @@
 
 /* phones: even padding and spacing across the landing page cards */
 @media (max-width: 600px) {
-  .home .cases, .home .labg { gap: 14px; }
+  .home .cases { gap: 14px; }
   .home .card.lead .sbody, .home .card.half .sbody { padding: 24px 22px 0; }
   .home .card.lead .stage { left: 22px; right: 22px; }
-  .home .pcard { padding: 22px 22px 22px; border-radius: 20px; }
-  .home .pcard .media { aspect-ratio: 4 / 3; margin: 18px 0 0; }
   .home .pdesc { font-size: 15px; line-height: 1.55; }
   .home .xs { font-size: 15px; }
 }

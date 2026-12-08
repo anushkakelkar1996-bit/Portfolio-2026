@@ -15,11 +15,6 @@ import "./home.css";
 // Homepage: a pinned sidebar on the left; work, projects and about on the
 // right. Styles live in home.css, scoped under .home.
 export default function Home() {
-  const [left, right] = [
-    projects.filter((_, i) => i % 2 === 0),
-    projects.filter((_, i) => i % 2 === 1),
-  ];
-
   return (
     <div className="home landing">
       <CleanUrl />
@@ -38,21 +33,25 @@ export default function Home() {
           </section>
 
           <section id="projects" className="lab" aria-labelledby="lab-h">
-            <h2 className="sec-title" id="lab-h">
-              Projects
-            </h2>
-            <div className="labg">
-              <div className="labcol">
-                {left.map((p) => (
-                  <Project key={p.title} card={p} />
-                ))}
+            <div className="labhead">
+              <div>
+                <h2 className="sec-title" id="lab-h">
+                  Projects
+                </h2>
+                <p className="labsub">Things I design and build in code.</p>
               </div>
-              <div className="labcol">
-                {right.map((p) => (
-                  <Project key={p.title} card={p} />
-                ))}
-              </div>
+              <Link href="/play" className="labmore">
+                Playground
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </Link>
             </div>
+            <ul className="fan">
+              {projects.map((p, i) => (
+                <Project key={i} card={p} i={i} />
+              ))}
+            </ul>
           </section>
 
           <section id="about" className="about" aria-labelledby="about-h">
@@ -138,24 +137,22 @@ function Case({ card }: { card: WorkCard }) {
   );
 }
 
-function Project({ card }: { card: ProjectCard }) {
+// A print in the fan: the piece on its tint, the name and how it was made
+// underneath. Pointing at one straightens it and lifts it above the others.
+const TILT = [-4, 1.5, 4.5, -2];
+function Project({ card, i }: { card: ProjectCard; i: number }) {
+  const href = card.href ?? "/play";
   return (
-    <article className="pcard">
-      <div className="prow">
-        <div>
-          <h3>{card.href ? <Link href={card.href} className="stretch">{card.title}</Link> : card.title}</h3>
-          <p className="ptags">{card.tags}</p>
-        </div>
-        {card.href && (
-          <span className="ext" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 3h7v7M13 3 4 12" />
-            </svg>
-          </span>
-        )}
+    <li className="fcard" style={{ "--tilt": `${TILT[i % TILT.length]}deg`, "--i": i } as React.CSSProperties}>
+      <Media mock={card.mock} ratio="4 / 3" />
+      <div className="fcap">
+        <h3>
+          <Link href={href} className="stretch">
+            {card.title}
+          </Link>
+        </h3>
+        <p className="ptags">{card.tags}</p>
       </div>
-      <p className="pdesc">{card.description}</p>
-      <Media mock={card.mock} ratio="16 / 10" />
-    </article>
+    </li>
   );
 }

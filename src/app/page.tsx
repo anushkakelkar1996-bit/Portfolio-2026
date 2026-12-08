@@ -4,6 +4,7 @@ import { HcpCover } from "@/components/home/HcpCover";
 import { FundCover } from "@/components/home/covers/FundCover";
 import { GfmCover } from "@/components/home/covers/GfmCover";
 import { TzCover } from "@/components/home/covers/TzCover";
+import { CleanUrl } from "@/components/home/CleanUrl";
 import { Intro } from "@/components/home/Intro";
 import { PhotoReel } from "@/components/home/PhotoReel";
 import { SectionTabs } from "@/components/home/SectionTabs";
@@ -21,6 +22,7 @@ export default function Home() {
 
   return (
     <div className="home">
+      <CleanUrl />
       <Intro />
       <div className="shell">
         <Sidebar />

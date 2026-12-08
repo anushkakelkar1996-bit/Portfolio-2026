@@ -43,7 +43,7 @@ export default function HcpFundingCase() {
           <SectionTabs
             tabs={TABS}
             lead={
-              <Link href="/#housecall" className="cs-back">
+              <Link href="/#hcp-funding" className="cs-back">
                 <span aria-hidden="true">←</span> Work
               </Link>
             }

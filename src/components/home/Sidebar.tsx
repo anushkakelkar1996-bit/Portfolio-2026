@@ -38,6 +38,14 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
 
   // Which case is in view: from the URL on a case page, from the scroll on home.
   const path = usePathname();
+
+  // On the homepage, jump to the section without putting a #hash in the URL.
+  const jump = (id: string) => (e: React.MouseEvent) => {
+    if (path !== "/") return;
+    e.preventDefault();
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     const own = work.find((c) => c.href && path.startsWith(c.href));
@@ -73,7 +81,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             <b>{site.name}</b>
             <span className="soft">
               {site.bio.split("side project")[0]}
-              <Link className="sp" href={path === "/" ? "#projects" : "/#projects"}>
+              <Link className="sp" href={path === "/" ? "#projects" : "/#projects"} onClick={jump("projects")}>
                 side project
               </Link>
               {site.bio.split("side project")[1]}
@@ -95,7 +103,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             />
             {work.map((c) => (
               <li key={c.id}>
-                <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} className={c.id === active ? "on" : undefined} aria-current={c.id === active ? "true" : undefined}>
+                <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={c.id === active ? "on" : undefined} aria-current={c.id === active ? "true" : undefined}>
                   <span>{c.company}</span>
                   <span className="cx-yr">{c.year.replace(" – ", "–")}</span>
                 </Link>

@@ -335,6 +335,11 @@ export function Book({ words }: { words: Word[] }) {
     // Drop the word from the link so a reload up there starts at the landing.
     history.replaceState(null, "", location.pathname);
     window.scrollTo({ top: 0, behavior: reduced.current ? "auto" : "smooth" });
+    // Close the book once it is out of sight, so coming back down opens on the cover.
+    setTimeout(() => {
+      setLanded(null);
+      setSpread(-1);
+    }, reduced.current ? 0 : 700);
   };
 
   const press = (e: ReactPointerEvent<HTMLButtonElement>) => {
@@ -666,7 +671,8 @@ function PageView({
         </div>
         <p className="nw-cover-d">Fifty words the rest of the world never needed, said in the voice of each place.</p>
         <div className="nw-cover-foot">
-          <span>50 words</span>
+          <span>Fifty words</span>
+          <span>Spoken aloud</span>
         </div>
       </div>
     );

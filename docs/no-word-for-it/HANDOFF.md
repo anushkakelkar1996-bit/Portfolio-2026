@@ -68,6 +68,8 @@ A landing comes before the book, modelled on zapier.com/zapconnect: one wide ill
 - `C` only works while the book fills the screen, not from the landing. It ignores Cmd, Ctrl and Alt combinations.
 - The wordmark (`.nw-mark`) sits where the landing's own wordmark does. Clicking it stops the voice, drops the word from the URL and smooth-scrolls to the top (instantly under reduced motion), so the landing plays back from night to day.
 - On phones Contents and Settings shrink to icons and the count leaves the label.
+- The wordmark also closes the book (back to the cover) once the landing is in view, so coming back down opens on the cover. Links to a word still open that word.
+- The cover is styled as a cloth hardcover: hinge groove (`.nw-cover::after`), title pressed into the cloth, plate set in a recess, and board thickness while closed.
 
 **Layout and spacing.**
 - `fit()` gives the book the same margin above and below: the bar's distance from the bottom plus the same gap again (24 + 44 + 24 on desktop, 16 + 44 + 16 on phones). On phones the single page may grow taller (up to width / 0.58) so it fills the height.

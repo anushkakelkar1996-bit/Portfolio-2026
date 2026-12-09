@@ -134,9 +134,9 @@ export const work: WorkCard[] = [
     role: "Co-founder, senior product designer",
     year: "2021 – 2023",
     span: "2021–2023",
-    line: "Co-founded a mental health platform",
-    headline: "Helping therapists write session notes between clients",
-    story: "Designed the workspace and session notes for 100+ vetted practitioners on a mental healthcare platform I co-founded, as it grew to 65K+ users in 40 countries.",
+    line: "Co-founded a mental health marketplace, scaled to 65K+ users",
+    headline: "Scaling a mental health marketplace to 65K+ users in 40 countries",
+    story: "Co-founded Therapize and led product for a two-sided marketplace connecting clients with 100+ vetted practitioners. Built the practitioner workspace and session notes that ran the supply side, with a team of five.",
     stats: [
       { value: "~65K", label: "people" },
       { value: "40", label: "countries" },

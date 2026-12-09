@@ -138,8 +138,8 @@ export const work: WorkCard[] = [
     headline: "Scaling a mental health marketplace to 65K+ users in 40 countries",
     story: "Co-founded Therapize and led product for a two-sided marketplace connecting clients with 100+ vetted practitioners. Built the practitioner workspace and session notes that ran the supply side, with a team of five.",
     stats: [
-      { value: "~65K", label: "people" },
-      { value: "40", label: "countries" },
+      { value: "65K+", label: "users across the marketplace" },
+      { value: "100+", label: "vetted practitioners" },
     ],
     href: "/work/therapize",
   },

@@ -65,9 +65,9 @@ const TLDR = [
 ];
 
 const STATS = [
-  { v: "65K+", l: "users" },
-  { v: "40", l: "countries" },
-  { v: "100+", l: "vetted practitioners" },
+  { v: "65K+", l: "users across the marketplace" },
+  { v: "40", l: "countries with active users" },
+  { v: "100+", l: "vetted practitioners supplying the marketplace" },
 ];
 
 type Step = { node: React.ReactNode; t: string; d?: string };

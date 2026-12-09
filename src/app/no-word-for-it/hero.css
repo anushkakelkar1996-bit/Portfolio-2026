@@ -126,14 +126,22 @@
   color: var(--cream);
   font: 500 14px var(--nw-sans), sans-serif;
 }
+/* back link: the same pill as "Open the book", so it reads over any sky */
 .nwh-back {
-  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px 0 14px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--cream);
   text-decoration: none;
-  transition: opacity 160ms ease;
+  transition: background-color 160ms;
 }
 @media (hover: hover) and (pointer: fine) {
   .nwh-back:hover {
-    opacity: 0.7;
+    background: #2a3466;
   }
 }
 .nwh-top button {

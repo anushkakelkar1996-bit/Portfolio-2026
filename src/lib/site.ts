@@ -6,7 +6,7 @@ export const site = {
   shortName: "Ak",
   role: "Senior product designer",
   // The line under your name in the sidebar.
-  bio: "Senior product designer with 7 years in fintech, health tech and AI. I design in pixels and code, and I'm always cooking up a side project.",
+  bio: "Senior product designer with 7 years in fintech, health tech and AI. I design in pixels and code, always cooking up a side project while drinking way too much kombucha.",
   // The quiet line above the contact links. Set to "" to hide it.
   status: "Open to new roles · Available to relocate",
   email: "anushkakelkar1996@gmail.com",

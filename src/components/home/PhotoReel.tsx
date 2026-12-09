@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site";
 import { reel } from "@/content/home";
 
 // A photo reel disc for About, after the old stereo-viewer reels. It spins
@@ -72,7 +71,7 @@ export function PhotoReel() {
             <span className={`preel-frame${i === up ? " up" : ""}`} style={{ background: f.tint }}>
               {f.src && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={f.src} alt={f.alt} loading="lazy" />
+                <img src={f.src} alt={f.alt} loading="lazy" style={f.pos ? { objectPosition: f.pos } : undefined} />
               )}
             </span>
           </span>
@@ -80,17 +79,15 @@ export function PhotoReel() {
         {reel.map((_, i) => (
           <span key={`n${i}`} className="preel-arm" style={{ transform: `rotate(${(i + 0.5) * STEP}deg)` }}>
             <i className="preel-notch" />
-            {i % 2 === 0 && <b className="preel-num">{i / 2 + 1}</b>}
+            {(N < 8 || i % 2 === 0) && <b className="preel-num">{N < 8 ? i + 1 : i / 2 + 1}</b>}
           </span>
         ))}
         <span className="preel-arrow" />
         <span className="preel-arrow down" />
 
         <div className="preel-label">
-          <span className="preel-k">Off the clock</span>
-          <span className="preel-name">{site.name}</span>
+          <span className="preel-name">Off the clock</span>
           <span className="preel-hole" />
-          <span className="preel-k">{N} frames</span>
         </div>
       </div>
     </div>

@@ -38,7 +38,7 @@ export default function Home() {
                 <h2 className="sec-title" id="lab-h">
                   Play
                 </h2>
-                <p className="labsub">Things I design and build in code.</p>
+                <p className="labsub">As a journalism x literature lover who found her way into tech, it has given me so much joy to be able to bring those two worlds together through these little experiments.</p>
               </div>
               <Link href="/play" className="labmore">
                 Playground

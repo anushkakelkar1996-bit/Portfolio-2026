@@ -65,9 +65,8 @@ const TLDR = [
 ];
 
 const STATS = [
-  { v: "65K+", l: "users across the marketplace" },
-  { v: "40", l: "countries with active users" },
-  { v: "100+", l: "vetted practitioners supplying the marketplace" },
+  { v: "12 min", l: "saved on every session note" },
+  { v: "78%", l: "of practitioners ran their full practice on Therapize" },
 ];
 
 type Step = { node: React.ReactNode; t: string; d?: string };
@@ -254,7 +253,7 @@ export default function TherapizeCase() {
             ))}
           </div>
 
-          <dl className="cs-stats three">
+          <dl className="cs-stats two">
             {STATS.map((s) => (
               <div key={s.l}>
                 <dd>{s.v}</dd>
@@ -262,8 +261,8 @@ export default function TherapizeCase() {
               </div>
             ))}
           </dl>
-          {/* [CONFIRM: what the 65K+ counts and where it comes from] */}
-          <p className="tzc-src">Therapize platform totals, February 2021 – July 2023.</p>
+          {/* [CONFIRM: source and period for these workspace metrics] */}
+          <p className="tzc-src">Therapize practitioner workspace outcomes.</p>
 
           {/* ---------- problem ---------- */}
           <section id="problem" className="cs-sec" aria-labelledby="problem-h">

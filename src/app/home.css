@@ -814,8 +814,46 @@
 
 /* contact foot: a quiet availability line over the links */
 .home .foot { display: grid; gap: 10px; }
-.home .status { display: flex; align-items: center; gap: 8px; margin: 24px 0 0; color: var(--ink-3); font-size: 14px; }
-.home .status i { width: 6px; height: 6px; border-radius: 50%; background: #2f8a8a; box-shadow: 0 0 0 3px rgba(47, 138, 138, 0.14); }
+.home .status { display: flex; align-items: center; gap: 9px; margin: 24px 0 0; color: var(--ink-3); font-size: 14px; }
+/* A living mini marble for the availability line: the same teal, aqua and
+   leaf colours as the sidebar marbles, slowly turning inside the dot while
+   a soft halo breathes around it. */
+.home .status i {
+  position: relative;
+  flex: 0 0 auto;
+  width: 11px;
+  height: 11px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #2f8a8a;
+  box-shadow: inset 0 -2px 3px rgba(31, 95, 98, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(47, 138, 138, 0.13);
+  animation: status-marble-breathe 3.8s ease-in-out infinite;
+}
+.home .status i::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: conic-gradient(from 20deg, #2f8a8a 0 24%, #bfe1da 24% 38%, #8ea36d 38% 54%, #3f7fa0 54% 76%, #6fb5ad 76% 90%, #2f8a8a 100%);
+  animation: status-marble-turn 7s linear infinite;
+}
+.home .status i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.95) 0 18%, rgba(255, 255, 255, 0) 46%);
+  box-shadow: inset 0 -2px 3px rgba(31, 95, 98, 0.28);
+}
+.home .status:hover i::before { animation-duration: 2.8s; }
+@keyframes status-marble-turn { to { transform: rotate(360deg); } }
+@keyframes status-marble-breathe {
+  0%, 100% { transform: scale(1); box-shadow: inset 0 -2px 3px rgba(31, 95, 98, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 0 3px rgba(47, 138, 138, 0.13); }
+  50% { transform: scale(1.1); box-shadow: inset 0 -2px 3px rgba(31, 95, 98, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 0 0 6px rgba(47, 138, 138, 0.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .status i, .home .status i::before { animation: none; }
+}
 
 /* contact links: the same soft-pill family as the section tabs */
 .home .chips { gap: 2px; margin-left: -12px; }

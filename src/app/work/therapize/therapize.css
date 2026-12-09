@@ -81,6 +81,7 @@
 .tzc-glance { margin-top: 56px; }
 .tzc-glance .cs-lab { margin-bottom: -6px; }
 .cs-stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }
+.cs-stats.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 40px; }
 .tzc-key { display: flex; flex-direction: column; gap: 12px; margin-top: 48px; }
 .tzc-keyc { display: flex; flex-direction: column; gap: 6px; padding: 24px 26px; border-radius: 22px; background: var(--surface); }
 .tzc-keyc span { color: var(--moss); font-size: 13px; }
@@ -203,7 +204,7 @@
   .tzc-fb { grid-template-columns: minmax(0, 1fr); }
 }
 @container case (max-width: 560px) {
-  .tzc-methods, .cs-stats.three { grid-template-columns: minmax(0, 1fr); }
+  .tzc-methods, .cs-stats.three, .cs-stats.two { grid-template-columns: minmax(0, 1fr); }
   .tzc-map-r { grid-template-columns: 1fr 1fr; }
   .tzc-map-r > :first-child { grid-column: 1 / -1; font-weight: 500; }
 }

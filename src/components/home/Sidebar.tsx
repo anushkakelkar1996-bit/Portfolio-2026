@@ -176,6 +176,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
       <div className="foot">
       {site.status && (
         <p className="status">
+          <i aria-hidden="true" />
           {site.status}
         </p>
       )}

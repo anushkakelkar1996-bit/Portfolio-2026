@@ -47,6 +47,24 @@ export const pieces: Piece[] = [
     },
   },
   {
+    id: "1-bit",
+    title: "1-Bit",
+    kind: "Design + code · Image",
+    caption: "Photos the way a 1984 Mac drew them",
+    mock: "bit",
+    x: 43,
+    y: 3,
+    w: 14,
+    tilt: 1.5,
+    writeup: {
+      why: "The first Mac screen could only show two things per pixel: on or off, no grey at all. And yet people looked at photographs on it. I wanted to know how.",
+      built:
+        "Drop in any photo and it redraws in black and white dots using Atkinson dithering, the trick Bill Atkinson wrote for MacPaint. Each pixel snaps to black or white and shares what it got wrong with its neighbours, but only three quarters of it, which is why skies stay clean. Contrast, brightness, dot size and three inks, then save or print. Your photo never leaves the browser.",
+      change: "Put other old patterns side by side, like newspaper halftone, and send the result to a real thermal printer.",
+      links: [{ label: "Try it", href: "/1-bit" }],
+    },
+  },
+  {
     id: "emulsion",
     title: "Emulsion",
     kind: "Design + code",

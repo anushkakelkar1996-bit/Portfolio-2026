@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Phone } from "@/components/gofundme/Phone";
+import { BitCover } from "@/components/home/covers/BitCover";
 import { NwCover } from "@/components/home/covers/NwCover";
 import { tints, type Mock } from "@/content/home";
 
@@ -171,6 +172,7 @@ const MOCKS: Record<Mock, () => React.ReactNode> = {
   nw: NwCover,
   goal: Jars,
   dig: Digest,
+  bit: BitCover,
   wip: Wip,
 };
 

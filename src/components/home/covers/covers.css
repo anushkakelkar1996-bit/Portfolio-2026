@@ -280,3 +280,19 @@
 .tzw-ph { position: absolute; left: 356px; top: 64px; width: 165px; height: 341px; }
 .tzw-ph > .gp { transform: scale(0.55); transform-origin: top left; box-shadow: 0 1px 0 1px #2a2a2a inset, 0 30px 50px -20px rgba(20, 50, 35, 0.45); }
 @media (prefers-reduced-motion: reduce) { .tzw-st i { animation: none; } }
+
+/* 1-Bit: a small sheet; the dithered picture prints over the photo top to
+   bottom, holds, then lifts and prints again. */
+.bit-cover { display: grid; place-items: center; width: 100%; height: 100%; }
+.bit-sheet { position: relative; width: 58%; aspect-ratio: 640 / 560; padding: 4%; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgb(23 23 23 / 0.05), 0 1px 2px rgb(23 23 23 / 0.05), 0 14px 30px -14px rgb(23 23 23 / 0.25); transform: rotate(-1.5deg); }
+.bit-sheet img, .bit-sheet canvas { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: cover; }
+.bit-sheet img { filter: grayscale(1) contrast(0.9); opacity: 0.55; }
+.bit-sheet canvas { image-rendering: pixelated; clip-path: inset(0 0 100% 0); animation: bit-print 7s steps(28, end) infinite; }
+@keyframes bit-print {
+  0% { clip-path: inset(0 0 100% 0); }
+  45%, 90% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bit-sheet canvas { animation: none; clip-path: none; }
+}

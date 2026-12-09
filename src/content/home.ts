@@ -50,7 +50,7 @@ export const jobs: Job[] = [
   },
 ];
 
-export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig" | "wip";
+export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig" | "bit" | "wip";
 
 // Background tint behind each mockup.
 export const tints: Record<Mock, string> = {
@@ -61,6 +61,7 @@ export const tints: Record<Mock, string> = {
   nw: "#fbf7ee",
   goal: "linear-gradient(160deg,#fdf8e6,#f4e7bc)",
   dig: "#faf5e2",
+  bit: "linear-gradient(160deg,#f6f6f4,#e6e6e2)",
   wip: "linear-gradient(160deg,#f4f8f7,#e3efec)",
 };
 
@@ -164,6 +165,13 @@ export const projects: ProjectCard[] = [
     tags: "Design + code · Voice AI",
     description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
     href: "/no-word-for-it",
+  },
+  {
+    mock: "bit",
+    title: "1-Bit",
+    tags: "Design + code · Image",
+    description: "Turn any photo into the kind of picture a 1984 Mac could draw. Black and white dots, nothing else.",
+    href: "/1-bit",
   },
   {
     mock: "wip",

@@ -553,7 +553,7 @@ export default function TherapizeCase() {
             <span className="cs-lab">Design system</span>
             <h2 id="spec-h">Note states, colour &amp; typography</h2>
             <p className="cs-lead">
-              A compact system for engineering: five note states, five colours with a single role each, and a prompt card designed to recede.
+              A compact system for engineering, modelled on the practice software practitioners already know: SimplePractice, Headway and Jane. Five note states in words clinicians use, and colour with a single role each. Green is the only action colour. Amber means due, clay means a safety item needs review, blue means client-side or information. Ink is text only: black is never a card, banner or button fill, so nothing in the app shouts by accident. Autosave is always visible, and a note reads Draft until it is signed and locked.
             </p>
             <StateSheet />
 

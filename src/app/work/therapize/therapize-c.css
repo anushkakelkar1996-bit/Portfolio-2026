@@ -53,7 +53,7 @@
 .sf-flag small { color: #9a5a2e !important; }
 .sf-flag b { font-size: 10.5px; font-weight: 500; }
 .sf-flag span { font-size: 9px; color: #7a4622; }
-.sf-flag button { align-self: flex-start; margin-top: 4px; padding: 5px 10px !important; border-radius: 999px; background: #141311 !important; color: #fff !important; font-size: 9.5px; font-weight: 500; }
+.sf-flag button { align-self: flex-start; margin-top: 4px; padding: 5px 10px !important; border-radius: 999px; background: var(--tz) !important; color: #fff !important; font-size: 9.5px; font-weight: 500; }
 .mp-cta.off { background: #e6e3dd; color: #8f8b83; }
 .sf-seg { display: flex; gap: 4px; padding: 2px; border-radius: 9px; background: #eceae5; }
 .sf-seg span { flex: 1; padding: 5px; border-radius: 7px; text-align: center; }
@@ -61,10 +61,10 @@
 .sf-r { display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left; }
 .sf-r b { font-weight: 500; }
 .sf-help { color: #6f6a62 !important; line-height: 1.4; }
-.sf-line { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px; border-radius: 9px; background: #141311; color: #fff; }
-.sf-line small { color: #a7d3bc !important; }
+.sf-line { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px; border-radius: 9px; background: #fff; color: #1f2a24; box-shadow: inset 0 0 0 1px #e3e1dc; }
+.sf-line small { color: #85817a !important; }
 .sf-line b { font-weight: 500; }
-.sf-line button { align-self: flex-start; color: #a7d3bc !important; font-size: 8.5px; text-decoration: underline; }
+.sf-line button { align-self: flex-start; color: var(--tz) !important; font-size: 8.5px; text-decoration: underline; }
 .sf-hi { display: flex; flex-direction: column; gap: 2px; padding: 9px; border-radius: 9px; background: #f8e6dd; color: #5a2a14; animation: tx-drop 0.35s ease-out both; }
 .sf-hi b { font-weight: 500; }
 .sf-c { width: 100%; }

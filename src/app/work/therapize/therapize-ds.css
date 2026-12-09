@@ -1,14 +1,30 @@
 /* Therapize case: one design system for every coded screen.
-   Tokens first, then phone chrome, components and board surfaces. Loaded last
-   so it settles the earlier per-section styles onto the same scale:
-   type 8 / 8.5 / 10 / 11.5 / 16 / 19 (phone scale), radii 6 / 10 / 16,
-   hairline borders instead of stacked shadows, one accent. */
+   Modelled on real practice software, not on social apps: SimplePractice
+   (autosave above the note, sign then sign-and-lock, private psychotherapy
+   notes kept separate), Headway (pale sage surfaces, one deep-green action),
+   Jane (status words a clinician recognises: Draft, Signed, No note yet,
+   No show) and Grow Therapy (autosave top right, signed notes editable for
+   24 hours, then locked).
+
+   Colour has one job each, and no colour is decoration:
+   - Green is the only action colour: primary buttons, selected states,
+     saved and signed states, the carried plan.
+   - Forest (--g800) is the only dark fill, and only for a toast and the
+     phone's own chrome. Black is never a card, banner, pill or button fill.
+     Ink (--n900) is text and icons only.
+   - Amber (--c) means due or incomplete, and nothing else.
+   - Clay (--r) means a safety item needs review, and nothing else.
+   - Blue (--b) means client-side or information: what the client sent,
+     offline and sync states, a supervisor's comment.
+   Surfaces are warm off-white with white cards and hairline borders.
+   Type 8 / 8.5 / 10 / 11.5 / 16 / 19 (phone scale), radii 6 / 10 / 16. */
 
 .tzc {
   --n0: #fff; --n25: #fbfaf8; --n50: #f5f4f1; --n100: #eeece8; --n200: #e4e2dd; --n300: #d0cdc6;
-  --n500: #85817a; --n700: #4b4842; --n900: #171614;
-  --g50: #eef5f0; --g100: #dcebe1; --g600: #277a4b; --g700: #1e6440;
-  --c50: #fbf1ec; --c600: #a4553a;
+  --n500: #85817a; --n700: #4b4842; --n900: #1f2a24;
+  --g50: #eef5f0; --g100: #dcebe1; --g600: #277a4b; --g700: #1e6440; --g800: #17452e;
+  --c50: #faf0e4; --c600: #9a5a2e;
+  --r50: #f9ece8; --r600: #9e3b2e;
   --b50: #eef3fa; --b600: #3a63a8;
   --hair: 0 0 0 0.5px var(--n200);
   --hair1: 0 0 0 1px var(--n200);
@@ -84,12 +100,18 @@
 .tzc .mp-page { border-radius: 10px; background: var(--n0); box-shadow: var(--hair); }
 
 /* phone extras */
-.tzc .mx-toast { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--n900); font-weight: 500; }
-.tzc .mx-toast.ok { background: var(--n900); }
-.tzc .mx-toast.ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #5fd08f; }
-.tzc .mx-banner { gap: 3px; padding: 12px; border-radius: 14px; background: var(--n900); }
-.tzc .mx-banner small { color: #8fd3ad; }
-.tzc .mx-banner i { background: #fff; color: var(--n900); padding: 6px 12px; }
+.tzc .mx-toast { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--g800); font-weight: 500; }
+.tzc .mx-toast.ok { background: var(--g800); }
+.tzc .mx-toast.ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8fd3ad; }
+/* session-ended prompt: a white EHR card, not a dark banner. Sage eyebrow,
+   ink headline, one green action, and the time it will take. */
+.tzc .mx-banner { gap: 3px; padding: 12px; border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair), inset 3px 0 0 var(--g600); }
+.tzc .mx-banner small { color: var(--g700); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.tzc .mx-banner span { color: var(--n700); }
+.tzc .mx-banner i { background: var(--g600); color: #fff; padding: 6px 12px; }
+.tzc .mx-banner em { color: var(--n500); font-size: 8px; font-style: normal; }
+.tzc .mx-banner .mx-banner-act { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.tzc .mx-banner .mx-banner-act i { margin-top: 0; }
 .tzc .mx-done i { width: 40px; height: 40px; background: var(--g600); }
 .tzc .mx-done b { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
 .tzc .mx-li { align-items: center; padding: 9px 10px; border-radius: 0; background: var(--n0); box-shadow: 0 0.5px 0 var(--n200); }
@@ -110,7 +132,19 @@
 .tzc .mx-empty { border-radius: 14px; box-shadow: var(--hair); }
 .tzc .mx-next { border-radius: 10px; background: var(--n0); box-shadow: var(--hair); }
 .tzc .mx-msg { border-radius: 14px; font-size: 9.5px; }
-.tzc .mx-msg.out { background: #dfe9ff; }
+.tzc .mx-msg.out { background: var(--g100); color: var(--n900); }
+.tzc .mx-check i { position: relative; flex: none; }
+.tzc .mx-check i.on { background: var(--g600); box-shadow: none; }
+.tzc .mx-check i.on::after { content: ""; position: absolute; inset: 0; background: no-repeat center / 7px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+.tzc .mx-radio i.sel { background: var(--g600); box-shadow: none; color: #fff; font-weight: 600; }
+.tzc .ca-send { background: var(--g800); }
+.tzc .ca-send small { color: var(--g100) !important; }
+.tzc .hf-toast { background: var(--g800); }
+.tzc .mx-off { background: var(--b50); color: #33527e; }
+.tzc .mx-date { color: rgba(255, 255, 255, 0.85); font-size: 9.5px; font-weight: 500; letter-spacing: 0.01em; }
+.tzc .ss-sw { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tzc .sf-flag { box-shadow: var(--hair), inset 3px 0 0 var(--r600); }
+.tzc .sf-flag small { color: var(--r600) !important; }
 .tzc .mx-notif { border-radius: 16px; padding: 10px 12px; }
 .tzc .mx-kb { background: #d3d6db; }
 .tzc .mx-kb i { border-radius: 5px; box-shadow: 0 1px 0 #9fa3a8; }

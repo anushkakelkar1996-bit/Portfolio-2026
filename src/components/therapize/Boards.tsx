@@ -409,9 +409,9 @@ export function StateSheet() {
         <small>Note states</small>
         <div className="ss-chips">
           <span className="due">Note due</span>
-          <span className="w">Writing</span>
-          <span className="d">Done</span>
-          <span className="l">Finished · locked</span>
+          <span className="w">Draft</span>
+          <span className="d">Signed</span>
+          <span className="l">Signed · locked</span>
           <span className="o">Saved on phone</span>
         </div>
       </div>
@@ -419,10 +419,13 @@ export function StateSheet() {
         <small>Colour</small>
         <div className="ss-sw">
           {[
-            ["#277a4b", "Green", "Actions, done"],
-            ["#e5eee7", "Sage", "Carried plan"],
-            ["#141311", "Ink", "Text, primary button"],
-            ["#fbefe6", "Clay", "Due, warnings"],
+            ["#277a4b", "Green", "Actions, saved, signed"],
+            ["#e5eee7", "Sage", "Carried plan, selected"],
+            ["#17452e", "Forest", "Toasts only, never a card"],
+            ["#1f2a24", "Ink", "Text and icons only"],
+            ["#faf0e4", "Amber", "Note due, incomplete"],
+            ["#f9ece8", "Clay", "Safety review only"],
+            ["#eef3fa", "Blue", "Client-side, sync, info"],
             ["#f2f0eb", "Stone", "Surfaces"],
           ].map(([c, n, u]) => (
             <span key={n}>

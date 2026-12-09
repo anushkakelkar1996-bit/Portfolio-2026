@@ -51,7 +51,7 @@ export function ClientCheckin() {
 export function NoteCheckin() {
   return (
     <Mini tone="soft">
-      <Top l="‹ Today" r="Saved" rOn />
+      <Top l="‹ Today" r="Draft saved" rOn />
       <Who k="Session 6 · Tue, 5:00 pm" />
       <div className="cl-sum">
         <span>

@@ -109,12 +109,13 @@ export function R1Form() {
 export function R1Prompts() {
   return (
     <Mini tone="soft">
-      <Top l="Sessions" r="Saved" rOn />
-      <Who k="Session 6 · just ended" />
+      <Top l="Sessions" r="Draft saved" rOn />
+      <Who k="Session 6 · just ended · Video" />
       <Card k="What we worked on" v="Her move, and the calls home." />
       <Card k="What I noticed" v="Calmer than last week." />
       <Card k="Plan" v="What should happen next?" empty />
       <span className="mp-cta">Finish note</span>
+      <small className="mx-priv">Only you can see this note.</small>
     </Mini>
   );
 }
@@ -158,7 +159,7 @@ export function R2Today() {
 export function R2Note() {
   return (
     <Mini tone="soft">
-      <Top l="Today" r="Saved" rOn />
+      <Top l="Today" r="Draft saved" rOn />
       <Who k="Session 6 · Tue, 5:00 pm" />
       <Carry />
       <Card k="What we worked on" v="Her move, and the calls home." />

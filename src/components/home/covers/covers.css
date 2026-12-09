@@ -24,7 +24,7 @@
 .tz-chips, .tz-times { display: flex; flex-wrap: wrap; gap: 6px; }
 .tz-chip { padding: 6px 11px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #dbe6df; font-size: 12.5px; color: #4b4842; transition: background-color 0.25s, color 0.25s, box-shadow 0.25s; }
 .tz-chip.on { background: var(--tz); color: #fff; box-shadow: none; }
-.tz-cta { margin-top: auto; padding: 12px; border-radius: 14px; background: #141311; color: #fff; text-align: center; font-size: 13.5px; font-weight: 500; transition: transform 0.2s; }
+.tz-cta { margin-top: auto; padding: 12px; border-radius: 14px; background: #277a4b; color: #fff; text-align: center; font-size: 13.5px; font-weight: 500; transition: transform 0.2s; }
 .tz-cta.press { transform: scale(0.96); }
 .tz-card { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e3ece6, 0 1px 2px rgba(20, 50, 35, 0.04); transition: transform 0.2s, box-shadow 0.25s; }
 .tz-pane.in .tz-card { animation: tz-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }

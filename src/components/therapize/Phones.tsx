@@ -139,14 +139,14 @@ export function B3Risk() {
         <div key={f} className="mx-radio">
           <small>{f}</small>
           <span>
-            <i>None</i>
+            <i className="sel">None</i>
             <i>Low</i>
             <i>Med</i>
             <i>High</i>
           </span>
         </div>
       ))}
-      <div className="mp-warn">All fields are required to save.</div>
+      <div className="mp-warn">Required before you can sign. Nothing was flagged today.</div>
       <span className="mp-cta">Save note</span>
     </Mini>
   );
@@ -157,10 +157,13 @@ export function C1Ended() {
     <Mini tone="soft">
       <Top l="therapize" r="5:50 pm" />
       <div className="mx-banner">
-        <small>Session ended</small>
-        <b>Emma S. · 50 min</b>
+        <small>Session ended · 5:50 pm</small>
+        <b>Emma S. · Video · 50 min</b>
         <span>Write a quick note before your next client at 7:00.</span>
-        <i>Write note</i>
+        <span className="mx-banner-act">
+          <i>Write note</i>
+          <em>About 2 min · Private to you</em>
+        </span>
       </div>
       <b className="mp-h">Today</b>
       <div className="mp-row">
@@ -178,10 +181,11 @@ export function C3Done() {
       <Top l="therapize" r="Today" />
       <div className="mx-done">
         <i><IcCheck s={20} /></i>
-        <b>Note saved</b>
-        <span>Your plan will be waiting before Emma&rsquo;s next session.</span>
+        <b>Note signed</b>
+        <span>Signed 5:54 pm. Your plan will be waiting before Emma&rsquo;s next session.</span>
       </div>
-      <Card k="Plan" v="Check in on the wind-down routine." />
+      <Card k="Plan · for Tue 21 Mar" v="Check in on the wind-down routine." />
+      <small className="mx-priv">Signed notes stay editable for 24 hours, then lock.</small>
     </Mini>
   );
 }
@@ -242,10 +246,11 @@ export function F2Prompt() {
   return (
     <Mini tone="dim">
       <div className="mx-lock">
+        <span className="mx-date">Tuesday, 14 March</span>
         <small>5:50</small>
         <div className="mx-notif">
-          <b>therapize</b>
-          <span>Session with Emma ended. Your note is ready, with the plan from last time.</span>
+          <b>therapize · now</b>
+          <span>Session with Emma S. ended. Your note is ready, with the plan from last time.</span>
         </div>
       </div>
     </Mini>
@@ -255,8 +260,8 @@ export function F2Prompt() {
 export function F3Note() {
   return (
     <Mini tone="soft">
-      <Top l="‹ Today" r="Saved" rOn />
-      <Who k="Session 6 · Tue, 5:00 pm" />
+      <Top l="‹ Today" r="Saved 5:52 pm" rOn />
+      <Who k="Session 6 · Tue, 5:00 pm · Video" />
       <Carry k="Next time, from session 5" />
       <Card k="What we worked on" v="Her move to Chicago, and the calls home." />
       <Card k="What I noticed" v="Calmer than last week." />
@@ -318,7 +323,7 @@ export function F6Finished() {
   return (
     <Mini tone="soft" tab="today">
       <Top l="therapize" r="Tue 14 Mar" />
-      <div className="mx-toast ok">Note finished · Sent to Emma</div>
+      <div className="mx-toast ok">Note signed · Message sent to Emma</div>
       <b className="mp-h">Today</b>
       <small className="mx-sum">All notes done</small>
       <div className="mp-row">
@@ -348,8 +353,8 @@ export function ClientApp() {
       <div className="mx-msg in">Here&rsquo;s the wind-down audio we tried today.</div>
       <div className="mx-att"><IcPlay /> Wind-down audio · 10 min</div>
       <div className="mx-next">
-        <small>Next session</small>
-        <b>Tue 21 Mar · 5:00 pm</b>
+        <small>Next session · Video</small>
+        <b>Tue 21 Mar · 5:00 pm · 50 min</b>
       </div>
       <small className="mx-priv">Session notes are private to your therapist.</small>
     </Mini>
@@ -427,6 +432,7 @@ export function ELocked() {
         Emma messaged: the audio helped on two nights.
       </div>
       <span className="mx-ghost"><IcPlus s={14} /> Add a dated note</span>
+      <small className="mx-priv">Signed by Dr. Ellis, 7 Mar at 6:02 pm · Locked</small>
     </Mini>
   );
 }
@@ -435,7 +441,7 @@ export function EOffline() {
   return (
     <Mini tone="soft">
       <Top l="‹ Today" r="On this phone" />
-      <div className="mx-off">No connection. Your note is saved on this phone and will sync.</div>
+      <div className="mx-off">No connection. Draft saved on this phone at 5:53 pm. It will sync when you reconnect.</div>
       <Who k="Session 6 · Tue, 5:00 pm" />
       <Card k="What we worked on" v="Her move, and the calls home." />
       <Card k="What I noticed" v="Calmer than last week." />

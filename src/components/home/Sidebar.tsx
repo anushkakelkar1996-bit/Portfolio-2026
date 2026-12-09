@@ -182,15 +182,15 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </ol>
         </nav>
 
+      </div>
+
+      <div className="foot">
       {site.status && (
         <p className="status">
           <i aria-hidden="true" />
           {site.status}
         </p>
       )}
-      </div>
-
-      <div className="foot">
       <div className="chips">
         <button className="chip" type="button" onClick={copyEmail}>
           <svg className="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">

@@ -173,20 +173,6 @@ export const projects: ProjectCard[] = [
     description: "Turn any photo into the kind of picture a 1984 Mac could draw. Black and white dots, nothing else.",
     href: "/1-bit",
   },
-  {
-    mock: "wip",
-    title: "Emulsion",
-    tags: "Design + code · Coming soon",
-    description: "A darkroom for your camera roll. Develop photos through old film stocks and lenses, grain and all.",
-    building: true,
-  },
-  {
-    mock: "wip",
-    title: "Marginalia",
-    tags: "Design + code · Coming soon",
-    description: "Talk, scribble, publish. Voice notes and margin doodles turned into pages worth keeping.",
-    building: true,
-  },
 ];
 
 export const education = {

@@ -6,11 +6,11 @@ type Tab = { id: string; label: string };
 
 const HOME_TABS: Tab[] = [
   { id: "work", label: "Work" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Play" },
   { id: "about", label: "About" },
 ];
 
-// Section tabs pinned to the top right (Work / Projects / About on the
+// Section tabs pinned to the top right (Work / Play / About on the
 // homepage). The highlight follows whichever section sits mid-screen.
 export function SectionTabs({ tabs = HOME_TABS, lead }: { tabs?: Tab[]; lead?: React.ReactNode }) {
   const TABS = tabs;

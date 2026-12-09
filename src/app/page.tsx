@@ -36,7 +36,7 @@ export default function Home() {
             <div className="labhead">
               <div>
                 <h2 className="sec-title" id="lab-h">
-                  Projects
+                  Play
                 </h2>
                 <p className="labsub">Things I design and build in code.</p>
               </div>

@@ -141,7 +141,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             <span className="soft">
               {lede.split(TERM_RE).map((part, i) =>
                 TERMS[part] ? (
-                  <span key={i} className={`tm${peek === TERMS[part] ? " on" : ""}`} onPointerEnter={() => setPeek(TERMS[part])} onPointerLeave={() => setPeek(null)}>
+                  <span key={i} className={`tm tm-${TERMS[part]}${peek === TERMS[part] ? " on" : ""}`} onPointerEnter={() => setPeek(TERMS[part])} onPointerLeave={() => setPeek(null)}>
                     {part}
                   </span>
                 ) : (

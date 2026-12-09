@@ -303,7 +303,22 @@
 /* section tabs, pinned top right; a frosted pill once cards scroll under */
 .home .topnav { position: sticky; top: 16px; z-index: 20; display: flex; justify-content: flex-end; margin: 0 0 20px; pointer-events: none; }
 /* a frosted pill that floats over the cards as they scroll, with its own edge and shadow */
-.home .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(241, 240, 236, 0.82); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.07), 0 6px 20px -8px rgba(20, 19, 17, 0.18); pointer-events: auto; }
+.home .tabs { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(241, 240, 236, 0.82); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.07), 0 6px 20px -8px rgba(20, 19, 17, 0.18); pointer-events: auto; }
+/* The one white pill that springs between tabs: transform carries it,
+   width stretches it, and the overshoot curve makes it feel sprung rather
+   than slid. It reverses mid flight for free, like any CSS transition. */
+.home .tabs .pill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 36px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.1);
+  transition: transform 0.55s cubic-bezier(0.32, 1.35, 0.4, 1), width 0.55s cubic-bezier(0.32, 1.35, 0.4, 1), opacity 0.2s ease;
+  will-change: transform, width;
+  pointer-events: none;
+}
 .home .tabs button {
   height: 36px;
   padding: 0 16px;
@@ -313,10 +328,12 @@
   color: var(--ink-2);
   font-size: 15px;
   cursor: var(--cursor-marble-hover, pointer);
-  transition: background-color 0.2s, color 0.2s;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
 }
 .home .tabs button:hover { color: var(--ink); }
-.home .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 0.5px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.1); }
+.home .tabs button.on { background: transparent; color: var(--ink); box-shadow: none; }
 .home section { scroll-margin-top: 24px; }
 /* Inter Display: Inter at its large optical size, tracked tight */
 .home .sec-title { font-family: var(--font-inter), system-ui, sans-serif; font-variation-settings: "opsz" 32; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em; margin: 0 0 28px; }
@@ -597,7 +614,8 @@
   /* A full-width frosted bar on phones, so content never shows through. */
   .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
   .home .tabs { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
-  .home .tabs button.on { background: var(--surface-2); box-shadow: none; }
+  .home .tabs button.on { background: transparent; box-shadow: none; }
+  .home .tabs .pill { top: 0; background: var(--surface-2); box-shadow: none; }
   .home .cases, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
   .home .fan { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home .fcard, .home .fan .fcard:not(:hover) { margin: 0; transform: none !important; }
@@ -626,6 +644,7 @@
   .home .marble .fl { animation: none; }
   .home .card .stage, .home .fcard, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
   .home .sklines i, .home .hc-spark.on, .home .hc-dots i { animation: none; }
+  .home .tabs .pill { transition: none; }
   .home .hc-row, .home .hc-note, .home .hc-paid, .home .hc-check { transition: none; }
 }
 

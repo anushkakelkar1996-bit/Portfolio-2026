@@ -159,13 +159,6 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </p>
         </div>
 
-      {site.status && (
-        <p className="status">
-          <i aria-hidden="true" />
-          {site.status}
-        </p>
-      )}
-
         <nav className={`cx${peek ? " peek" : ""}`} aria-label="Case studies">
           <p className="cx-h">Selected work</p>
           <ol style={{ "--at": at } as React.CSSProperties}>
@@ -188,6 +181,13 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             ))}
           </ol>
         </nav>
+
+      {site.status && (
+        <p className="status">
+          <i aria-hidden="true" />
+          {site.status}
+        </p>
+      )}
       </div>
 
       <div className="foot">

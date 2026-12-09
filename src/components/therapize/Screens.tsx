@@ -2,10 +2,10 @@
 // note text are illustrative; no real client data.
 
 const DAY = [
-  { t: "9:00 am", who: "Arjun M.", s: "Note done", st: "done" },
-  { t: "11:30 am", who: "Neha K.", s: "Note done", st: "done" },
-  { t: "5:00 pm", who: "Riya S.", s: "Writing note", st: "now" },
-  { t: "7:00 pm", who: "Kabir T.", s: "Next time: the new role", st: "next" },
+  { t: "9:00 am", who: "Ethan M.", s: "Note done", st: "done" },
+  { t: "11:30 am", who: "Olivia K.", s: "Note done", st: "done" },
+  { t: "5:00 pm", who: "Emma S.", s: "Writing note", st: "now" },
+  { t: "7:00 pm", who: "Jacob T.", s: "Next time: the new role", st: "next" },
 ] as const;
 
 const PAST = [
@@ -15,7 +15,7 @@ const PAST = [
 ];
 
 export const NOTE = [
-  { k: "What we worked on", v: "Her move to Toronto, and the weekly calls home." },
+  { k: "What we worked on", v: "Her move to Chicago, and the weekly calls home." },
   { k: "What I noticed", v: "Calmer than last week. Sleep is still patchy." },
   { k: "Next time", v: "Check in on the wind-down routine." },
 ];
@@ -26,8 +26,7 @@ export function NoteDesk() {
     <div className="tzd" role="img" aria-label="Therapize for practitioners: today's sessions, a session note with three prompts, and the client's past sessions">
       <div className="tzd-bar">
         <span className="tzd-logo">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </span>
         <span className="tzd-date">Tuesday, 14 March</span>
       </div>
@@ -46,7 +45,7 @@ export function NoteDesk() {
         <article className="tzd-note">
           <header>
             <div>
-              <b>Riya S.</b>
+              <b>Emma S.</b>
               <small>Session 6 · Tue, 5:00 pm · 50 min</small>
             </div>
             <span className="tzd-priv">Only you can see this</span>
@@ -66,7 +65,7 @@ export function NoteDesk() {
               <span />
             </span>
             <span>
-              <b>Share with Riya</b>
+              <b>Share with Emma</b>
               <small>The wind-down audio we tried today</small>
             </span>
           </div>
@@ -77,7 +76,7 @@ export function NoteDesk() {
         </article>
 
         <aside className="tzd-ctx">
-          <span className="tzd-k">Riya&rsquo;s sessions</span>
+          <span className="tzd-k">Emma&rsquo;s sessions</span>
           {PAST.map((p) => (
             <div key={p.n} className="tzd-past">
               <span>
@@ -104,11 +103,10 @@ export function PhoneNote() {
           <span>•••</span>
         </div>
         <div className="tz-hd">
-          <span className="tz-mark" />
-          therapize
+          <span className="tz-wm">therapize.</span>
         </div>
         <div className="tz-pane in">
-          <span className="tz-k">Session ended · Riya S.</span>
+          <span className="tz-k">Session ended · Emma S.</span>
           <div className="tz-carry">
             <small>Next time, from session 5</small>
             Try a 10-minute wind-down before bed.

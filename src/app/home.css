@@ -41,6 +41,49 @@
 /* (The grain itself is one layer over the whole site, in globals.css, so solid
    bands like the tab bar match the page exactly.) */
 
+/* ---------- top wash (homepage only) ---------- */
+/* The marbles' colour, carried as a faint wash across the whole top of the
+   page, drifting slowly. Hovering a case study shifts it towards that case's
+   colour, so the page answers what you point at. The colours are registered
+   so they can transition. */
+@property --w1 { syntax: "<color>"; inherits: true; initial-value: rgba(47, 138, 138, 0.16); }
+@property --w2 { syntax: "<color>"; inherits: true; initial-value: rgba(106, 167, 191, 0.16); }
+@property --w3 { syntax: "<color>"; inherits: true; initial-value: rgba(142, 163, 109, 0.12); }
+.home.landing { transition: --w1 1.2s ease, --w2 1.2s ease, --w3 1.2s ease; }
+.home.landing::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 560px;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side, var(--w1), transparent),
+    radial-gradient(closest-side, var(--w2), transparent),
+    radial-gradient(closest-side, var(--w3), transparent);
+  background-size: 52% 110%, 48% 100%, 44% 96%;
+  background-position: 38% -40%, 74% -30%, 100% -20%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 92%);
+  opacity: 0;
+  animation: aura-in 2.4s 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards, wash-drift 46s ease-in-out infinite alternate;
+}
+@keyframes wash-drift {
+  0% { background-position: 38% -40%, 74% -30%, 100% -20%; }
+  50% { background-position: 46% -34%, 66% -38%, 94% -12%; }
+  100% { background-position: 32% -46%, 80% -24%, 104% -28%; }
+}
+@media (hover: hover) {
+  .home.landing:has(.card.case:is([data-cover="hcp"], [data-cover="fund"]):hover) { --w1: rgba(36, 112, 255, 0.2); --w2: rgba(120, 170, 255, 0.22); --w3: rgba(106, 167, 191, 0.16); }
+  .home.landing:has(.card.case[data-cover="gfm"]:hover) { --w1: rgba(2, 169, 92, 0.18); --w2: rgba(140, 214, 160, 0.2); --w3: rgba(142, 163, 109, 0.16); }
+  .home.landing:has(.card.case[data-cover="tz"]:hover) { --w1: rgba(196, 146, 80, 0.18); --w2: rgba(232, 200, 150, 0.22); --w3: rgba(142, 163, 109, 0.14); }
+}
+@media (max-width: 960px) { .home.landing::before { height: 360px; } }
+@media (prefers-reduced-motion: reduce) { .home.landing::before { animation: none; opacity: 1; } }
+
 /* ---------- shell ---------- */
 .home .shell {
   display: grid;
@@ -62,8 +105,8 @@
 
 .home .ix { margin-top: 64px; display: grid; gap: 20px; font-size: 17px; line-height: 1.6; }
 .home .ix p { margin: 0; }
-.home .who b { display: block; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 6px; }
-.home .who .soft { display: block; max-width: 32ch; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; text-wrap: pretty; }
+.home .who b { display: block; font-size: 24px; font-weight: 500; line-height: 1.2; letter-spacing: -0.022em; margin-bottom: 6px; }
+.home .who .soft { display: block; max-width: 32ch; color: var(--ink-2); font-size: 16.5px; line-height: 1.6; text-wrap: pretty; }
 .home .who .soft2 { margin-top: 12px; }
 
 /* experience sentence: same size and rhythm as the bio, lighter lead-ins */
@@ -99,7 +142,7 @@
 /* contact chips */
 .home .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .home .chip {
-  height: 32px;
+  height: 34px;
   padding: 0 12px 0 10px;
   border: 0;
   border-radius: 999px;
@@ -109,14 +152,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
   cursor: var(--cursor-marble-hover, pointer);
   transition: background 0.2s, color 0.2s, box-shadow 0.2s;
 }
-.home .chip .ico { width: 15px; height: 15px; color: var(--ink-3); transition: color 0.2s; }
+.home .chip .ico { width: 16px; height: 16px; color: var(--ink-3); transition: color 0.2s; }
 .home .chip:hover { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px transparent; }
 .home .chip:hover .ico { color: var(--ink); }
 
@@ -248,6 +291,11 @@
   transition: left 0.35s ease-out, top 0.35s ease-out;
 }
 @keyframes bloom-turn { to { transform: rotate(360deg); } }
+/* Flick: marbles are grabbable. While any is loose the set stays fanned, so
+   home spots don't shift under a marble in flight. */
+.home .marble { touch-action: none; user-select: none; -webkit-user-select: none; }
+.home .bloom.loose .marble:nth-child(2) { transform: translateX(8px); }
+.home .bloom.loose .marble:nth-child(3) { transform: translateX(16px); }
 
 /* ---------- main column ---------- */
 .home .main { min-width: 0; padding-top: 40px; outline: none; }
@@ -255,7 +303,22 @@
 /* section tabs, pinned top right; a frosted pill once cards scroll under */
 .home .topnav { position: sticky; top: 16px; z-index: 20; display: flex; justify-content: flex-end; margin: 0 0 20px; pointer-events: none; }
 /* a frosted pill that floats over the cards as they scroll, with its own edge and shadow */
-.home .tabs { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(241, 240, 236, 0.82); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.07), 0 6px 20px -8px rgba(20, 19, 17, 0.18); pointer-events: auto; }
+.home .tabs { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(241, 240, 236, 0.82); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.07), 0 6px 20px -8px rgba(20, 19, 17, 0.18); pointer-events: auto; }
+/* The one white pill that springs between tabs: transform carries it,
+   width stretches it, and the overshoot curve makes it feel sprung rather
+   than slid. It reverses mid flight for free, like any CSS transition. */
+.home .tabs .pill {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: 36px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.1);
+  transition: transform 0.55s cubic-bezier(0.32, 1.35, 0.4, 1), width 0.55s cubic-bezier(0.32, 1.35, 0.4, 1), opacity 0.2s ease;
+  will-change: transform, width;
+  pointer-events: none;
+}
 .home .tabs button {
   height: 36px;
   padding: 0 16px;
@@ -265,10 +328,12 @@
   color: var(--ink-2);
   font-size: 15px;
   cursor: var(--cursor-marble-hover, pointer);
-  transition: background-color 0.2s, color 0.2s;
+  position: relative;
+  z-index: 1;
+  transition: color 0.2s;
 }
 .home .tabs button:hover { color: var(--ink); }
-.home .tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 0.5px rgba(20, 19, 17, 0.06), 0 1px 3px rgba(20, 19, 17, 0.1); }
+.home .tabs button.on { background: transparent; color: var(--ink); box-shadow: none; }
 .home section { scroll-margin-top: 24px; }
 /* Inter Display: Inter at its large optical size, tracked tight */
 .home .sec-title { font-family: var(--font-inter), system-ui, sans-serif; font-variation-settings: "opsz" 32; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.04em; margin: 0 0 28px; }
@@ -417,21 +482,37 @@
 .home .skok { width: 40px; height: 40px; border-radius: 50%; background: #e3eedc; color: var(--moss); display: grid; place-items: center; margin-bottom: 4px; }
 .home .skok svg { width: 20px; height: 20px; }
 
-/* projects */
+/* projects: built work as a loose fan of prints */
 .home .lab { margin-top: 120px; }
-.home .labg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.home .labcol { display: grid; gap: 12px; }
-.home .pcard { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 26px 28px 28px; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
-.home .pcard:hover { border-color: #dcd9d2; box-shadow: 0 12px 28px -20px rgba(20, 19, 17, 0.14); }
-.home .prow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.home .prow h3 { margin: 0; font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
-.home .ptags { color: var(--ink-2); font-size: 14px; margin: 4px 0 0; }
-.home .pdesc { color: var(--ink-3); font-size: 15px; margin: 12px 0 0; text-wrap: balance; }
+.home .labhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
+.home .labhead .sec-title { margin-bottom: 10px; }
+.home .labsub { margin: 0; color: var(--ink-3); }
+.home .labmore { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.home .labmore svg { width: 15px; height: 15px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.home .labmore:hover { background: var(--surface-2); border-color: transparent; color: var(--ink); }
+.home .labmore:hover svg { transform: translateX(3px); }
+
+.home .fan { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 10px 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home .fcard { position: relative; margin: 0 -6px; padding: 8px 8px 0; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04), 0 18px 36px -24px rgba(20, 19, 17, 0.22); transform: rotate(var(--tilt)) translateY(calc(var(--i) * 6px)); transition: transform 0.5s var(--spring), box-shadow 0.4s ease; }
+.home .fcard:nth-child(2) { z-index: 1; }
+.home .fcard:hover { z-index: 3; transform: rotate(0deg) translateY(-10px) scale(1.03); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 2px 4px rgba(20, 19, 17, 0.05), 0 30px 50px -28px rgba(20, 19, 17, 0.3); }
+.home .fcard .media { border-radius: 15px; }
+.home .fcap { padding: 14px 14px 16px; }
+.home .fcap h3 { margin: 0; font-size: 17px; font-weight: 500; letter-spacing: -0.01em; }
+.home .ptags { color: var(--ink-3); font-size: 14px; margin: 2px 0 0; }
+/* pointing at the fan spreads the cards you aren't holding a little */
+.home .fan:has(.fcard:hover) .fcard:not(:hover) { box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 10px 24px -20px rgba(20, 19, 17, 0.18); }
+.home .fan:has(.fcard:nth-child(2):hover) .fcard:first-child { transform: rotate(-6deg) translateX(-10px); }
+.home .fan:has(.fcard:nth-child(2):hover) .fcard:last-child { transform: rotate(6deg) translateX(10px) translateY(12px); }
+
+/* placeholder for a project still being built */
+.home .mk.wip { width: min(240px, 72%); padding: 12px 16px 16px; display: grid; gap: 14px; }
+.home .wip-bar { display: flex; gap: 5px; }
+.home .wip-bar i { width: 7px; height: 7px; border-radius: 50%; background: #e4e1da; }
+.home .wip-chip { justify-self: start; font-size: 11px; color: #2f6f6c; background: #e3f0ed; padding: 4px 9px; border-radius: 999px; }
 .home .ext { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; flex: none; color: var(--ink-2); transition: background-color 0.2s, color 0.2s, transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
-/* Light hover, in keeping with the white system: a soft fill and a nudge toward where it goes. */
-.home .pcard:hover .ext, .home .card:hover .ext { background: var(--surface-2); color: var(--ink); border-color: transparent; transform: translate(2px, -2px); }
+.home .card:hover .ext { background: var(--surface-2); color: var(--ink); border-color: transparent; transform: translate(2px, -2px); }
 .home .ext svg { width: 16px; height: 16px; }
-.home .pcard .media { margin-top: 18px; border-radius: 14px; }
 
 /* about */
 .home .about { margin-top: 120px; padding-bottom: 120px; }
@@ -533,8 +614,12 @@
   /* A full-width frosted bar on phones, so content never shows through. */
   .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
   .home .tabs { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
-  .home .tabs button.on { background: var(--surface-2); box-shadow: none; }
-  .home .cases, .home .labg, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
+  .home .tabs button.on { background: transparent; box-shadow: none; }
+  .home .tabs .pill { top: 0; background: var(--surface-2); box-shadow: none; }
+  .home .cases, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
+  .home .fan { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .home .fcard, .home .fan .fcard:not(:hover) { margin: 0; transform: none !important; }
+  .home .labhead { align-items: flex-start; flex-direction: column; }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }
   /* Phone: story on top of the tint, the window below it, still bleeding off the right and bottom. */
@@ -557,8 +642,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home .marble .fl { animation: none; }
-  .home .card .stage, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
+  .home .card .stage, .home .fcard, .home .marble, .home .more .arr, .home .wscreen { transition: none; }
   .home .sklines i, .home .hc-spark.on, .home .hc-dots i { animation: none; }
+  .home .tabs .pill { transition: none; }
   .home .hc-row, .home .hc-note, .home .hc-paid, .home .hc-check { transition: none; }
 }
 
@@ -605,11 +691,9 @@
 
 /* phones: even padding and spacing across the landing page cards */
 @media (max-width: 600px) {
-  .home .cases, .home .labg { gap: 14px; }
+  .home .cases { gap: 14px; }
   .home .card.lead .sbody, .home .card.half .sbody { padding: 24px 22px 0; }
   .home .card.lead .stage { left: 22px; right: 22px; }
-  .home .pcard { padding: 22px 22px 22px; border-radius: 20px; }
-  .home .pcard .media { aspect-ratio: 4 / 3; margin: 18px 0 0; }
   .home .pdesc { font-size: 15px; line-height: 1.55; }
   .home .xs { font-size: 15px; }
 }
@@ -619,9 +703,12 @@
 /* ---------- desktop layout: one composed spread, centred ----------
    The sidebar gets more room; the work column is capped so cards don't stretch. */
 @media (min-width: 961px) {
-  .home .shell { max-width: 1440px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
+  /* Wide screens: the shell keeps growing past 1440 so a 1920 window fills
+     the same share of the screen as a 1500 window does locally, instead of
+     sitting small in the middle. */
+  .home .shell { max-width: 1728px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
   .home .side { padding-right: 64px; padding-left: max(48px, env(safe-area-inset-left, 0px)); }
-  .home .main { max-width: 960px; width: 100%; justify-self: end; }
+  .home .main { max-width: 1200px; width: 100%; justify-self: end; }
 }
 
 /* ---------- work cards: product on its tint, caption below ---------- */
@@ -632,13 +719,43 @@
 .home .card.case:hover { box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.12), 0 2px 4px rgba(20, 19, 17, 0.03), 0 12px 28px -18px rgba(20, 19, 17, 0.16); }
 /* lit, not tinted: a soft glow in the product's own colour behind each screen,
    on the same neutral stone. The page's one grain layer is enough here. */
-.home .card.case > .media::after { content: none; }
 .home .card.case > .media::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 78% at 50% 72%, var(--glow, transparent), transparent 70%); opacity: 0.72; transition: opacity 0.5s ease; }
-.home .card.case[data-cover="hcp"], .home .card.case[data-cover="fund"] { --glow: rgba(0, 87, 255, 0.2); }
-.home .card.case[data-cover="gfm"] { --glow: rgba(2, 169, 92, 0.22); }
-.home .card.case[data-cover="tz"] { --glow: rgba(186, 142, 84, 0.3); }
-/* on hover the card lifts (shared .card rule) and its light comes up a little */
-@media (hover: hover) { .home .card.case:hover > .media::before { opacity: 1; } }
+.home .card.case[data-cover="hcp"], .home .card.case[data-cover="fund"] { --glow: rgba(0, 87, 255, 0.2); --wash: rgba(36, 112, 255, 0.46); --wash-2: rgba(120, 170, 255, 0.4); }
+.home .card.case[data-cover="gfm"] { --glow: rgba(2, 169, 92, 0.22); --wash: rgba(2, 169, 92, 0.38); --wash-2: rgba(140, 214, 160, 0.38); }
+.home .card.case[data-cover="tz"] { --glow: rgba(186, 142, 84, 0.3); --wash: rgba(196, 146, 80, 0.42); --wash-2: rgba(232, 200, 150, 0.4); }
+/* On hover the card's own colour comes up brightly: a second, richer wash
+   rises from under the screen and spreads, then settles back slower. */
+/* (z-index -1 inside an isolated .media keeps it under the screens.) */
+.home .card.case > .media { isolation: isolate; }
+.home .card.case > .media::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 70% at 50% 78%, var(--wash, transparent), transparent 72%),
+    radial-gradient(ellipse 90% 60% at 18% 100%, var(--wash-2, transparent), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 86% 96%, var(--wash-2, transparent), transparent 70%);
+  opacity: 0;
+  transform: translateY(8%) scale(0.94);
+  transform-origin: 50% 100%;
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .home .card.case:hover > .media::before { opacity: 1; }
+  .home .card.case:hover > .media::after { opacity: 1; transform: none; transition-duration: 0.45s, 0.6s; }
+}
+/* The first case's screen covers its lower middle, so its light pools around it:
+   behind the window, out to the left, and up into the top edge. */
+.home .cases > .card.case:first-child > .media::after {
+  background:
+    radial-gradient(ellipse 70% 90% at 64% 52%, var(--wash, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 70% at 12% 70%, var(--wash-2, transparent), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 50% 0%, var(--wash-2, transparent), transparent 70%);
+  transform-origin: 60% 60%;
+}
+@media (prefers-reduced-motion: reduce) { .home .card.case > .media::after { transform: none; } }
 /* the devices sit on the set rather than flat against it */
 .home .card.case .pcov-ph { filter: drop-shadow(0 26px 30px rgba(20, 19, 17, 0.13)) drop-shadow(0 4px 8px rgba(20, 19, 17, 0.06)); }
 /* a real edge, so the window and the HCP AI panel don't melt into the light top of the card */
@@ -684,27 +801,102 @@
 .home .hue .fl { filter: hue-rotate(var(--hue, 0deg)); transition: filter 1.4s cubic-bezier(0.4, 0, 0.2, 1); }
 
 .home .cx { margin-top: 44px; }
-.home .cx-h { margin: 0 0 10px; color: var(--ink-3); font-size: 13px; letter-spacing: 0; }
+.home .cx-h { margin: 0 0 10px; color: var(--ink-3); font-size: 14px; letter-spacing: 0; }
 /* a hairline track on the left; one marker slides along it to the case in view */
 .home .cx ol { position: relative; margin: 0; padding: 0; list-style: none; }
 .home .cx ol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
-.home .cx-mk { position: absolute; left: -0.5px; top: 0; z-index: 1; box-sizing: border-box; width: 2px; height: calc(100% / 3); padding: 8px 0; background-clip: content-box; border-radius: 2px; background: var(--ink); transition: transform 0.6s cubic-bezier(0.65, 0, 0.2, 1), opacity 0.4s ease, background-color 0.6s ease; }
-.home .cx li { height: 34px; }
-.home .cx a { display: flex; height: 100%; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 0 16px; color: var(--ink-3); font-size: 15px; letter-spacing: -0.01em; text-decoration: none; transition: color 0.35s ease; }
+/* the marker is a 9px marble sitting on the hairline. The outer piece slides,
+   the painted inner piece turns 484deg per row (38px of travel / 4.5px
+   radius), and the shine on the outer piece stays put, so it reads as rolling. */
+.home .cx ol { --row: 38px; }
+.home .cx-mk { position: absolute; left: -4px; top: calc((var(--row) - 9px) / 2); z-index: 1; width: 9px; height: 9px; border-radius: 50%; box-shadow: 0 0 0 2px var(--paper); transform: translateY(calc(var(--at, 0) * var(--row))); transition: transform 0.75s cubic-bezier(0.55, 0, 0.25, 1), opacity 0.35s ease 0.25s; }
+.home .cx-mk > i { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 10deg, #2f8a8a 0 28%, #bfe1da 28% 40%, #8ea36d 40% 55%, #3f7fa0 55% 78%, #6fb5ad 78%); rotate: calc(var(--at, 0) * 484deg); transition: rotate 0.75s cubic-bezier(0.55, 0, 0.25, 1); }
+.home .cx-mk::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 14%, rgba(255, 255, 255, 0) 34%); box-shadow: inset 0 -1.5px 2px rgba(20, 40, 45, 0.3), inset 0 0 0 0.5px rgba(20, 40, 45, 0.15); }
+.home .cx a { display: flex; height: 38px; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 0 16px; color: var(--ink-3); font-size: 16.5px; letter-spacing: -0.01em; text-decoration: none; transition: color 0.35s ease; }
 .home .cx a:hover { color: var(--ink-2); }
 .home .cx a.on { color: var(--ink); }
-.home .cx-yr { color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; opacity: 0.8; transition: opacity 0.35s ease; }
+.home .cx-yr { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; opacity: 0.8; transition: opacity 0.35s ease; }
 .home .cx a.on .cx-yr { opacity: 1; }
+
+/* the stretch of track the marker has rolled over turns teal */
+.home .cx ol::after { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: calc(var(--at, 0) * var(--row) + var(--row) / 2); background: linear-gradient(to bottom, rgba(47, 138, 138, 0), rgba(47, 138, 138, 0.55)); transition: height 0.75s cubic-bezier(0.55, 0, 0.25, 1); }
+
+/* a one-line note opens under the case in view (grid rows 0fr → 1fr) */
+.home .cx-ln { display: grid; grid-template-rows: 0fr; padding-left: 16px; opacity: 0; transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.25s ease; }
+.home .cx-ln > p { overflow: hidden; min-height: 0; margin: 0; color: var(--ink-3); font-size: 14px; line-height: 1.4; }
+.home .cx li.open .cx-ln { grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.35s ease 0.12s; }
+.home .cx li.open .cx-ln > p { padding: 0 0 10px; margin-top: -6px; }
+
+/* bio words that point at the work */
+.home .who .tm { color: var(--ink); text-decoration: underline dotted; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: default; transition: text-decoration-color 0.2s, color 0.2s; }
+.home .who .tm:hover, .home .who .tm.on { color: #2f8a8a; text-decoration-color: #2f8a8a; }
+/* Each bio word takes the colour of its own marble petal: blue for fintech,
+   leaf for health tech, teal for AI. */
+.home .who .tm-hcp-funding:hover, .home .who .tm-hcp-funding.on { color: #3f7fa0; text-decoration-color: #3f7fa0; }
+.home .who .tm-therapize:hover, .home .who .tm-therapize.on { color: #6f8a52; text-decoration-color: #6f8a52; }
+.home .who .tm-gofundme:hover, .home .who .tm-gofundme.on { color: #2f8a8a; text-decoration-color: #2f8a8a; }
+
+/* contact foot: a quiet availability line over the links */
+.home .foot { display: grid; gap: 10px; }
+.home .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 7px 13px 7px 11px;
+  border-radius: 999px;
+  background: var(--surface-2, #f2f0eb);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+/* One calm pulse ring on a solid dot, nothing more. */
+.home .status i {
+  position: relative;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f8a8a;
+}
+.home .status i::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(47, 138, 138, 0.55);
+  animation: status-pulse 2.6s ease-out infinite;
+}
+@keyframes status-pulse {
+  0% { transform: scale(0.55); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: scale(1.15); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home .status i::after { animation: none; opacity: 0; }
+}
 
 /* contact links: the same soft-pill family as the section tabs */
 .home .chips { gap: 2px; margin-left: -12px; }
-.home .chips .chip { height: 36px; padding: 0 14px 0 12px; box-shadow: none; color: var(--ink-3); font-size: 15px; }
+.home .chips .chip { height: 36px; padding: 0 14px 0 12px; box-shadow: none; color: var(--ink-3); font-size: 15.5px; }
 .home .chips .chip:hover { background: var(--surface-2); color: var(--ink); box-shadow: none; }
 
 @media (max-width: 960px) {
   .home .cx { display: none; }
   .home .chips { margin-left: -12px; }
 }
-@media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk { transition: none; } }
-.home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+@media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk, .home .cx-mk > i, .home .cx ol::after, .home .cx-ln, .home .cx li.open .cx-ln { transition: none; } }
+.home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s, color 0.2s; }
+.home .who .sp:hover { color: #6aa7bf; text-decoration-color: #6aa7bf; }
 .home .who .sp:hover { text-decoration-color: currentColor; }
+
+/* Very wide windows: scale the whole shell up a step so type and layout
+   keep the presence they have on a laptop window, instead of shrinking
+   into the middle of a large monitor. Widths are divided back down so the
+   shell and column keep the same footprint, and the sticky sidebar
+   height is compensated so its foot still sits on screen. */
+@media (min-width: 1800px) {
+  .home .shell { zoom: 1.15; max-width: 1500px; }
+  .home .main { max-width: 1045px; }
+  .home .side { height: calc(100svh / 1.15); }
+}

@@ -4,12 +4,14 @@
   homepage shell and stack them on phones.
 */
 
-.hf { width: auto; padding: 0 0 120px; background: transparent; font-family: inherit; letter-spacing: normal; }
+.hf.hf { width: auto; padding: 0 0 120px; background: transparent; font-family: inherit; letter-spacing: normal; } /* doubled class: beats boards.css .hf canvas width on specificity, not load order */
 .hf h1 { text-wrap: balance; }
 /* text runs the full column; pretty wrapping avoids one-word last lines */
 .hf p, .hf li, .hf h2, .hf h3 { text-wrap: pretty; }
 .hf-board .hf-sec.hf-first { padding-top: 120px; }
 .hf .hf-hero { margin-top: 0; }
+/* desktop: the hero box breaks out of the text column a little so the reel has room */
+@media (min-width: 961px) { .hf .hf-hero { margin-inline: -24px; } }
 
 /* fixed canvas frames become fluid; Fit scales the 1440px screens inside */
 .hf .hf-film { width: auto; height: auto; margin: 40px 32px 0; }

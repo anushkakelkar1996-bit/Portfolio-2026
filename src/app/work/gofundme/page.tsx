@@ -5,6 +5,7 @@ import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
 import "../../home.css";
 import "./case.css";
+import "../case-type.css";
 import { Phone } from "@/components/gofundme/Phone";
 
 export const metadata: Metadata = {

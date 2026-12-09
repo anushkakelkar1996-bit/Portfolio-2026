@@ -174,7 +174,7 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-.nw-back {
+.nw-face.nw-back {
   transform: rotateY(180deg);
 }
 .nw-face-in {
@@ -989,4 +989,21 @@
     transition: opacity 180ms ease;
     filter: none !important;
   }
+}
+
+/* The story, set like a colophon page after the book. */
+.nw-story {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 96px 28px 120px;
+  font-family: var(--nw-serif), Georgia, serif;
+  color: var(--ink);
+}
+.nw-story h2 { font-size: 34px; font-weight: 500; margin: 0 0 24px; }
+.nw-story p { font-size: 20px; line-height: 1.55; margin: 0 0 20px; }
+.nw-story a {
+  font-family: var(--nw-sans), system-ui, sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  text-underline-offset: 4px;
 }

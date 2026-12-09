@@ -14,8 +14,15 @@ import { Bloom, type BloomTone } from "./Bloom";
 // The marbles keep their teal and the marker stays ink for every case, so the
 // page holds one palette. (Kept per case so a case can be tuned later.)
 const HUE: Record<Cover, number> = { hcp: 0, fund: 0, gfm: 0, tz: 0 };
-// The index marker takes the same colour, a shade deeper.
-const INK: Record<Cover, string> = { hcp: "#141311", fund: "#141311", gfm: "#141311", tz: "#141311" };
+
+// Words in the bio that point at the work: hovering one lights its cases in
+// the index below and sends the marker marble to the first of them.
+const TERMS: Record<string, string[]> = {
+  fintech: ["hcp-funding", "gofundme"],
+  "health tech": ["therapize"],
+  AI: ["hcp-funding"],
+};
+const TERM_RE = new RegExp(`\\b(${Object.keys(TERMS).join("|")})\\b`);
 export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -48,14 +55,28 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
     document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   };
   const [active, setActive] = useState<string | null>(null);
+  // Past the case studies (Projects, About) no case is in view, so the marker
+  // marble rolls off the end of the track and nothing stays highlighted.
+  const [past, setPast] = useState(false);
   useEffect(() => {
     const own = work.find((c) => c.href && path.startsWith(c.href));
     if (own) {
       setActive(own.id);
       return;
     }
+    const after = document.getElementById("projects");
+    let tick = 0;
+    const check = () => {
+      tick = 0;
+      if (after) setPast(after.getBoundingClientRect().top < innerHeight * 0.6);
+    };
+    const onScroll = () => {
+      if (!tick) tick = requestAnimationFrame(check);
+    };
     const cards = work.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
     if (!cards.length) return;
+    check();
+    addEventListener("scroll", onScroll, { passive: true });
     // The lead is in view on arrival, so it starts marked. After that the
     // mark stays on the last case passed, so it never blinks off between cards.
     setActive((a) => a ?? work[0].id);
@@ -87,6 +108,8 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
       c.addEventListener("pointerleave", leave);
     });
     return () => {
+      removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(tick);
       io.disconnect();
       cards.forEach((c) => {
         c.removeEventListener("pointerenter", enter);
@@ -94,7 +117,15 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
       });
     };
   }, [path]);
-  const now = work.find((c) => c.id === active);
+  // A bio word under the pointer previews its cases without changing the scroll mark.
+  const [peek, setPeek] = useState<string[] | null>(null);
+  const onCase = work.some((c) => c.href && path.startsWith(c.href));
+  const gone = past && !onCase;
+  const lead = peek ? peek[0] : gone ? null : active;
+  const now = work.find((c) => c.id === lead);
+  const at = now ? work.indexOf(now) : work.length;
+  const lit = (id: string) => (peek ? peek.includes(id) : now?.id === id);
+  const [lede, rest] = [site.bio.split(" I design")[0], "I design" + site.bio.split(" I design")[1]];
   const hue = !tone && now ? HUE[now.cover] : 0;
   const [linkedin, resume] = links;
 
@@ -107,41 +138,59 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </div>
           <p className="who">
             <b>{site.name}</b>
-            <span className="soft">{site.bio.split(" I design")[0]}</span>
+            <span className="soft">
+              {lede.split(TERM_RE).map((part, i) =>
+                TERMS[part] ? (
+                  <span key={i} className={`tm tm-${TERMS[part]}${peek === TERMS[part] ? " on" : ""}`} onPointerEnter={() => setPeek(TERMS[part])} onPointerLeave={() => setPeek(null)}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </span>
             <span className="soft soft2">
-              {("I design" + site.bio.split(" I design")[1]).split("side project")[0]}
+              {rest.split("side project")[0]}
               <Link className="sp" href={path === "/" ? "#projects" : "/#projects"} onClick={jump("projects")}>
                 side project
               </Link>
-              {site.bio.split("side project")[1]}
+              {rest.split("side project")[1]}
             </span>
           </p>
         </div>
 
-        <nav className="cx" aria-label="Case studies">
-          <p className="cx-h">Previously at</p>
-          <ol>
-            <i
-              className="cx-mk"
-              aria-hidden="true"
-              style={{
-                transform: `translateY(${Math.max(0, work.findIndex((c) => c.id === active)) * 100}%)`,
-                opacity: now ? 1 : 0,
-                background: now ? INK[now.cover] : undefined,
-              }}
-            />
+        <nav className={`cx${peek ? " peek" : ""}`} aria-label="Case studies">
+          <p className="cx-h">Selected work</p>
+          <ol style={{ "--at": at } as React.CSSProperties}>
+            {/* A tiny marble on the track: it rolls (turning by the distance
+                travelled) to the case in view. */}
+            <i className="cx-mk" aria-hidden="true" style={{ opacity: now ? 1 : 0 } as React.CSSProperties}>
+              <i />
+            </i>
             {work.map((c) => (
-              <li key={c.id}>
-                <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={c.id === active ? "on" : undefined} aria-current={c.id === active ? "true" : undefined}>
-                  <span>{c.company}</span>
-                  <span className="cx-yr">{c.year.replace(" – ", "–")}</span>
+              <li key={c.id} className={now?.id === c.id ? "open" : undefined}>
+                <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={lit(c.id) ? "on" : undefined} aria-current={!peek && now?.id === c.id ? "true" : undefined}>
+                  <span className="cx-co">{c.company}</span>
+                  <span className="cx-yr">{c.span}</span>
                 </Link>
+                {/* the one-liner opens under the case in view */}
+                <div className="cx-ln">
+                  <p>{c.line}</p>
+                </div>
               </li>
             ))}
           </ol>
         </nav>
+
+      {site.status && (
+        <p className="status">
+          <i aria-hidden="true" />
+          {site.status}
+        </p>
+      )}
       </div>
 
+      <div className="foot">
       <div className="chips">
         <button className="chip" type="button" onClick={copyEmail}>
           <svg className="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
@@ -164,6 +213,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
           </svg>
           {resume.label}
         </a>
+      </div>
       </div>
 
       <div className={`toast${toast ? " on" : ""}`} role="status" aria-live="polite">

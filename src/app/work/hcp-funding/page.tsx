@@ -8,6 +8,7 @@ import "../../home.css";
 import "../gofundme/case.css";
 import "./boards.css";
 import "./funding.css";
+import "../case-type.css";
 
 // Manrope is Housecall Pro's own UI font, used only inside the product screens.
 const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-manrope", display: "swap" });

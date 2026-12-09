@@ -37,7 +37,7 @@ export const jobs: Job[] = [
     years: "2021 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
-    logo: { bg: "#efe6d6", fg: "#7a5f3a" },
+    logo: { bg: "#e5eee7", fg: "#277a4b", img: "/logos/therapize.svg" },
     anchor: "therapize",
   },
   {
@@ -46,11 +46,11 @@ export const jobs: Job[] = [
     years: "2019 – 2021",
     short: "Learning tools reaching ~50K people",
     long: "Websites and learning tools for programs backed by partners like the Gates Foundation, reaching ~50K people.",
-    logo: { bg: "#f6e7b0", fg: "#9a7b1c" },
+    logo: { bg: "#f6e7b0", fg: "#9a7b1c", img: "/logos/dasra.png" },
   },
 ];
 
-export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig";
+export type Mock = "gfm" | "hcp" | "pay" | "mar" | "nw" | "goal" | "dig" | "wip";
 
 // Background tint behind each mockup.
 export const tints: Record<Mock, string> = {
@@ -61,6 +61,7 @@ export const tints: Record<Mock, string> = {
   nw: "#fbf7ee",
   goal: "linear-gradient(160deg,#fdf8e6,#f4e7bc)",
   dig: "#faf5e2",
+  wip: "linear-gradient(160deg,#f4f8f7,#e3efec)",
 };
 
 // One screen in a case study reel. Set `src` to an image or a short muted
@@ -79,6 +80,8 @@ export type WorkCard = {
   company: string; // matches a job in `jobs`, for the logo chip
   role: string;
   year: string;
+  span: string; // full date range for the sidebar index
+  line: string; // one short line under the company in the sidebar index
   headline: string;
   story: string;
   stats: { value: string; label: string }[]; // kept for the case pages; not shown on the cards
@@ -101,6 +104,8 @@ export const work: WorkCard[] = [
     company: "Housecall Pro",
     role: "Product designer",
     year: "2026",
+    span: "2025–2026",
+    line: "AI that explains business financing",
     headline: "Designing AI you can trust with business financing",
     story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 46%.",
     stats: [],
@@ -112,6 +117,8 @@ export const work: WorkCard[] = [
     company: "GoFundMe",
     role: "Product designer, contract",
     year: "2024",
+    span: "2024",
+    line: "Monthly giving at checkout",
     headline: "Making monthly giving make sense",
     story: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%.",
     stats: [
@@ -126,43 +133,51 @@ export const work: WorkCard[] = [
     company: "Therapize",
     role: "Co-founder, senior product designer",
     year: "2021 – 2023",
-    headline: "Helping therapists write session notes between clients",
-    story: "Designed the workspace and session notes for 100+ vetted practitioners on a mental healthcare platform I co-founded, as it grew to 65K+ users in 40 countries.",
+    span: "2021–2023",
+    line: "Co-founded a mental health marketplace, scaled to 65K+ users",
+    headline: "Scaling a mental health marketplace to 65K+ users in 40 countries",
+    story: "Co-founded Therapize and led product for a two-sided marketplace connecting clients with 100+ vetted practitioners. Built the practitioner workspace and session notes that ran the supply side, with a team of five.",
     stats: [
-      { value: "~65K", label: "people" },
-      { value: "40", label: "countries" },
+      { value: "12 min", label: "saved on every session note" },
+      { value: "78%", label: "of practitioners ran their full practice on Therapize" },
     ],
     href: "/work/therapize",
   },
 ];
 
+// The Projects row on the homepage: only things designed AND built in code.
+// Everything else (concepts, the Digest) lives on /play. Cards still being
+// built link to /play until they have a home of their own.
 export type ProjectCard = {
   mock: Mock;
   title: string;
   tags: string;
   description: string;
   href?: string;
+  building?: boolean;
 };
 
 export const projects: ProjectCard[] = [
   {
     mock: "nw",
     title: "No Word For It",
-    tags: "Side project · Audio",
-    description: "Fifty words with no English equivalent, each spoken in its own language by one voice.",
+    tags: "Design + code · Voice AI",
+    description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
     href: "/no-word-for-it",
   },
   {
-    mock: "goal",
-    title: "Goals app",
-    tags: "iOS concept",
-    description: "Goals you collect like sunsets in jars, not boxes you tick.",
+    mock: "wip",
+    title: "Emulsion",
+    tags: "Design + code · Coming soon",
+    description: "A darkroom for your camera roll. Develop photos through old film stocks and lenses, grain and all.",
+    building: true,
   },
   {
-    mock: "dig",
-    title: "The Digest",
-    tags: "Monthly · 11 issues",
-    description: "A guest-check of everything I loved each month.",
+    mock: "wip",
+    title: "Marginalia",
+    tags: "Design + code · Coming soon",
+    description: "Talk, scribble, publish. Voice notes and margin doodles turned into pages worth keeping.",
+    building: true,
   },
 ];
 

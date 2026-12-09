@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Courier_Prime, DM_Mono, Homemade_Apple, Inter, Newsreader } from "next/font/google";
 import { Booted } from "@/components/Booted";
+import { MarbleCursor } from "@/components/MarbleCursor";
 import { RevealObserver } from "@/components/RevealObserver";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <RevealObserver />
         <Booted />
+        <MarbleCursor />
       </body>
     </html>
   );

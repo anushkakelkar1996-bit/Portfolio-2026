@@ -188,4 +188,5 @@ export const reel: ReelFrame[] = [
   { src: "/about/reel-3.jpg", alt: "Shooting from the side of a festival stage", tint: "#a9d0dc", pos: "35% 35%" },
   { src: "/about/reel-4.jpg", alt: "An açaí bowl topped with an orchid, on a drive in Hawaii", tint: "#dcecef", pos: "50% 55%" },
   { src: "/about/reel-5.jpg", alt: "Taking a photo under a plumeria tree", tint: "#8ea36d", pos: "62% 55%" },
+  { src: "/about/reel-6.jpg", alt: "A can of ginger peach kombucha with dinner", tint: "#f2c9b0", pos: "30% 47%" },
 ];

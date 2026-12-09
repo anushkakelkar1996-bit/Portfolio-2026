@@ -829,7 +829,7 @@
 
 /* bio words that point at the work */
 .home .who .tm { color: var(--ink); text-decoration: underline dotted; text-decoration-color: var(--line); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: default; transition: text-decoration-color 0.2s, color 0.2s; }
-.home .who .tm:hover, .home .who .tm.on { text-decoration-color: #2f8a8a; }
+.home .who .tm:hover, .home .who .tm.on { color: #2f8a8a; text-decoration-color: #2f8a8a; }
 
 /* contact foot: a quiet availability line over the links */
 .home .foot { display: grid; gap: 10px; }
@@ -881,7 +881,8 @@
   .home .chips { margin-left: -12px; }
 }
 @media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk, .home .cx-mk > i, .home .cx ol::after, .home .cx-ln, .home .cx li.open .cx-ln { transition: none; } }
-.home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+.home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s, color 0.2s; }
+.home .who .sp:hover { color: #2f8a8a; text-decoration-color: #2f8a8a; }
 .home .who .sp:hover { text-decoration-color: currentColor; }
 
 /* Very wide windows: scale the whole shell up a step so type and layout

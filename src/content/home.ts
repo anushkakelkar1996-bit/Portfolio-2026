@@ -180,14 +180,12 @@ export const offClock = [
 // The photo reel in About. Eight frames read clockwise from the top.
 // [REPLACE: drop your photos in public/about/ and set src on each frame.
 // Until then each frame shows its tint.]
-export type ReelFrame = { src?: string; alt: string; tint: string };
+// pos: which part of the photo stays in the frame (CSS object-position).
+export type ReelFrame = { src?: string; alt: string; tint: string; pos?: string };
 export const reel: ReelFrame[] = [
-  { alt: "", tint: "linear-gradient(160deg, #a3b37f, #6f8a52)" },
-  { alt: "", tint: "linear-gradient(160deg, #bfe1da, #2f8a8a)" },
-  { alt: "", tint: "linear-gradient(160deg, #dcecef, #6aa7bf)" },
-  { alt: "", tint: "linear-gradient(160deg, #a9d0dc, #3f7fa0)" },
-  { alt: "", tint: "linear-gradient(160deg, #8ea36d, #bfe1da)" },
-  { alt: "", tint: "linear-gradient(160deg, #eef7f4, #6fb5ad)" },
-  { alt: "", tint: "linear-gradient(160deg, #a9d0dc, #a3b37f)" },
-  { alt: "", tint: "linear-gradient(160deg, #a3b37f, #3f7fa0)" },
+  { src: "/about/reel-1.jpg", alt: "Taking a photo on a film camera at the beach", tint: "#a3b37f", pos: "50% 22%" },
+  { src: "/about/reel-2.jpg", alt: "A green and white bowl I glazed at the pottery studio", tint: "#bfe1da", pos: "50% 55%" },
+  { src: "/about/reel-3.jpg", alt: "Shooting from the side of a festival stage", tint: "#a9d0dc", pos: "35% 35%" },
+  { src: "/about/reel-4.jpg", alt: "An açaí bowl topped with an orchid, on a drive in Hawaii", tint: "#dcecef", pos: "50% 55%" },
+  { src: "/about/reel-5.jpg", alt: "Taking a photo under a plumeria tree", tint: "#8ea36d", pos: "62% 55%" },
 ];

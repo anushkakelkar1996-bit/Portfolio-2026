@@ -113,10 +113,7 @@ export function GuestBook() {
           My favourite part of the internet has always been how small it makes this wild, vast world feel. Thank you for stopping by, leaving your
           stamp and spending your time with me, stranger.
         </p>
-        <p className="st-sign">
-          <MiniMarble index={1} turn={30} />
-          Anushka
-        </p>
+        <p className="st-sign">&mdash; Anushka</p>
       </div>
       <ul className="st-set">
         {WALL.map((m, i) => (

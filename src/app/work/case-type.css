@@ -90,3 +90,53 @@
   .cs .cs-hmw p, .cs .cs-q p, .cs .cs-crit p, .hf.hf .hf-hmw p, .hf.hf .hf-cvs p.hf-q, .cs .tx-hmw { font-size: 22px; }
   .cs .cs-lead, .hf.hf .hf-lead, .hf.hf .hf-prose p { font-size: 16px; }
 }
+
+/* ---------- phones: readable supporting text, room between blocks ----------
+   Body copy is 16px; everything that tells the story (captions, stat labels,
+   problem lines, notes) gets a floor too, so nothing reads as fine print.
+   Text inside product screens is left alone: those mimic the real UI. */
+@media (max-width: 600px) {
+  /* story text beside the body copy: 15px */
+  .cs.cs .cs-stats dt, .hf.hf .hf-stats span,
+  .cs.cs .cs-prob-t span, .hf.hf .hf-prob-t span,
+  .cs.cs .cs-hmw li, .hf.hf .hf-hmw li,
+  .cs.cs .cs-note span, .cs.cs .cs-ask, .cs.cs .cs-iter-n, .cs.cs .cs-count span, .cs.cs .cs-call .txt,
+  .hf.hf .hf-wq p, .hf.hf .hf-ft p, .hf.hf .hf-why p, .hf.hf .hf-st p, .hf.hf .hf-ctxt span, .hf.hf .hf-ac-h span,
+  .cs.cs .tx-tldr p, .cs.cs .tx-goals p, .cs.cs .tx-pat p, .cs.cs .tx-pat dd, .cs.cs .tx-dir-h p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  /* captions and notes under figures: 14px */
+  .cs.cs figcaption, .hf.hf figcaption, .cs.cs figcaption small,
+  .cs.cs .cs-cap, .hf.hf .hf-note, .hf.hf .fm-cap span,
+  .hf.hf .hf-it-l, .cs.cs .tzc-src {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .hf.hf .hf-stats i { font-size: 13.5px; }
+  .hf.hf .hf-lcard, .hf.hf .hf-lcard p, .hf.hf .hf-lnext li, .hf.hf .hf-mb, .hf.hf .hf-mb p { font-size: 14px; line-height: 1.5; }
+  /* the "Live prototype" and "Round 1" tags on figures */
+  .cs.cs .cs-tag, .hf.hf .hf-tag { font-size: 13px; }
+
+  /* stacked figures get room to breathe instead of touching */
+  .cs.cs :is(.cs-two, .cs-twin, .cs-three), .hf.hf :is(.hf-two, .hf-three) { gap: 20px; }
+  .cs.cs .cs-sec, .hf.hf .hf-sec { gap: 20px; }
+
+  /* Role / Timeline / Team / Responsibilities: one row each, label beside
+     value, instead of four squeezed columns. */
+  .cs.cs .cs-meta, .hf.hf .hf-meta { grid-template-columns: minmax(0, 1fr); }
+  .cs.cs .cs-meta > div:nth-child(n), .hf.hf .hf-meta > div:nth-child(n) {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 16px 20px;
+    box-shadow: none;
+  }
+  .cs.cs .cs-meta > div:nth-child(n) + div, .hf.hf .hf-meta > div:nth-child(n) + div { box-shadow: inset 0 1px 0 var(--line); }
+  .cs.cs .cs-meta dd, .hf.hf .hf-meta dd { margin: 0; }
+}
+/* the smallest phones: big stat numbers shrink a touch to fit their column */
+@media (max-width: 360px) {
+  .cs.cs .cs-stats dd { font-size: 30px; }
+}

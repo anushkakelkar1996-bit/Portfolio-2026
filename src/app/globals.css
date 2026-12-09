@@ -111,9 +111,15 @@ html {
   background: var(--color-surface);
   color: var(--color-fg);
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* No double-tap zoom: quick taps on marbles, stamps and cards stay taps.
+     Pinch to zoom still works. */
+  touch-action: manipulation;
 }
 
 body {
+  /* Nothing may push the page wider than the screen, or phones zoom out. */
+  overflow-x: clip;
   font-family: var(--font-sans);
   font-size: var(--text-ui);
   line-height: 1.5;
@@ -128,6 +134,19 @@ em {
   font-style: italic;
   font-weight: 400;
   letter-spacing: 0;
+}
+
+a, button, [role="button"], label, summary, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Phones zoom in when a field with text under 16px is tapped. */
+@media (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
 }
 
 ::selection {

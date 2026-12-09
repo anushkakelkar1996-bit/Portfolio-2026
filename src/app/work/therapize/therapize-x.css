@@ -50,6 +50,11 @@
 .tx-dir-h b { font-size: 17px; font-weight: 500; }
 .tx-dir-h p { grid-column: 2; margin: 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.5; }
 .tx-dir-h i { grid-row: 1; grid-column: 3; padding: 4px 10px; border-radius: 999px; background: var(--moss); color: #fff; font-size: 12px; font-style: normal; }
+/* Phones: the note runs under the badge too, so it never gets squeezed. */
+@media (max-width: 560px) {
+  .tx-dir-h { padding: 22px 20px 0; }
+  .tx-dir-h p { grid-column: 2 / -1; }
+}
 
 .tx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .tx-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }

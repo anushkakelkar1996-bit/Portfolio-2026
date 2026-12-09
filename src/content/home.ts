@@ -16,7 +16,7 @@ export const jobs: Job[] = [
   {
     company: "Housecall Pro",
     role: "Product designer",
-    years: "2025 – 2026",
+    years: "2025 – Present",
     short: "AI pricing and payments",
     long: "AI pricing and payments: drafting what a job costs, then getting it paid.",
     logo: { bg: "#fff", fg: "var(--sky-ink)", img: "/logos/housecall-pro.png" },
@@ -104,7 +104,7 @@ export const work: WorkCard[] = [
     company: "Housecall Pro",
     role: "Product designer",
     year: "2026",
-    span: "2025–2026",
+    span: "2025–Present",
     line: "AI that explains business financing",
     headline: "Designing AI you can trust with business financing",
     story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 46%.",

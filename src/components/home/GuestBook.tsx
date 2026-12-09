@@ -108,10 +108,16 @@ export function GuestBook() {
 
   return (
     <div className="st">
-      <p className="st-note">
-        My favourite part of the internet has always been how small it makes this wild, vast world feel. Thank you for stopping by, leaving your
-        stamp and spending your time with me, stranger.
-      </p>
+      <div className="st-copy">
+        <p className="st-note">
+          My favourite part of the internet has always been how small it makes this wild, vast world feel. Thank you for stopping by, leaving your
+          stamp and spending your time with me, stranger.
+        </p>
+        <p className="st-sign">
+          <MiniMarble index={1} turn={30} />
+          Anushka
+        </p>
+      </div>
       <ul className="st-set">
         {WALL.map((m, i) => (
           <li key={m.top} className={`st-item${m.kind === "waves" ? " wide" : ""}`} style={{ "--t": `${m.tilt}deg` } as React.CSSProperties}>

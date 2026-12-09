@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { site } from "@/lib/site";
 import { reel } from "@/content/home";
 
 // A photo reel disc for About, after the old stereo-viewer reels. It spins
@@ -87,10 +86,8 @@ export function PhotoReel() {
         <span className="preel-arrow down" />
 
         <div className="preel-label">
-          <span className="preel-k">Off the clock</span>
-          <span className="preel-name">{site.name}</span>
+          <span className="preel-name">Off the clock</span>
           <span className="preel-hole" />
-          <span className="preel-k">{N} frames</span>
         </div>
       </div>
     </div>

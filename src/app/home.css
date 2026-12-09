@@ -829,3 +829,14 @@
 @media (prefers-reduced-motion: reduce) { .home .hue .fl, .home .cx a, .home .cx-mk, .home .cx-mk > i, .home .cx ol::after, .home .cx-ln, .home .cx li.open .cx-ln { transition: none; } }
 .home .who .sp { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
 .home .who .sp:hover { text-decoration-color: currentColor; }
+
+/* Very wide windows: scale the whole shell up a step so type and layout
+   keep the presence they have on a laptop window, instead of shrinking
+   into the middle of a large monitor. Widths are divided back down so the
+   shell and column keep the same footprint, and the sticky sidebar
+   height is compensated so its foot still sits on screen. */
+@media (min-width: 1800px) {
+  .home .shell { zoom: 1.15; max-width: 1500px; }
+  .home .main { max-width: 1045px; }
+  .home .side { height: calc(100svh / 1.15); }
+}

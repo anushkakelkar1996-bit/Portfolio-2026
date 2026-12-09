@@ -37,7 +37,7 @@ export const jobs: Job[] = [
     years: "2021 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
-    logo: { bg: "#efe6d6", fg: "#7a5f3a" },
+    logo: { bg: "#e5eee7", fg: "#277a4b", img: "/logos/therapize.svg" },
     anchor: "therapize",
   },
   {
@@ -46,7 +46,7 @@ export const jobs: Job[] = [
     years: "2019 – 2021",
     short: "Learning tools reaching ~50K people",
     long: "Websites and learning tools for programs backed by partners like the Gates Foundation, reaching ~50K people.",
-    logo: { bg: "#f6e7b0", fg: "#9a7b1c" },
+    logo: { bg: "#f6e7b0", fg: "#9a7b1c", img: "/logos/dasra.png" },
   },
 ];
 

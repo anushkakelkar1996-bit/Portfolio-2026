@@ -12,9 +12,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Petal = [x: number, y: number, rotate: number, scale: number, color: string, opacity?: number];
 
-const PETAL = "M0 0 C8 -19 32 -18 42 0 C32 18 8 19 0 0Z";
+export const PETAL = "M0 0 C8 -19 32 -18 42 0 C32 18 8 19 0 0Z";
 
-const BLOOMS: { bg: string; petals: Petal[]; extra: React.ReactNode }[] = [
+export const BLOOMS: { bg: string; petals: Petal[]; extra: React.ReactNode }[] = [
   {
     bg: "#e5efeb",
     petals: [

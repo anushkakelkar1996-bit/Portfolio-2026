@@ -175,15 +175,35 @@
    Sizes are em; each layer's font-size is 1/64 of the card's width, so 1em is
    10px at the 640px the cover was designed at, and it scales with the card. */
 .home .media:has(.nwc) .stage { padding: 0; display: block; }
-.home .nwc { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: #1d2448; }
+.home .nwc { position: absolute; inset: 0; overflow: hidden; container-type: inline-size; color: #1d2448; background: #8d9ee6; }
+/* Colour: the book's own palette (periwinkle cover, sun, butter) as soft light
+   pools on an oversized layer that turns very slowly, so the cover glows and
+   shifts without anything looking busy. One composited rotate, no JS. */
+.home .nwc::before {
+  content: "";
+  position: absolute;
+  left: -40%;
+  top: -60%;
+  width: 180%;
+  height: 220%;
+  background:
+    radial-gradient(28% 22% at 30% 38%, #f0813a, transparent 70%),
+    radial-gradient(30% 24% at 72% 62%, #f7d36b, transparent 70%),
+    radial-gradient(26% 22% at 70% 34%, #c9a8ee, transparent 70%),
+    radial-gradient(30% 26% at 32% 66%, #5a6ad0, transparent 72%),
+    #8d9ee6;
+  filter: saturate(1.1);
+  animation: nwc-glow 40s linear infinite;
+}
+@keyframes nwc-glow { to { transform: rotate(360deg); } }
 .home .nwc p { margin: 0; }
 .home .nwc-rows { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 0.6em; font-size: 1.5625cqw; }
-.home .nwc-row { display: flex; width: max-content; gap: 0.72em; font-size: 5em; line-height: 1.2; white-space: nowrap; color: rgba(29, 36, 72, 0.16); animation: nwc-run 60s linear infinite; }
+.home .nwc-row { display: flex; width: max-content; gap: 0.72em; font-size: 5em; line-height: 1.2; white-space: nowrap; color: rgba(255, 255, 255, 0.34); animation: nwc-run 60s linear infinite; }
 .home .nwc-row.rev { animation-direction: reverse; }
-.home .nwc-row.lead { font-style: italic; color: #1d2448; }
+.home .nwc-row.lead { font-style: italic; color: #fff; text-shadow: 0 0.06em 0.5em rgba(29, 36, 72, 0.25); }
 @keyframes nwc-run { to { transform: translateX(-50%); } }
-.home .nwc-dim { position: absolute; inset: 0; background: #fbf7ee; opacity: 0; animation: nwc-dim 8s ease-in-out infinite; }
-@keyframes nwc-dim { 0%, 22% { opacity: 0; } 34%, 84% { opacity: 0.62; } 96%, 100% { opacity: 0; } }
+.home .nwc-dim { position: absolute; inset: 0; background: #2b3474; opacity: 0; animation: nwc-dim 8s ease-in-out infinite; }
+@keyframes nwc-dim { 0%, 22% { opacity: 0; } 34%, 84% { opacity: 0.32; } 96%, 100% { opacity: 0; } }
 .home .nwc-card { position: absolute; left: 50%; top: 50%; width: 30em; margin: -10.7em 0 0 -15em; box-sizing: border-box; padding: 2em 2.2em 2.2em; border-radius: 0.6em; background: #fff; font-size: 1.5625cqw; box-shadow: 0 0 0 1px rgba(29, 36, 72, 0.08), 0 1px 2px rgba(29, 36, 72, 0.08), 0 2.2em 4em -2.2em rgba(29, 36, 72, 0.5); opacity: 0; animation: nwc-card 8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
 @keyframes nwc-card { 0%, 24% { opacity: 0; transform: translateY(3.6em) scale(0.97); } 34%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-1.4em) scale(0.98); } }
 .home .nwc-pages { position: relative; height: 17.2em; }
@@ -191,7 +211,7 @@
 .home .nwc-page { position: absolute; inset: 0; opacity: 0; animation: nwc-cyc 48s steps(1, end) infinite; animation-delay: calc(var(--i) * 8s); }
 @keyframes nwc-cyc { 0% { opacity: 1; } 16.66% { opacity: 0; } }
 .home .nwc-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 1.1em; color: rgba(29, 36, 72, 0.66); }
-.home .nwc-pill { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.35em 0.9em 0.35em 0.8em; border-radius: 999px; background: #f3ecdd; color: #1d2448; }
+.home .nwc-pill { display: inline-flex; align-items: center; gap: 0.6em; padding: 0.35em 0.9em 0.35em 0.8em; border-radius: 999px; background: #fde6d4; color: #b4501a; }
 .home .nwc-wave { display: inline-flex; align-items: center; gap: 0.18em; height: 1.1em; }
 .home .nwc-wave i { width: 0.18em; height: 100%; border-radius: 1px; background: currentColor; animation: nwc-talk 0.9s ease-in-out infinite alternate; }
 .home .nwc-wave i:nth-child(2) { animation-delay: -0.3s; }
@@ -213,9 +233,50 @@
   .home .nwc-mean { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home .nwc-row, .home .nwc-wave i { animation: none; }
-  .home .nwc-dim { animation: none; opacity: 0.62; }
+  .home .nwc-row, .home .nwc-wave i, .home .nwc::before { animation: none; }
+  .home .nwc-dim { animation: none; opacity: 0.32; }
   .home .nwc-card { animation: none; opacity: 1; }
   .home .nwc-page { animation: none; }
   .home .nwc-page:first-child { opacity: 1; }
 }
+
+/* ---------- Therapize: web workspace with the phone in front ----------
+   Drawn at 540x380 and scaled by --k (set from the card width in JS). */
+.home .media.tzw .stage { padding: 0; display: block; }
+.home .tzw-scene { --k: 1; position: absolute; left: 50%; top: 0; width: 540px; height: 380px; margin-left: -270px; transform: scale(var(--k)); transform-origin: 50% 0; font-family: var(--font-inter), system-ui, sans-serif; color: #141311; text-align: left; }
+.tzw-win { position: absolute; left: 8px; top: 36px; width: 366px; height: 300px; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 50, 35, 0.08), 0 2px 4px rgba(20, 50, 35, 0.05), 0 24px 48px -28px rgba(20, 50, 35, 0.35); }
+.tzw-bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; background: #f3f6f4; border-bottom: 1px solid #e6ece8; }
+.tzw-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dfe5e1; }
+.tzw-bar span { margin: 0 auto; padding: 2px 12px; border-radius: 6px; background: #fff; font-size: 8.5px; color: #8f8b83; transform: translateX(-11px); }
+.tzw-body { display: flex; height: calc(100% - 26px); }
+.tzw-nav { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 38px; padding-top: 12px; background: #f8fbf9; border-right: 1px solid #edf1ee; }
+.tzw-nav .tz-mark { --tz: #2e6b4f; width: 13px; height: 13px; border-radius: 50% 50% 50% 4px; background: var(--tz); margin-bottom: 4px; }
+.tzw-nav i { width: 16px; height: 4px; border-radius: 2px; background: #dfe7e2; }
+.tzw-nav i.on { background: #2e6b4f; }
+.tzw-main { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; }
+.tzw-hd { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.tzw-hd b { font-size: 15px; font-weight: 500; letter-spacing: -0.02em; }
+.tzw-hd small { font-size: 9px; color: #8f8b83; }
+.tzw-th, .tzw-tr { display: grid; grid-template-columns: 36px minmax(0, 1fr) 60px; align-items: center; column-gap: 6px; }
+.tzw-th { padding: 0 6px 5px; border-bottom: 1px solid #e6ece8; font-size: 8px; color: #8f8b83; text-transform: none; }
+.tzw-tr { padding: 7px 6px; border-bottom: 1px solid #f0f3f1; border-radius: 6px; transition: background-color 0.5s ease; }
+.tzw-tr.live { background: #f8fbf9; }
+.tzw-tr.flash { background: #e2f0e8; transition-duration: 0.15s; }
+.tzw-t { font-size: 9.5px; color: #8f8b83; }
+.tzw-who { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.tzw-who b { font-size: 10.5px; font-weight: 500; }
+.tzw-who small { font-size: 8.5px; color: #8f8b83; }
+/* note status in the case's colour roles: amber due, blue in progress, green done */
+.tzw-st { justify-self: start; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; font-size: 8.5px; font-weight: 500; transition: background-color 0.3s, color 0.3s; }
+.tzw-st.done { background: #e2f0e8; color: #2e6b4f; }
+.tzw-st.due { background: #f8ecd2; color: #8a5a12; }
+.tzw-st.writing { background: #e3eef6; color: #2f5f8a; }
+.tzw-st.next { background: #f1f1ee; color: #8f8b83; }
+.tzw-st i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; animation: tzw-dot 1s ease-in-out infinite alternate; }
+@keyframes tzw-dot { from { opacity: 0.3; } }
+.tzw-carry { margin-top: auto; display: flex; flex-direction: column; gap: 1px; padding: 7px 9px; border-radius: 8px; background: #e2f0e8; color: #1f3d2f; font-size: 9.5px; }
+.tzw-carry small { font-size: 8px; color: #2e6b4f; }
+/* the phone, in front and to the right, cropped by the card's bottom edge */
+.tzw-ph { position: absolute; left: 356px; top: 64px; width: 165px; height: 341px; }
+.tzw-ph > .gp { transform: scale(0.55); transform-origin: top left; box-shadow: 0 1px 0 1px #2a2a2a inset, 0 30px 50px -20px rgba(20, 50, 35, 0.45); }
+@media (prefers-reduced-motion: reduce) { .tzw-st i { animation: none; } }

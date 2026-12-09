@@ -53,9 +53,8 @@
 .play .pg-print .media { border-radius: 11px; pointer-events: none; }
 .play .pg-print:hover { transform: rotate(calc(var(--tilt) * 0.3)) translateY(-3px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 2px 4px rgba(20, 19, 17, 0.04), 0 22px 40px -24px rgba(20, 19, 17, 0.28); }
 .play .pg-piece.held .pg-print { cursor: grabbing; transform: rotate(calc(var(--tilt) * 0.3)) scale(1.04); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 4px 8px rgba(20, 19, 17, 0.05), 0 34px 54px -28px rgba(20, 19, 17, 0.32); transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.play .pg-cap { margin: 12px auto 0; max-width: 92%; text-align: center; color: var(--ink-3); font-size: 13.5px; line-height: 1.45; text-wrap: balance; transform: rotate(calc(var(--tilt) * 0.4)); pointer-events: none; }
+.play .pg-cap { margin: 14px auto 0; max-width: 90%; text-align: center; color: var(--ink-3); font-size: 13px; line-height: 1.45; text-wrap: balance; transform: rotate(calc(var(--tilt) * 0.4)); pointer-events: none; }
 
-.play .pg-hint { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; color: var(--ink-3); font-size: 12.5px; white-space: nowrap; opacity: 0.8; }
 
 /* small prints: the receipt keeps its proportions at canvas size */
 .play .pg-print .rcpt { width: 74%; padding: 10px 10px 12px; font-size: 8.5px; line-height: 1.35; }
@@ -100,8 +99,7 @@
   .play .pg-pieces { display: grid; gap: 44px; }
   .play .pg-piece { position: static; width: auto; translate: none; }
   .play .pg-print { cursor: pointer; touch-action: auto; }
-  .play .pg-hint { display: none; }
-  .pg-sheet-wrap { padding: 0; align-items: flex-end; }
+    .pg-sheet-wrap { padding: 0; align-items: flex-end; }
   .pg-sheet { height: auto; max-height: 92dvh; border-radius: 24px 24px 0 0; padding: 18px 22px max(28px, env(safe-area-inset-bottom)); animation-name: pg-up; }
   @keyframes pg-up { from { transform: translateY(40px); opacity: 0; } }
 }
@@ -109,3 +107,6 @@
 @media (prefers-reduced-motion: reduce) {
   .play .pg-print, .pg-sheet, .pg-sheet-wrap { transition: none; animation: none; }
 }
+
+/* each piece is named above its caption */
+.play .pg-cap b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }

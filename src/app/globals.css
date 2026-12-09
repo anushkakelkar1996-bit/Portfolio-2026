@@ -184,39 +184,23 @@ html.mc-on :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range
 .mc[data-show="1"] { opacity: 1; }
 html.marble-held .mc { opacity: 0; transition-duration: 0.1s; }
 .mc-b {
-  --s: 0.32;
   position: absolute;
-  left: -22px;
-  top: -22px;
-  width: 44px;
-  height: 44px;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
   border-radius: 50%;
-  scale: var(--s);
-  transition: scale 0.35s cubic-bezier(0.3, 1.35, 0.5, 1);
+  background: rgba(47, 138, 138, 0.9);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  scale: 0.28;
+  transition: scale 0.3s cubic-bezier(0.3, 1.3, 0.5, 1), background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.mc[data-mode="link"] .mc-b { --s: 0.5; }
-.mc[data-mode="off"] .mc-b { --s: 0; transition-duration: 0.15s; }
-.mc[data-press="1"] .mc-b { scale: calc(var(--s) * 0.82); transition-duration: 0.12s; }
-/* the painting: the marble palette swirled, turned by JS as it rolls */
-.mc-p {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 62% 66%, rgba(142, 163, 109, 0.85) 0 16%, transparent 40%),
-    conic-gradient(from 30deg, #2f8a8a, #6fb5ad 22%, #bfe1da 34%, #3f7fa0 52%, #6aa7bf 66%, #2f8a8a 84%, #8ea36d 92%, #2f8a8a);
-  filter: blur(2.5px);
-  transition: opacity 0.3s ease;
-}
-/* the glass: rim, depth and a shine that never turns */
-.mc-g {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(ellipse 30% 18% at 36% 27%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 100%);
-  box-shadow: inset 0 -6px 10px -4px rgba(20, 50, 55, 0.35), inset 0 4px 8px -3px rgba(255, 255, 255, 0.8), 0 0 0 2.5px rgba(255, 255, 255, 0.95), 0 3px 8px -2px rgba(20, 40, 45, 0.3);
-  transition: box-shadow 0.3s ease;
-}
+/* over links the dot just grows a touch */
+.mc[data-mode="link"] .mc-b { scale: 0.42; }
+.mc[data-mode="off"] .mc-b { scale: 0; transition-duration: 0.15s; }
+.mc[data-press="1"] .mc-b { scale: 0.22; }
+.mc[data-mode="link"][data-press="1"] .mc-b { scale: 0.34; }
 /* Motion ---------------------------------------------------------------- */
 
 /* 1. Intro: lines rise in one after another on load. --i sets the order.

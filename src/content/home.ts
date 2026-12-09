@@ -8,7 +8,7 @@ export type Job = {
   short: string; // one line for the sidebar hover card
   long: string; // the fuller line in About
   // img: the company's real mark. Without one, the first letter shows.
-  logo: { bg: string; fg: string; img?: string };
+  logo: { bg: string; fg: string; img?: string; size?: string; white?: boolean };
   anchor?: string; // id of the work card this job links to
 };
 
@@ -19,7 +19,7 @@ export const jobs: Job[] = [
     years: "2025 – Present",
     short: "AI pricing and payments",
     long: "AI pricing and payments: drafting what a job costs, then getting it paid.",
-    logo: { bg: "#fff", fg: "var(--sky-ink)", img: "/logos/housecall-pro.png" },
+    logo: { bg: "#1f63d6", fg: "#fff", img: "/logos/housecall-pro.png", size: "56%", white: true },
     anchor: "housecall",
   },
   {
@@ -28,7 +28,7 @@ export const jobs: Job[] = [
     years: "2024",
     short: "Consumer fundraising and giving",
     long: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%, shipped to 8M+ users.",
-    logo: { bg: "#02a95c", fg: "#fff", img: "/work/gofundme/sun.png" },
+    logo: { bg: "#02a95c", fg: "#fff", img: "/work/gofundme/sun.png", size: "64%" },
     anchor: "gofundme",
   },
   {
@@ -37,7 +37,7 @@ export const jobs: Job[] = [
     years: "2021 – 2023",
     short: "Mental health marketplace, ~65K people",
     long: "A mental health marketplace for South Asians, used by ~65K people in 40 countries.",
-    logo: { bg: "#e5eee7", fg: "#277a4b", img: "/logos/therapize.svg" },
+    logo: { bg: "#277a4b", fg: "#fff", img: "/logos/therapize.svg", size: "100%" },
     anchor: "therapize",
   },
   {
@@ -46,7 +46,7 @@ export const jobs: Job[] = [
     years: "2019 – 2021",
     short: "Learning tools reaching ~50K people",
     long: "Websites and learning tools for programs backed by partners like the Gates Foundation, reaching ~50K people.",
-    logo: { bg: "#f6e7b0", fg: "#9a7b1c", img: "/logos/dasra.png" },
+    logo: { bg: "#e4632b", fg: "#fff" },
   },
 ];
 
@@ -134,9 +134,9 @@ export const work: WorkCard[] = [
     role: "Co-founder, senior product designer",
     year: "2021 – 2023",
     span: "2021–2023",
-    line: "Co-founded a mental health marketplace, scaled to 65K+ users",
-    headline: "Scaling a mental health marketplace to 65K+ users in 40 countries",
-    story: "Co-founded Therapize and led product for a two-sided marketplace connecting clients with 100+ vetted practitioners. Built the practitioner workspace and session notes that ran the supply side, with a team of five.",
+    line: "Practice workspace for therapists",
+    headline: "One workspace for running a therapy practice",
+    story: "Replaced four tools with one practice workspace, and 78% of practitioners moved their whole practice onto it.",
     stats: [
       { value: "12 min", label: "saved on every session note" },
       { value: "78%", label: "of practitioners ran their full practice on Therapize" },
@@ -187,21 +187,27 @@ export const education = {
   year: "2025",
 };
 
-export const offClock = [
-  { title: "Painting and pottery", note: "Gouache, and a lot of wobbly bowls" },
-  { title: "The Digest", note: "A monthly list of everything I loved" },
+// How I work, in About under the photo reel.
+// [DRAFT: check each line reads like you before shipping.]
+export const howIWork = [
+  { title: "Start with the people", note: "I talk to the people who'll use it before I open Figma, and keep talking to them after." },
+  { title: "Prototype in real code", note: "I build working prototypes with Claude Code and Cursor, so we test the real thing, edge cases included." },
+  { title: "Show it early", note: "PMs, engineers and customers see rough versions early, so the build has fewer surprises." },
+  { title: "Decide what success means", note: "Every launch gets the one number it should move, agreed before we ship." },
 ];
 
 // The photo reel in About. Eight frames read clockwise from the top.
 // [REPLACE: drop your photos in public/about/ and set src on each frame.
 // Until then each frame shows its tint.]
 // pos: which part of the photo stays in the frame (CSS object-position).
-export type ReelFrame = { src?: string; alt: string; tint: string; pos?: string };
+// note: the back of the photo, shown when it's opened and flipped.
+// [DRAFT notes: rewrite them in your own words.]
+export type ReelFrame = { src?: string; alt: string; tint: string; pos?: string; note: string; ratio?: string };
 export const reel: ReelFrame[] = [
-  { src: "/about/reel-1.jpg", alt: "Taking a photo on a film camera at the beach", tint: "#a3b37f", pos: "50% 22%" },
-  { src: "/about/reel-2.jpg", alt: "A green and white bowl I glazed at the pottery studio", tint: "#bfe1da", pos: "50% 55%" },
-  { src: "/about/reel-3.jpg", alt: "Shooting from the side of a festival stage", tint: "#a9d0dc", pos: "35% 35%" },
-  { src: "/about/reel-4.jpg", alt: "An açaí bowl topped with an orchid, on a drive in Hawaii", tint: "#dcecef", pos: "50% 55%" },
-  { src: "/about/reel-5.jpg", alt: "Taking a photo under a plumeria tree", tint: "#8ea36d", pos: "62% 55%" },
-  { src: "/about/reel-6.jpg", alt: "A can of ginger peach kombucha with dinner", tint: "#f2c9b0", pos: "30% 47%" },
+  { src: "/about/reel-1-top.jpg", alt: "Taking a photo on a film camera at the beach", tint: "#a3b37f", pos: "50% 40%", ratio: "640 / 560", note: "Film makes me slow down. Thirty-six frames, and I only find out what I got a week later." },
+  { src: "/about/reel-2.jpg", alt: "A green and white bowl I glazed at the pottery studio", tint: "#bfe1da", pos: "50% 55%", note: "My favourite bowl so far. Still a little wobbly, which is how I know I made it." },
+  { src: "/about/reel-3.jpg", alt: "Shooting from the side of a festival stage", tint: "#a9d0dc", pos: "35% 35%", note: "Side of stage, camera up. I love being close to people who are very good at their thing." },
+  { src: "/about/reel-4.jpg", alt: "An açaí bowl topped with an orchid, on a drive in Hawaii", tint: "#dcecef", pos: "50% 55%", note: "An orchid on an açaí bowl, somewhere on a drive in Hawaii. Peak vacation me." },
+  { src: "/about/reel-5.jpg", alt: "Taking a photo under a plumeria tree", tint: "#8ea36d", pos: "62% 55%", note: "Plumeria everywhere. I took far too many photos of this one tree." },
+  { src: "/about/reel-6.jpg", alt: "A can of ginger peach kombucha with dinner", tint: "#f2c9b0", pos: "30% 47%", note: "Ginger peach. The kombucha habit is real, and it is not slowing down." },
 ];

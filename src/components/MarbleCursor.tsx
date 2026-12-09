@@ -2,16 +2,14 @@
 
 import { useEffect, useRef } from "react";
 
-// The cursor: a small glass marble, the fourth of the set. It sits exactly
-// under the pointer (no easing, no trail) and rolls as it moves: the painting
-// inside turns by the distance travelled, the shine stays put.
+// The cursor: a small, quiet teal dot that sits exactly under the pointer
+// (no easing, no trail). Over links and buttons it grows a touch.
 //   dot   - over the page
-//   link  - over links and buttons it grows a little
+//   link  - over links and buttons
 //   off   - over text fields and iframes, where the native cursor returns
 // Mouse and trackpad only; touch and reduced motion keep the CSS cursor.
 
 type Mode = "dot" | "link" | "off";
-const RADIUS: Record<Mode, number> = { dot: 7, link: 11, off: 7 };
 const INTERACTIVE = 'a, button, [role="button"], summary, label[for], select, .marble, .preel';
 const TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"], iframe';
 
@@ -22,13 +20,11 @@ export function MarbleCursor() {
     const mq = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const el = ref.current;
     if (!mq.matches || !el) return;
-    const paint = el.querySelector<HTMLElement>(".mc-p")!;
     const root = document.documentElement;
     let x = 0;
     let y = 0;
     let lx: number | null = null;
     let ly = 0;
-    let roll = 0;
     let mode: Mode = "dot";
     let scrollTick = 0;
 
@@ -63,10 +59,6 @@ export function MarbleCursor() {
         show(true);
       }
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      const dx = x - lx;
-      const dy = y - ly;
-      roll += ((dx + dy * 0.5) / RADIUS[mode]) * (180 / Math.PI);
-      paint.style.rotate = `${roll.toFixed(1)}deg`;
       lx = x;
       ly = y;
     };
@@ -114,10 +106,7 @@ export function MarbleCursor() {
 
   return (
     <div ref={ref} className="mc" data-mode="dot" aria-hidden="true">
-      <div className="mc-b">
-        <div className="mc-p" />
-        <div className="mc-g" />
-      </div>
+      <div className="mc-b" />
     </div>
   );
 }

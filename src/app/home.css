@@ -219,8 +219,8 @@
   .home .bloom:hover .aura { transform: scale(1.14); filter: saturate(1.45); transition-duration: 0.8s; }
 }
 .home .bloom.lit .aura { transform: scale(1.14); filter: saturate(2) brightness(0.96); transition-duration: 0.8s; }
-.home .bloom.lit .marble:nth-child(2) { transform: translateX(8px); }
-.home .bloom.lit .marble:nth-child(3) { transform: translateX(16px); }
+.home .bloom.lit .marble:nth-child(2) { --fan: 8px; }
+.home .bloom.lit .marble:nth-child(3) { --fan: 16px; }
 /* Phones: the marbles sit near the top edge, so bring the colour down into
    view, and end the fade sooner so it still stops above the name. */
 /* Phones: the marbles sit at the very top, so there is no room above them.
@@ -253,8 +253,26 @@
   overflow: hidden;
   background: #efe6d6;
   box-shadow: 0 0 0 3px var(--paper), inset 0 0 0 1px rgba(20, 19, 17, 0.06);
-  transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform: translate(var(--fan, 0px), 0) translate(var(--bx), var(--by));
+  transition: --fan 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  animation: marble-float 6s ease-in-out infinite;
 }
+/* At rest the marbles float, each on its own slow loop, as if on water. */
+@property --fan { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --bx { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --by { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes marble-float {
+  0%, 100% { --bx: 0px; --by: 0px; }
+  25% { --bx: 1.5px; --by: -3px; }
+  50% { --bx: 0px; --by: -4.5px; }
+  75% { --bx: -1.5px; --by: -2px; }
+}
+.home .marble:nth-child(2) { animation-duration: 7.4s; animation-delay: -2.6s; }
+.home .marble:nth-child(3) { animation-duration: 6.6s; animation-delay: -4.8s; }
+/* hover, a throw or a tap lets them settle into the fan */
+.home .bloom.loose .marble, .home .bloom.lit .marble { animation-play-state: paused; }
+@media (hover: hover) { .home .bloom:hover .marble { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .home .marble { animation: none; } }
 .home .marble + .marble { margin-left: -12px; }
 /* the flower sits in its own clipped circle; the mask keeps Safari from
    showing square corners or a soft edge while it turns */
@@ -262,8 +280,8 @@
 .home .marble .mclip { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: 50%; background: inherit; -webkit-mask-image: radial-gradient(circle, #000 70.5%, transparent 71%); mask-image: radial-gradient(circle, #000 70.5%, transparent 71%); transform: translateZ(0); }
 /* fan out on real hover only, so a tap on a phone doesn't leave them stuck apart */
 @media (hover: hover) {
-  .home .bloom:hover .marble:nth-child(2) { transform: translateX(8px); }
-  .home .bloom:hover .marble:nth-child(3) { transform: translateX(16px); }
+  .home .bloom:hover .marble:nth-child(2) { --fan: 8px; }
+  .home .bloom:hover .marble:nth-child(3) { --fan: 16px; }
   .home .bloom:hover .fl { animation-duration: 18s; }
 }
 .home .marble:nth-child(1) { z-index: 3; }
@@ -294,8 +312,8 @@
 /* Flick: marbles are grabbable. While any is loose the set stays fanned, so
    home spots don't shift under a marble in flight. */
 .home .marble { touch-action: none; user-select: none; -webkit-user-select: none; }
-.home .bloom.loose .marble:nth-child(2) { transform: translateX(8px); }
-.home .bloom.loose .marble:nth-child(3) { transform: translateX(16px); }
+.home .bloom.loose .marble:nth-child(2) { --fan: 8px; }
+.home .bloom.loose .marble:nth-child(3) { --fan: 16px; }
 
 /* ---------- main column ---------- */
 .home .main { min-width: 0; padding-top: 40px; outline: none; }
@@ -383,6 +401,10 @@
 .home .slogo { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
 /* Real marks sit inside the chip with a little room around them; a hairline keeps white chips from melting into the page. */
 .home .xp .logo, .home .slogo { box-shadow: inset 0 0 0 1px rgba(20, 19, 17, 0.06); }
+/* logos keep their own colours, softened evenly so none shouts */
+.home .xp .logo, .home .slogo { overflow: hidden; filter: saturate(0.6) brightness(1.04); }
+.home .xp .logo img.white, .home .slogo img.white { filter: brightness(0) invert(1); }
+.home .xp .logo { font-family: var(--font-inter), system-ui, sans-serif; font-style: normal; font-size: 21px; font-weight: 500; }
 .home .slogo img, .home .xp .logo img { width: 70%; height: 70%; object-fit: contain; display: block; }
 .home .lead h3 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
 .home .lead .story { margin: 10px 0 0; color: var(--ink-2); max-width: 40ch; }
@@ -484,8 +506,9 @@
 
 /* projects: built work as a loose fan of prints */
 .home .lab { margin-top: 120px; }
-.home .labhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px; }
-.home .labhead .sec-title { margin-bottom: 10px; }
+.home .labhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; margin-bottom: 40px; }
+.home .labhead .labsub { grid-column: 1 / -1; margin-top: 12px; }
+.home .labhead .sec-title { margin: 0; }
 .home .labsub { margin: 0; color: var(--ink-3); }
 .home .labmore { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); font-size: 15px; text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
 .home .labmore svg { width: 15px; height: 15px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
@@ -515,7 +538,7 @@
 .home .ext svg { width: 16px; height: 16px; }
 
 /* about */
-.home .about { margin-top: 120px; padding-bottom: 120px; }
+.home .about { margin-top: 120px; padding-bottom: 72px; }
 .home .aboutg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .home .alabel { color: var(--ink-3); font-size: 14px; margin: 0 0 6px; }
 .home .xp { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -619,7 +642,7 @@
   .home .cases, .home .aboutg { grid-template-columns: minmax(0, 1fr); }
   .home .fan { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home .fcard, .home .fan .fcard:not(:hover) { margin: 0; transform: none !important; }
-  .home .labhead { align-items: flex-start; flex-direction: column; }
+  .home .labhead { align-items: center; }
   .home .cbody { padding: 18px 20px 22px; }
   .home .card .media { aspect-ratio: 1 / 1; }
   /* Phone: story on top of the tint, the window below it, still bleeding off the right and bottom. */
@@ -804,7 +827,7 @@
 .home .cx-h { margin: 0 0 10px; color: var(--ink-3); font-size: 14px; letter-spacing: 0; }
 /* a hairline track on the left; one marker slides along it to the case in view */
 .home .cx ol { position: relative; margin: 0; padding: 0; list-style: none; }
-.home .cx ol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.home .cx ol::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--line); }
 /* the marker is a 9px marble sitting on the hairline. The outer piece slides,
    the painted inner piece turns 484deg per row (38px of travel / 4.5px
    radius), and the shine on the outer piece stays put, so it reads as rolling. */
@@ -842,39 +865,13 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
-  gap: 8px;
   margin: 0;
-  padding: 7px 13px 7px 11px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: var(--surface-2, #f2f0eb);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink-2);
   font-size: 14px;
-}
-/* One calm pulse ring on a solid dot, nothing more. */
-.home .status i {
-  position: relative;
-  flex: 0 0 auto;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2f8a8a;
-}
-.home .status i::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(47, 138, 138, 0.55);
-  animation: status-pulse 2.6s ease-out infinite;
-}
-@keyframes status-pulse {
-  0% { transform: scale(0.55); opacity: 0; }
-  35% { opacity: 0.9; }
-  100% { transform: scale(1.15); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home .status i::after { animation: none; opacity: 0; }
 }
 
 /* contact links: the same soft-pill family as the section tabs */
@@ -901,3 +898,119 @@
   .home .main { max-width: 1045px; }
   .home .side { height: calc(100svh / 1.15); }
 }
+
+/* ---------- About: second groups, How I work ---------- */
+.home .alabel.asub { margin-top: 40px; }
+.home .aboutg > div:last-child .preel { margin-top: 4px; }
+/* How I work: white cards in the same family as the Play fan */
+.home .howsec { margin-top: 96px; }
+.home .how { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 6px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.home .how li { display: flex; flex-direction: column; gap: 6px; min-height: 220px; padding: 22px 22px 24px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04), 0 18px 36px -24px rgba(20, 19, 17, 0.22); transform: rotate(var(--r, 0deg)); transition: transform 0.5s var(--spring), box-shadow 0.4s ease; }
+.home .how li:nth-child(1) { --r: -1.5deg; }
+.home .how li:nth-child(2) { --r: 1deg; }
+.home .how li:nth-child(3) { --r: -0.8deg; }
+.home .how li:nth-child(4) { --r: 1.4deg; }
+@media (hover: hover) {
+  .home .how li:hover { transform: rotate(0deg) translateY(-8px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 2px 4px rgba(20, 19, 17, 0.05), 0 30px 50px -28px rgba(20, 19, 17, 0.3); }
+}
+.home .how-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: auto; }
+.home .how-n { color: var(--ink-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+.home .how .mm { width: 30px; height: 30px; }
+@media (hover: hover) { .home .how li:hover .mm-art { --spin: 120deg; } }
+.home .how b { margin-top: 40px; font-weight: 500; font-size: 17px; letter-spacing: -0.01em; }
+.home .how span:last-child { color: var(--ink-3); font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 1100px) { .home .how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .home .how { grid-template-columns: minmax(0, 1fr); } .home .how li { min-height: 0; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .home .how li { transition: none; } }
+
+/* the reel's hint: frames are clickable */
+.home .preel-hint { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 6px 0 0; color: var(--ink-3); font-size: 13.5px; }
+.home .preel-hint svg { width: 13px; height: 13px; }
+@media (hover: hover) { .home .preel-frame:not(.up):hover { transform: scale(1.06); } }
+
+/* ---------- stamps from visitors ---------- */
+.home .gbook { margin-top: 24px; padding: 88px 0 88px; }
+.home .pm { display: block; width: 124px; height: auto; overflow: visible; mix-blend-mode: multiply; }
+.home .pm.wide { width: 202px; }
+.home .pm text { font-family: var(--font-inter), system-ui, sans-serif; font-weight: 500; text-transform: uppercase; }
+.home .st { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.home .st-note { margin: 0; color: var(--ink-2); font-size: 22px; line-height: 1.45; letter-spacing: -0.015em; text-wrap: pretty; }
+.home .st-set { --spring: cubic-bezier(0.3, 1.45, 0.5, 1); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 2px; }
+.home .st-item { position: relative; display: grid; justify-items: center; transition: opacity 0.3s ease; }
+.home .st-item .pm, .home .st-slot { opacity: 0.8; transform: rotate(var(--t)); transition: transform 0.5s var(--spring), opacity 0.3s ease, filter 0.3s ease; }
+.home .st-item:nth-child(even) { translate: 0 14px; }
+.home .st-cap { position: absolute; left: 50%; bottom: -8px; translate: -50% 4px; white-space: nowrap; color: var(--ink-3); font-size: 12.5px; opacity: 0; transition: opacity 0.25s ease, translate 0.35s var(--spring); pointer-events: none; }
+@media (hover: hover) {
+  .home .st-set:has(.st-item:hover) .st-item:not(:hover) { opacity: 0.45; }
+  .home .st-item:hover .pm { opacity: 1; transform: rotate(0deg) scale(1.08); }
+  .home .st-item:hover .st-cap { opacity: 1; translate: -50% 0; }
+}
+/* the empty slot: a dashed ring with a marble for ink */
+.home .st-slot { display: grid; place-items: center; width: 124px; height: 124px; padding: 0; border: 1.5px dashed rgba(47, 127, 124, 0.35); border-radius: 50%; background: none; cursor: pointer; opacity: 1; }
+.home .st-ink { width: 40px; height: 40px; transition: transform 0.5s var(--spring); }
+@media (hover: hover) {
+  .home .st-you:not(.done) .st-slot:hover { transform: rotate(0deg) scale(1.04); border-color: rgba(47, 127, 124, 0.6); }
+  .home .st-you:not(.done) .st-slot:hover .st-ink { transform: scale(1.15) rotate(40deg); }
+}
+.home .st-you:not(.done) .st-cap { opacity: 1; translate: -50% 0; }
+.home .st-slot:active .st-ink { transform: scale(0.88); }
+.home .st-slot:focus-visible { outline: 2px solid rgba(47, 127, 124, 0.5); outline-offset: 4px; }
+.home .st-you.done .st-slot { border-color: transparent; cursor: default; }
+.home .st-you.done .pm { animation: st-press 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes st-press { 0% { opacity: 0; transform: rotate(-4deg) scale(1.4); } 45% { opacity: 1; } 100% { opacity: 0.9; transform: rotate(-4deg) scale(1); } }
+.home .st-you.done .st-cap { opacity: 1; translate: -50% 0; transition-delay: 0.3s; }
+@media (max-width: 900px) { .home .st { grid-template-columns: minmax(0, 1fr); gap: 32px; } .home .st-note { font-size: 19px; } }
+@media (max-width: 560px) { .home .pm, .home .st-slot { width: 104px; height: auto; } .home .st-slot { height: 104px; } .home .pm.wide { width: 170px; } }
+@media (prefers-reduced-motion: reduce) { .home .st-item .pm, .home .st-slot, .home .st-ink { transition: none; } .home .st-you.done .pm { animation: none; } }
+
+/* small still marble (brand mark) */
+.home .mm { position: relative; display: inline-block; width: 28px; height: 28px; border-radius: 50%; overflow: hidden; isolation: isolate; box-shadow: inset 0 0 0 1px rgba(20, 19, 17, 0.06); flex: none; }
+.home .mm-art { position: absolute; inset: -12%; width: 124%; height: 124%; rotate: calc(var(--turn, 0deg) + var(--spin, 0deg)); transition: rotate 0.9s cubic-bezier(0.3, 1.2, 0.5, 1); }
+.home .mm::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 50%; box-shadow: inset 0 -4px 7px -3px rgba(90, 40, 40, 0.25), inset 0 3px 5px -2px rgba(255, 255, 255, 0.75); }
+.home .mm::after { content: ""; position: absolute; z-index: 3; left: 18%; top: 14%; width: 34%; height: 18%; border-radius: 50%; background: rgba(255, 255, 255, 0.85); filter: blur(0.8px); transform: rotate(-32deg); }
+
+/* ---------- footer: quiet, on the page itself ---------- */
+.home .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 32px; padding: 22px 0 0; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
+.home .totop { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; margin-right: -12px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.home .totop svg { width: 14px; height: 14px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.home .totop:hover { background: var(--surface-2); color: var(--ink); }
+.home .totop:hover svg { transform: translateY(-2px); }
+
+/* reel frames are buttons now: they open the photo */
+.home .preel-frame { border: 0; padding: 0; margin: 0; font: inherit; cursor: pointer; }
+.home .preel-frame:focus-visible { outline: 2px solid #2f8a8a; outline-offset: 3px; }
+
+/* ---------- opened photo: a print that turns over ---------- */
+html.pv-open { overflow: hidden; }
+.pv { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(246, 244, 239, 0.72); backdrop-filter: blur(14px) saturate(1.1); -webkit-backdrop-filter: blur(14px) saturate(1.1); animation: pv-in 0.3s ease both; }
+@keyframes pv-in { from { opacity: 0; } }
+.pv-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; perspective: 1600px; animation: pv-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes pv-rise { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+.pv-card { position: relative; width: min(420px, 82vw); aspect-ratio: 4 / 5; padding: 0; border: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.pv-card.flip { transform: rotateY(180deg); }
+.pv-card:focus-visible { outline: none; }
+.pv-card:focus-visible .pv-face { box-shadow: 0 0 0 2px #2f8a8a, 0 30px 60px -30px rgba(40, 30, 20, 0.4); }
+.pv-face { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 2px 4px rgba(40, 30, 20, 0.06), 0 30px 60px -30px rgba(40, 30, 20, 0.4); }
+/* the front: the photo in a thin white print border */
+.pv-front { border: 10px solid #fffdf9; }
+.pv-front img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+/* a lifted corner, the only hint it turns over */
+.pv-corner { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; background: linear-gradient(135deg, transparent 50%, #f3eee4 50%); box-shadow: -2px -2px 4px rgba(40, 30, 20, 0.12); border-top-left-radius: 4px; transition: width 0.3s, height 0.3s; }
+.pv-card:hover .pv-corner { width: 38px; height: 38px; }
+/* the back: cream paper with the note */
+.pv-back { display: flex; flex-direction: column; justify-content: space-between; padding: 32px 30px; background: radial-gradient(circle at 30% 20%, #fffdf9, #f6f1e7 70%); color: #141311; text-align: left; transform: rotateY(180deg); }
+.pv-num { color: #8f8b83; font-size: 13px; font-variant-numeric: tabular-nums; }
+.pv-note { font-size: 21px; line-height: 1.45; letter-spacing: -0.012em; text-wrap: pretty; }
+.pv-bar { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 8px 20px -12px rgba(40, 30, 20, 0.25); }
+.pv-bar button { height: 32px; min-width: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #4b4842; font: inherit; font-size: 14px; cursor: pointer; }
+.pv-bar button:hover { background: #f1efe9; color: #141311; }
+@media (prefers-reduced-motion: reduce) {
+  .pv, .pv-wrap { animation: none; }
+  .pv-card { transition: none; }
+}
+
+/* decorative glows (the marble aura) must never make phones scroll sideways */
+.home { overflow-x: clip; }
+
+/* letter logos (no image) use the site type, like the rest of the page */
+.home .xp .logo { font-family: var(--font-inter), system-ui, sans-serif; font-style: normal; font-size: 21px; font-weight: 500; }

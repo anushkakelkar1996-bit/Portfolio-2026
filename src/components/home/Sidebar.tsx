@@ -149,13 +149,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
                 ),
               )}
             </span>
-            <span className="soft soft2">
-              {rest.split("side project")[0]}
-              <Link className="sp" href={path === "/" ? "#projects" : "/#projects"} onClick={jump("projects")}>
-                side project
-              </Link>
-              {rest.split("side project")[1]}
-            </span>
+            <span className="soft soft2">{rest}</span>
           </p>
         </div>
 
@@ -171,12 +165,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
               <li key={c.id} className={now?.id === c.id ? "open" : undefined}>
                 <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={lit(c.id) ? "on" : undefined} aria-current={!peek && now?.id === c.id ? "true" : undefined}>
                   <span className="cx-co">{c.company}</span>
-                  <span className="cx-yr">{c.span}</span>
                 </Link>
-                {/* the one-liner opens under the case in view */}
-                <div className="cx-ln">
-                  <p>{c.line}</p>
-                </div>
               </li>
             ))}
           </ol>
@@ -187,7 +176,6 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
       <div className="foot">
       {site.status && (
         <p className="status">
-          <i aria-hidden="true" />
           {site.status}
         </p>
       )}

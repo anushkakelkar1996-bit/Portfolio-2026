@@ -123,14 +123,14 @@ export function Canvas() {
                 >
                   <Media mock={p.mock} ratio="4 / 3" />
                 </button>
-                <p className="pg-cap">{p.caption}</p>
+                <p className="pg-cap">
+                  <b>{p.title}</b>
+                  {p.caption}
+                </p>
               </li>
             );
           })}
         </ul>
-        <p className="pg-hint" aria-hidden="true">
-          Drag things around. Click one to read about it.
-        </p>
       </div>
       {open && <Sheet piece={open} onClose={() => setOpen(null)} />}
     </>

@@ -1,0 +1,40 @@
+/*
+  Site fit for the Therapize booking case, matching the Housecall Pro case
+  (hcp-funding/funding.css + work/case-type.css). The canvas boards are
+  1440px wide on white; on the site they run the column on the page paper.
+*/
+.tzb-page .hf.hf {
+  width: 100%;
+  padding: 0 0 120px;
+  background: transparent;
+  font-family: inherit;
+  letter-spacing: normal;
+  --display: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+.tzb-page .tzb-Main2 .hf.hf,
+.tzb-page .tzb-Main3 .hf.hf { padding-bottom: 0; }
+.tzb-page .tzb-Main3 .hf.hf { padding-bottom: 120px; }
+
+/* one type scale, the HCP one, everywhere outside the product screens */
+.tzb-page .hf.hf h1 { font-family: var(--display); font-variation-settings: "opsz" 32; font-weight: 500; font-size: 56px; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.tzb-page .hf.hf h2 { font-family: var(--display); font-variation-settings: "opsz" 32; font-weight: 500; font-size: 40px; line-height: 1.08; letter-spacing: -0.038em; margin: 0; text-wrap: wrap; }
+.tzb-page .hf.hf .sec > h3,
+.tzb-page .hf.hf .sub h3 { font-family: var(--display); font-variation-settings: "opsz" 32; font-weight: 500; font-size: 28px; line-height: 1.18; letter-spacing: -0.028em; color: var(--ink); }
+.tzb-page .hf.hf .lab { display: block; color: var(--acc); font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+.tzb-page .hf.hf .lead,
+.tzb-page .hf.hf .sub .mut,
+.tzb-page .hf.hf .hx-two p { color: #3e3c38; font-size: 17px; line-height: 1.6; letter-spacing: -0.006em; max-width: none; }
+.tzb-page .hf.hf figcaption,
+.tzb-page .hf.hf .cap,
+.tzb-page .hf.hf .jcap { color: var(--ink2); font-size: 14px; line-height: 1.5; }
+
+/* fixed canvas frames become fluid; Fit scales the 1200px screens inside */
+.tzb-page .hf .shot { zoom: 1; width: 100%; }
+.tzb-page .hf .fig { padding: 56px 28px 28px; }
+.tzb-page .hf .hx-frame > div { zoom: 1 !important; }
+
+@media (max-width: 960px) {
+  .tzb-page .hf.hf h1 { font-size: 44px; }
+  .tzb-page .hf.hf h2 { font-size: 34px; }
+  .tzb-page .hf.hf .sec > h3, .tzb-page .hf.hf .sub h3 { font-size: 25px; }
+}

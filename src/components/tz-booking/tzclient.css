@@ -1,0 +1,11 @@
+/* Scoped from TzClient.dc.html by dc2tsx.py */
+.tzb-TzClient{margin:0}
+.tzb-TzClient .tc button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.tzb-TzClient .tc-k{color:#5f6b65;font-size:12px}
+.tzb-TzClient .tc .tc-chip{padding:9px 16px;min-width:56px;text-align:center;border-radius:999px;font-size:13px;font-weight:500}
+@keyframes tzIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tzFade{from{opacity:0}to{opacity:1}}
+.tzb-TzClient .tc .tz-dlg{animation:tzIn .32s cubic-bezier(.2,.8,.2,1)}
+.tzb-TzClient .tc .tz-ov{animation:tzFade .25s ease-out}
+.tzb-TzClient .tc .cur{position:absolute;z-index:50;width:24px;height:24px;pointer-events:none;transition:left .75s cubic-bezier(.45,0,.2,1),top .75s cubic-bezier(.45,0,.2,1),transform .12s ease}
+.tzb-TzClient .tc .cur i{position:absolute;left:-9px;top:-9px;width:20px;height:20px;border-radius:50%;background:rgba(46,107,79,.25)}

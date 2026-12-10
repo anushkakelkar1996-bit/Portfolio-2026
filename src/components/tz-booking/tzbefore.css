@@ -1,0 +1,5 @@
+/* Scoped from TzBefore.dc.html by dc2tsx.py */
+.tzb-TzBefore{margin:0}
+.tzb-TzBefore .tb button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;padding:0}
+.tzb-TzBefore .tb-k{color:#5f6b65;font-size:12px}
+.tzb-TzBefore .tb-row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px #e4e9e6}

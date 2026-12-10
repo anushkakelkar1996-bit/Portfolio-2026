@@ -11,7 +11,8 @@
 .hf-board .hf-sec.hf-first { padding-top: 120px; }
 .hf .hf-hero { margin-top: 0; }
 /* desktop: the hero box breaks out of the text column a little so the reel has room */
-@media (min-width: 961px) { .hf .hf-hero { margin-inline: -24px; } }
+/* the hero sits on the column like every other block: no bleed */
+.hf.hf .hf-hero { margin-inline: 0; }
 
 /* fixed canvas frames become fluid; Fit scales the 1440px screens inside */
 .hf .hf-film { width: auto; height: auto; margin: 40px 32px 0; }

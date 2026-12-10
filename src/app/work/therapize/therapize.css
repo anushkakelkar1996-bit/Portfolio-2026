@@ -6,7 +6,8 @@
    a sage tint (#A1C3AF) for highlights and the slab wordmark. No textures. */
 .tzc { --moss: #277a4b; --tz: #277a4b; --tz-bg: #e5eee7; --mint-bg: #f2f0eb; --stone: #e8e5de; --sage: #a1c3af; }
 .tzc .cs-hero { position: relative; overflow: hidden; isolation: isolate; padding-bottom: 32px; border-radius: 28px; background-color: #edf4ef; background-image: radial-gradient(55% 45% at 22% 18%, #dcebe1 0%, transparent 70%), radial-gradient(60% 50% at 50% 100%, #d2e5d8 0%, transparent 70%); }
-@media (min-width: 961px) { .tzc .cs-hero { margin-inline: -24px; } }
+/* the hero sits on the column like every other block: no bleed */
+.tzc .cs-hero { margin-inline: 0; }
 .tzc h1 { color: #0f2419; }
 .tzc .cs-hero-top p { color: #555a54; }
 .tz-wm { font-family: var(--font-slab), Rockwell, Georgia, serif; font-weight: 300; letter-spacing: -0.01em; color: #141311; }

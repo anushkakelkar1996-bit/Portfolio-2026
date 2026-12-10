@@ -926,7 +926,7 @@
 .home .aboutg > div:last-child .preel { margin-top: 4px; }
 /* How I work: white cards in the same family as the Play fan */
 .home .howsec { margin-top: 96px; }
-.home .how { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 6px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.home .how { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .home .how li { display: flex; flex-direction: column; gap: 6px; min-height: 220px; padding: 22px 22px 24px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 1px 2px rgba(20, 19, 17, 0.04), 0 18px 36px -24px rgba(20, 19, 17, 0.22); transform: rotate(var(--r, 0deg)); transition: transform 0.5s var(--spring), box-shadow 0.4s ease; }
 .home .how li:nth-child(1) { --r: -1.5deg; }
 .home .how li:nth-child(2) { --r: 1deg; }

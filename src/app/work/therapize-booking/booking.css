@@ -268,3 +268,36 @@
 .tzb-page .tzb-ph .ot { min-width: 0; }
 .tzb-page .tzb-ph .pft { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
 .tzb-page .tzb-ph .pft > .pk { flex-basis: 100%; text-align: left; }
+
+/* ===== Responsive fixes ===== */
+.tzb-page .pair:has(.tzb-ph), .tzb-page .ex:has(.tzb-ph), .tzb-page .vers:has(.tzb-ph) { flex-wrap: wrap; row-gap: 32px !important; }
+.tzb-page .nvc.big { max-width: 100%; box-sizing: border-box; }
+.tzb-page .nvc, .tzb-page .vcard { max-width: 100%; box-sizing: border-box; }
+.tzb-page .jyn { overflow: hidden; }
+@media (max-width: 1180px) {
+  .tzb-page .jyn .tzb-nr { display: none; }
+  .tzb-page .nvc.big { width: 100% !important; }
+}
+@media (max-width: 960px) {
+  .tzb-page .hf .navb, .tzb-page .hf .hmw, .tzb-page .hf .jy { grid-template-columns: minmax(0, 1fr) !important; }
+  .tzb-page .hf .rstats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .tzb-page .hf .three { grid-template-columns: minmax(0, 1fr) !important; }
+  .tzb-page .jtabs { flex-direction: row; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .tzb-page .hf .navb, .tzb-page .hf .jy, .tzb-page .hf .hmw, .tzb-page .vid, .tzb-page .nvid, .tzb-page .fig, .tzb-page .tzb-note { padding: 20px !important; }
+  .tzb-page .pair:has(.tzb-ph), .tzb-page .ex:has(.tzb-ph), .tzb-page .vers:has(.tzb-ph) { padding: 24px 12px !important; }
+  .tzb-page .hx-meta { grid-template-columns: minmax(0, 1fr) !important; }
+  .tzb-page .hx-meta > div { border-left: 0 !important; border-top: 1px solid var(--line, #e9e7e2); padding-left: 0 !important; }
+  .tzb-page .hx-meta > div:first-child { border-top: 0; }
+  .tzb-page .jyn > span:not(.on):not(.jsp) { display: none; }
+  .tzb-page .tzb-bb-url { font-size: 10.5px; }
+  .tzb-page .tzb-note p { font-size: 18px; }
+  .tzb-page .tzb-zoom .vcard, .tzb-page .tzb-zoom > .nvc { zoom: 1.15; }
+}
+@media (max-width: 600px) {
+  .tzb-page .navb .win .tzb-nr, .tzb-page .navb .win > div[style*="border-bottom"] > span:not(:first-of-type) { display: none; }
+  .tzb-page .nvc.big { overflow-x: auto; }
+}
+@media (max-width: 1180px) { .tzb-page .jyn > span:nth-last-of-type(2):not(.on) { display: none; } }
+@media (max-width: 600px) { .tzb-page .tzb-zoom .vcard, .tzb-page .tzb-zoom > .nvc { zoom: 1 !important; width: 100% !important; margin-left: 0 !important; max-height: none; -webkit-mask-image: none; mask-image: none; } .tzb-page .tzb-zoom .vin { padding-left: 0; } }

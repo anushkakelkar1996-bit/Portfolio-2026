@@ -146,3 +146,83 @@ export function SayDecide() {
     </div>
   );
 }
+
+// ---------- Challenge: three stills in the Housecall Pro UI ----------
+const OFFERS = [
+  { p: "Stripe offer", by: "Stripe Capital", k: "Withhold rate", v: "12% of daily sales" },
+  { p: "Pipe offer", by: "Pipe", k: "Discount fee", v: "10%" },
+  { p: "Fundbox offer", by: "Fundbox", k: "Weekly fee rate", v: "From 0.5%" },
+];
+export function PricingStack() {
+  return (
+    <div className="hx-stack" aria-hidden="true">
+      {OFFERS.map((o, i) => (
+        <div key={o.p} className="hx-card hx-offer" style={{ ["--i" as string]: i }}>
+          <div className="hx-oh">
+            <b>{o.p}</b>
+            <span>Powered by {o.by}</span>
+          </div>
+          <div className="hx-kv">
+            <span>{o.k}</span>
+            <b>{o.v}</b>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+const TOPICS = [
+  { t: "What it costs, how payback works", n: 38 },
+  { t: "Which of the three to pick", n: 25 },
+  { t: "Why no offer, or why this amount", n: 17 },
+];
+export function TicketInbox() {
+  return (
+    <div className="hx-card hx-inbox" aria-hidden="true">
+      <div className="hx-ch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#464e5a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 13l3-8h12l3 8v6H3zM3 13h5l1 2h6l1-2h5" />
+        </svg>
+        <b>Financing tickets</b>
+        <span className="hx-pill">By topic</span>
+      </div>
+      {TOPICS.map((r) => (
+        <div key={r.t} className="hx-row">
+          <span>{r.t}</span>
+          <b>{r.n}%</b>
+          <i>
+            <em style={{ width: `${r.n * 2}%` }} />
+          </i>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function OfferFunnel() {
+  return (
+    <div className="hx-card hx-dash" aria-hidden="true">
+      <div className="hx-ch">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#464e5a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </svg>
+        <b>Offer page visits</b>
+      </div>
+      <div className="hx-tiles">
+        <div>
+          <b>11%</b>
+          <span>of eligible Pros opened an offer page</span>
+        </div>
+        <div>
+          <b>18%</b>
+          <span>of those opened a second offer</span>
+        </div>
+      </div>
+      <div className="hx-bar" role="presentation">
+        <em style={{ width: "11%" }} />
+        <em className="hx-b2" style={{ width: "2%" }} />
+      </div>
+    </div>
+  );
+}

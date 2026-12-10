@@ -377,3 +377,10 @@
   .tzb-page .pair:has(.tzb-ph) > div, .tzb-page .ex:has(.tzb-ph) > div { width: 280px; }
 }
 @media (min-width: 961px) { .tzb-page .hf .vers:has(.tzb-ph) { padding: 56px 36px 40px !important; flex-wrap: nowrap; } }
+
+/* context in prototype tags: "Live prototype | Client app · care plan home" */
+.tzb-page .tag .tzb-ctx { font-style: normal; color: var(--ink2, #5e5b55); padding-left: 9px; margin-left: 1px; box-shadow: inset 1px 0 0 #e3e1dc; }
+.tzb-page .fig .tag { position: absolute; left: 40px; top: 16px; }
+/* page top spacing matches the HCP case */
+.tzb-page.main.cs { padding-top: 0 !important; }
+.tzb-page .tag .tzb-ctx { font-family: var(--font-inter, Inter), system-ui, sans-serif; font-size: 12.5px; }

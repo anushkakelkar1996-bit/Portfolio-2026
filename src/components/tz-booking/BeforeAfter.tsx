@@ -26,7 +26,7 @@ export function BeforeAfter() {
         </div>
       </div>
       <figure className="fig tzb-ba-fig">
-        <span className="tag">Live prototype</span>
+        <span className="tag"><span className="dot"></span>Live prototype<em className="tzb-ctx">{v === "before" ? "Client app · home before" : "Client app · home after"}</em></span>
         <div className="shot tzb-brw"><BrowserBar url={v === "after" ? "therapize.com/care-plan" : "therapize.com/therapists/meera-rao"} />
           <Fit w={1200} h={780}>{v === "before" ? <TzBefore autoplay={false} showCap={false} /> : <TzClient autoplay={false} showCap={false} />}</Fit>
         </div>

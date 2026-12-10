@@ -29,9 +29,9 @@ import "../case-type.css";
 const slab = Roboto_Slab({ subsets: ["latin"], weight: ["300"], variable: "--font-slab", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Therapize: Clinical documentation and continuity of care for therapists",
+  title: "Therapize: One workspace for running a therapy practice",
   description:
-    "A practitioner workspace for Therapize, a mental healthcare platform I co-founded: post-session documentation, treatment-plan continuity and client communication, plus next-release clinical tooling.",
+    "How I brought therapists' notes, treatment plans and client messages from four tools into one workspace on Therapize, the mental healthcare platform I co-founded. 78% of practitioners moved their whole practice onto it.",
 };
 
 // Therapize case study, screen-led: every stage of the work is shown as full
@@ -227,8 +227,8 @@ export default function TherapizeCase() {
                 </span>
                 Therapize · Practitioner workspace
               </span>
-              <h1>Clinical documentation &amp; continuity of care for therapists</h1>
-              <p>A practitioner workspace for Therapize, the mental healthcare platform I co-founded. Therapists document sessions, carry treatment plans forward and communicate with clients from one place.</p>
+              <h1>One workspace for running a therapy practice</h1>
+              <p>Therapists booked clients on Therapize, the mental healthcare platform I co-founded, then ran the rest of their practice across four other tools. I designed one workspace for session notes, treatment plans and client messages, and 78% of practitioners moved their whole practice onto it.</p>
             </div>
             <div className="tzc-film">
               <HeroFilm />

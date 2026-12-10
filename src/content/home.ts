@@ -137,7 +137,7 @@ export const work: WorkCard[] = [
     span: "2021–2023",
     line: "Practice workspace for therapists",
     headline: "One workspace for running a therapy practice",
-    story: "Replaced four tools with one practice workspace, and 78% of practitioners moved their whole practice onto it.",
+    story: "Brought notes, plans and client messages out of four tools into one place, and 78% of practitioners moved their whole practice onto it.",
     stats: [
       { value: "12 min", label: "saved on every session note" },
       { value: "78%", label: "of practitioners ran their full practice on Therapize" },

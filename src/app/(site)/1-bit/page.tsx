@@ -5,6 +5,7 @@ import "./onebit.css";
 export const metadata: Metadata = {
   title: "1-Bit",
   description: "Turn any photo into the kind of picture a 1984 Mac could draw.",
+  openGraph: { title: "1-Bit", description: "Turn any photo into the kind of picture a 1984 Mac could draw." },
 };
 
 export default function OneBitPage() {

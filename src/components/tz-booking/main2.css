@@ -634,7 +634,7 @@
 .tzb-Main2 .jsp{flex:1}
 .tzb-Main2 .jb{flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 28px}
 .tzb-Main2 .jh{font-size:19px;font-weight:600;letter-spacing:-.015em}
-.tzb-Main2 .jk{color:#6c7570;font-size:12px}
+.tzb-Main2 .jk{color:var(--ink2);font-size:14px;line-height:1.5}
 .tzb-Main2 .jp{margin:0;color:#3f5249;font-size:13.5px;line-height:1.55}
 .tzb-Main2 .jempty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px;border-radius:12px;box-shadow:inset 0 0 0 1.2px #e3e8e4;text-align:center}
 .tzb-Main2 .jbtn{height:32px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;background:#d6ebdd;box-shadow:inset 0 0 0 1.2px #a9d3b9;color:#1f3b30;font-size:12.5px;font-weight:600;white-space:nowrap;align-self:center}

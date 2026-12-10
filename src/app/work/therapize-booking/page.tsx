@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Poppins } from "next/font/google";
 import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
 import { Main } from "@/components/tz-booking/Main";
@@ -8,6 +9,9 @@ import { Main3 } from "@/components/tz-booking/Main3";
 import "../../home.css";
 import "../gofundme/case.css";
 import "./booking.css";
+
+// Phone screens use Poppins, the geometric sans of the mobile booking pattern.
+const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-poppins" });
 
 export const metadata: Metadata = {
   title: "Therapize: turning one-time bookings into recurring purchases",
@@ -33,7 +37,7 @@ export default function TherapizeBookingCase() {
     <div className="home">
       <div className="shell">
         <Sidebar />
-        <main id="content" tabIndex={-1} className="main cs tzb-page">
+        <main id="content" tabIndex={-1} className={`main cs tzb-page ${poppins.variable}`}>
           <SectionTabs
             tabs={TABS}
             lead={

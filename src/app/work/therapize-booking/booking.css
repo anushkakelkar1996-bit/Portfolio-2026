@@ -199,3 +199,72 @@
 .tzb-page .navb .win > div[style*="border-bottom"] > span:first-of-type { position: relative; height: 100%; display: inline-flex; align-items: center; }
 .tzb-page .navb .win > div[style*="border-bottom"] > span:first-of-type::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
 .tzb-page .tzb-nr-n em, .tzb-page .tzb-nr-n b { font-family: Inter, system-ui, sans-serif; }
+
+/* ===== One phone size everywhere (280 x 580) ===== */
+.tzb-page .tzb-ph {
+  position: relative !important; box-sizing: border-box; flex: none; width: 280px !important; max-width: 280px; height: 580px !important; min-height: 0 !important;
+  margin: 0 auto !important; padding: 52px 16px 76px !important; display: flex !important; flex-direction: column; gap: 10px;
+  border-radius: 42px !important; background: #fff !important; overflow: hidden !important; zoom: 1 !important;
+  box-shadow: 0 0 0 8px #f3f2ef, 0 0 0 9px #dcdad5, 0 30px 60px -30px rgba(20,19,17,.4) !important;
+  font-size: 12.5px;
+}
+.tzb-page .tzb-ph::before {
+  content: "9:41" !important; display: flex !important; position: absolute; top: 16px; left: 30px; right: 24px; width: auto; height: 20px; align-items: center; border-radius: 0;
+  font: 600 13px/1 Inter, system-ui, sans-serif; color: #141311; letter-spacing: -.01em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='62' height='12' viewBox='0 0 62 12'%3E%3Cg fill='%23141311'%3E%3Crect x='0' y='7' width='3' height='5' rx='1'/%3E%3Crect x='5' y='5' width='3' height='7' rx='1'/%3E%3Crect x='10' y='2.5' width='3' height='9.5' rx='1'/%3E%3Crect x='15' y='0' width='3' height='12' rx='1'/%3E%3Cpath d='M30 3.2a9 9 0 0 1 11 0l-1.3 1.5a7 7 0 0 0-8.4 0zM32.3 6a5.4 5.4 0 0 1 6.4 0l-1.3 1.5a3.4 3.4 0 0 0-3.8 0zM35.5 8.6l1.6 1.9-1.6 1.5-1.6-1.5z'/%3E%3Crect x='44.5' y='1' width='15' height='10' rx='3' fill='none' stroke='%23141311' stroke-opacity='.4'/%3E%3Crect x='46' y='2.5' width='11' height='7' rx='1.6'/%3E%3Crect x='60.3' y='4' width='1.4' height='4' rx='.7' fill-opacity='.4'/%3E%3C/g%3E%3C/svg%3E") right center / 58px 11px no-repeat !important;
+}
+.tzb-page .tzb-ph::after {
+  content: "therapize.com" !important; display: flex !important; position: absolute; left: 14px; right: 14px; bottom: 22px; top: auto; height: 38px; align-items: center; justify-content: center;
+  border-radius: 13px; background: #f1f0ed !important; box-shadow: 0 1px 2px rgba(20,19,17,.06); font: 500 12.5px/1 Inter, system-ui, sans-serif; color: #3e3c38;
+}
+/* inner content of each phone fills the screen, no nested boxes */
+.tzb-page .tzb-ph > .pb, .tzb-page .tzb-ph > .fxb { padding: 0 !important; min-height: 0 !important; height: auto; flex: 1; gap: 10px; }
+.tzb-page .tzb-ph.ex-win { padding: 46px 0 76px !important; }
+.tzb-page .tzb-ph .sx-top2 { gap: 0; padding: 10px 16px; }
+.tzb-page .tzb-ph .sx-top2 span:not(.sx-logo2) { display: none; }
+.tzb-page .tzb-ph .sx-top2::after { content: ""; margin-left: auto; width: 16px; height: 11px; background: linear-gradient(#3e3c38 0 0) top / 100% 1.5px no-repeat, linear-gradient(#3e3c38 0 0) center / 100% 1.5px no-repeat, linear-gradient(#3e3c38 0 0) bottom / 100% 1.5px no-repeat; }
+.tzb-page .tzb-ph .ex-card { flex-wrap: wrap; }
+.tzb-page .tzb-ph .ff { margin-top: auto; }
+.tzb-page .tzb-ph .alt, .tzb-page .tzb-ph .alt2 { flex-direction: column; align-items: stretch; }
+.tzb-page .tzb-ph .alt span, .tzb-page .tzb-ph .alt2 span { white-space: nowrap; }
+.tzb-page .tzb-ph .v3row { min-height: 0 !important; display: grid; }
+.tzb-page .tzb-ph .v3row > div { position: static !important; grid-area: 1 / 1; }
+.tzb-page .tzb-ph .sg span { font-size: 12px; }
+.tzb-page .tzb-ph .opt .dtag { display: none; }
+/* phone rows: pairs, A/B test and versions sit as phones side by side */
+.tzb-page .pair:has(.tzb-ph), .tzb-page .ex:has(.tzb-ph) { display: flex !important; justify-content: center; align-items: flex-start; gap: 56px !important; padding: 40px !important; }
+.tzb-page .pair:has(.tzb-ph) > div, .tzb-page .ex:has(.tzb-ph) > div { flex: none; width: 296px; display: flex; flex-direction: column; align-items: center; gap: 18px !important; }
+.tzb-page .pair:has(.tzb-ph) .cap { text-align: center; max-width: 280px; }
+.tzb-page .vers:has(.tzb-ph) { display: flex !important; justify-content: center; gap: 24px !important; padding: 40px 24px !important; }
+.tzb-page .vers .tzb-ph.vcard3 { margin: 0 !important; }
+/* neutral tags above phones (no green "after" pill) */
+.tzb-page .pt, .tzb-page .pt.on, .tzb-page .ex .pt.on2 { align-self: center !important; height: 26px; display: inline-flex; align-items: center; padding: 0 11px; border-radius: 999px; background: #fff !important; color: #5e5b55 !important; font-size: 12.5px; font-weight: 500; box-shadow: inset 0 0 0 1px #e3e1dc !important; }
+.tzb-page .tzb-phfig { align-items: center; }
+
+/* desktop browser bar on loose desktop cards */
+.tzb-page .tzb-desk { padding-top: 0 !important; overflow: hidden; }
+.tzb-page .tzb-desk > .tzb-bb { margin: 0 -24px 10px; }
+.tzb-page .vcard.tzb-desk > .tzb-bb { margin: 0 -26px 10px; }
+.tzb-page .nvc.big.tzb-desk > .tzb-bb { margin: 0 -30px 10px; }
+
+/* journey steps: plain numbered list, no floating card highlight */
+.tzb-page .jtab { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 10px 4px !important; opacity: .55; transition: opacity .2s ease; }
+.tzb-page .jtab:hover { opacity: .85; }
+.tzb-page .jtab[style*="#fff"], .tzb-page .jtab[style*="255, 255, 255"] { opacity: 1; }
+.tzb-page .jtab[style*="#fff"] .jn, .tzb-page .jtab[style*="255, 255, 255"] .jn { background: #2e6b4f; color: #fff; box-shadow: none; }
+.tzb-page .jtab[style*="#fff"] b, .tzb-page .jtab[style*="255, 255, 255"] b { font-weight: 600; }
+
+/* research stats: number + one short line */
+.tzb-page .rstats > div > span { color: #3e3c38; }
+
+/* before/after: caption sits under the prototype like every other figure */
+.tzb-page .tzb-ba-fig .tzb-ba-cap { margin: 14px auto 0; max-width: 640px; text-align: center; color: var(--ink2, #5e5b55); font-size: 15px; line-height: 1.55; }
+.tzb-page .tzb-ba-row { justify-content: flex-start; }
+.tzb-page .fig.tzb-ba-fig { display: flex !important; flex-direction: column; }
+.tzb-page .tzb-ba-fig .shot { width: 100%; }
+.tzb-page .tzb-ph .ff { flex-wrap: wrap; row-gap: 8px; }
+.tzb-page .tzb-ph .ff .fs2 { flex-basis: 100%; margin-right: 0; }
+.tzb-page .tzb-ph > .k:first-child, .tzb-page .tzb-ph > .vk:first-child { display: none; }
+.tzb-page .tzb-ph .ot { min-width: 0; }
+.tzb-page .tzb-ph .pft { margin-top: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; }
+.tzb-page .tzb-ph .pft > .pk { flex-basis: 100%; text-align: left; }

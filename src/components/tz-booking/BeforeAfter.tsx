@@ -2,6 +2,7 @@
 // Before / after, as the full prototypes: one segmented toggle, one screen at
 // full column width, so the two homes can be compared at real size.
 import { useState } from "react";
+import { BrowserBar } from "./Frames";
 import { Fit } from "@/components/hcp-funding/Fit";
 import { TzBefore } from "./TzBefore";
 import { TzClient } from "./TzClient";
@@ -27,7 +28,7 @@ export function BeforeAfter() {
       </div>
       <figure className="fig tzb-ba-fig">
         <span className="tag">Live prototype</span>
-        <div className="shot">
+        <div className="shot tzb-brw"><BrowserBar url={v === "after" ? "therapize.com/care-plan" : "therapize.com/therapists/meera-rao"} />
           <Fit w={1200} h={780}>{v === "before" ? <TzBefore autoplay={false} showCap={false} /> : <TzClient autoplay={false} showCap={false} />}</Fit>
         </div>
       </figure>

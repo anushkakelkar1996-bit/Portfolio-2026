@@ -15,7 +15,7 @@ const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], var
 const openSans = Open_Sans({ subsets: ["latin"], weight: ["700"], variable: "--font-open-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Housecall Pro: Designing AI you can trust with business financing",
+  title: "Housecall Pro: AI you can trust with business financing",
   description:
     "One Business Financing page that shows the Stripe, Pipe and Fundbox offers side by side in dollars, with HCP AI to explain them.",
 };

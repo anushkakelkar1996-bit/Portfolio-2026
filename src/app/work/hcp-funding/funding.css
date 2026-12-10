@@ -173,3 +173,6 @@
   .hf.hf .hf-mfilm { padding: 14px 14px 12px; margin-left: -6px; margin-right: -6px; }
   .hf.hf .hf-mfilm .fm-frame { border-radius: 10px; }
 }
+/* hero: three measured outcomes */
+.hf.hf .hf-hero + .hf-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 600px) { .hf.hf .hf-hero + .hf-stats { grid-template-columns: minmax(0, 1fr); } }

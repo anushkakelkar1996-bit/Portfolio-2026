@@ -149,7 +149,7 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
   },
   {
     cap: "Before the hand-off, Pros see what gets shared",
-    sub: "No surprises on the partner's site. Abandoned hand-offs fell 38%.",
+    sub: "No surprises on the partner's site. Abandoned hand-offs fell 17%.",
     dur: 9800,
     run: async (a) => {
       await a.click(btn("Open Fundbox offer"));
@@ -169,7 +169,7 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
   },
   {
     cap: "Fewer tickets, fewer Pros dropping off",
-    sub: "2.4× more eligible Pros viewed an offer. 31% more started one with a partner.",
+    sub: "Financing tickets fell 24%. 12% more Pros started an offer with a partner.",
     dur: 6400,
     run: async (a) => {
       a.card("end");
@@ -503,7 +503,7 @@ export function Film() {
             <i />
             Live for every Pro on Payments
           </span>
-          <b className="fm-big">−46%</b>
+          <b className="fm-big">−24%</b>
           <p>Financing help tickets per 1,000 eligible Pros, eight weeks after launch against the eight before.</p>
         </div>
 

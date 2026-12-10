@@ -11,6 +11,7 @@ import { Phone } from "@/components/gofundme/Phone";
 export const metadata: Metadata = {
   title: "GoFundMe: monthly donations",
   description: "Redesigning GoFundMe's monthly donations for donors and the organizers they support.",
+  openGraph: { title: "GoFundMe: monthly donations", description: "Redesigning GoFundMe's monthly donations for donors and the organizers they support." },
 };
 
 // GoFundMe case study, inside the homepage shell. Every fact comes from the

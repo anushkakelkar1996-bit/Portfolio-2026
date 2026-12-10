@@ -187,8 +187,9 @@
   margin: 22px auto 0;
   max-width: 34ch;
   font: 400 clamp(15px, 1.25vw, 18px) / 1.45 var(--nw-sans), sans-serif;
-  color: rgb(255 255 255 / 0.92);
-  text-shadow: 0 1px 12px rgb(29 36 72 / 0.35);
+  color: #fff;
+  /* a tight shadow plus a soft halo, so the line reads over the white clouds */
+  text-shadow: 0 1px 2px rgb(29 36 72 / 0.55), 0 1px 14px rgb(29 36 72 / 0.5);
 }
 
 .nwh-cue {
@@ -201,6 +202,7 @@
   background: none;
   color: var(--cream);
   font: 500 13px var(--nw-sans), sans-serif;
+  text-shadow: 0 1px 2px rgb(29 36 72 / 0.6), 0 0 14px rgb(29 36 72 / 0.55);
   cursor: pointer;
 }
 .nwh-cue::after {

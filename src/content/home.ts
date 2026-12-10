@@ -46,7 +46,7 @@ export const jobs: Job[] = [
     years: "2019 – 2021",
     short: "Learning tools reaching ~50K people",
     long: "Websites and learning tools for programs backed by partners like the Gates Foundation, reaching ~50K people.",
-    logo: { bg: "#e4632b", fg: "#fff" },
+    logo: { bg: "#f16522", fg: "#fff", img: "/logos/dasra.png", size: "100%" },
   },
 ];
 

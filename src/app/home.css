@@ -635,7 +635,7 @@
   .home .main { padding-top: 16px; }
   .home .ix { margin-top: 0; }
   /* A full-width frosted bar on phones, so content never shows through. */
-  .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
+  .home .topnav { top: 0; justify-content: flex-start; margin: 0 -20px 20px; padding: 10px 16px; background: var(--color-surface); backdrop-filter: blur(12px) saturate(1.4); -webkit-backdrop-filter: blur(12px) saturate(1.4); box-shadow: 0 1px 0 var(--line); pointer-events: auto; }
   .home .tabs { background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 0; }
   .home .tabs button.on { background: transparent; box-shadow: none; }
   .home .tabs .pill { top: 0; background: var(--surface-2); box-shadow: none; }
@@ -673,8 +673,8 @@
 
 /* ---------- opening: marble colours bloom, hairline + counter run to 100 ---------- */
 /* 0.3s → 2.5s the count runs; 2.5s the colour opens out; 2.6s the site comes in. */
-.intro { position: fixed; inset: 0; z-index: 100; background: #fff; overflow: hidden; pointer-events: none; color: #141311; animation: intro-out 0.8s cubic-bezier(0.6, 0, 0.2, 1) 2.55s both; }
-.intro-glow { position: absolute; left: 50%; top: 50%; width: min(640px, 92vw); aspect-ratio: 1; translate: -50% -50%; animation: glow-open 0.95s cubic-bezier(0.6, 0, 0.2, 1) 2.45s both; }
+.intro { position: fixed; inset: 0; z-index: 100; background: #fff; overflow: hidden; pointer-events: none; color: #141311; animation: intro-out 0.6s cubic-bezier(0.6, 0, 0.2, 1) 1.5s both; }
+.intro-glow { position: absolute; left: 50%; top: 50%; width: min(640px, 92vw); aspect-ratio: 1; translate: -50% -50%; animation: glow-open 0.8s cubic-bezier(0.6, 0, 0.2, 1) 1.4s both; }
 .intro-swirl { position: absolute; inset: 0; animation: swirl 7s linear infinite; }
 .intro-swirl i { position: absolute; border-radius: 50%; filter: blur(56px); opacity: 0; animation: bloom 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both, wobble 3.2s ease-in-out infinite alternate; }
 .intro-swirl .g4 { left: 12%; top: 14%; width: 76%; height: 72%; background: radial-gradient(closest-side, #2f8a8a, #6fb5ad 45%, #bfe1da 70%, transparent); animation-delay: 0.1s, -0.6s; }
@@ -686,19 +686,22 @@
 @keyframes swirl { to { rotate: 360deg; } }
 @keyframes glow-open { 40% { opacity: 1; } to { scale: 3; opacity: 0; } }
 
-.intro-bar { position: absolute; left: 0; right: 0; top: 50%; display: flex; align-items: flex-end; gap: clamp(28px, 7vw, 120px); padding: 0 clamp(20px, 3vw, 40px) 10px; animation: fade-out 0.4s ease 2.45s both; }
+.intro-bar { position: absolute; left: 0; right: 0; top: 50%; display: flex; align-items: flex-end; gap: clamp(28px, 7vw, 120px); padding: 0 clamp(20px, 3vw, 40px) 10px; animation: fade-out 0.35s ease 1.4s both; }
 .intro-who, .intro-role { font-size: 15.5px; line-height: 1.2; letter-spacing: -0.011em; opacity: 0; animation: label-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.intro-who { font-weight: 500; animation-delay: 0.45s; }
-.intro-role { color: var(--ink-2, #5e5b55); animation-delay: 0.9s; }
+.intro-who { font-weight: 500; animation-delay: 0.3s; }
+.intro-role { color: var(--ink-2, #5e5b55); animation-delay: 0.55s; }
 .intro-bar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line, #e9e7e2); }
 .intro-line { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, #8ea36d, #2f8a8a 55%, #3f7fa0); transform: scaleX(0); transform-origin: left; }
 @keyframes label-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: none; } }
 
-.intro-count { position: absolute; right: clamp(20px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); margin: 0; font-size: clamp(36px, 5.5vw, 76px); font-weight: 300; line-height: 1; letter-spacing: -0.03em; color: var(--ink-3, #8f8b83); font-variant-numeric: tabular-nums; opacity: 0; animation: label-in 0.5s ease 0.25s both, fade-out 0.45s ease 2.5s forwards; }
+.intro-count { position: absolute; right: clamp(20px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); margin: 0; font-size: clamp(36px, 5.5vw, 76px); font-weight: 300; line-height: 1; letter-spacing: -0.03em; color: var(--ink-3, #8f8b83); font-variant-numeric: tabular-nums; opacity: 0; animation: label-in 0.4s ease 0.15s both, fade-out 0.35s ease 1.45s forwards; }
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes intro-out { to { opacity: 0; visibility: hidden; } }
 
-.home:has(.intro) .shell { animation: site-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 2.7s both; }
+.home:has(.intro) .shell { animation: site-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s both; }
+/* Seen once this visit: skip it (set before paint by Intro's inline script). */
+.intro-seen .intro { display: none; }
+.intro-seen .home:has(.intro) .shell { animation: none !important; }
 @keyframes site-in { from { opacity: 0; transform: translateY(14px) scale(0.99); } }
 @media (max-width: 600px) {
   .intro-glow { width: 120vw; }
@@ -732,6 +735,11 @@
   .home .shell { max-width: 1728px; margin: 0 auto; grid-template-columns: 440px minmax(0, 1fr); }
   .home .side { padding-right: 64px; padding-left: max(48px, env(safe-area-inset-left, 0px)); }
   .home .main { max-width: 1200px; width: 100%; justify-self: end; }
+}
+/* Between the stacked phone layout and wide desktops, the work column is too
+   narrow for Experience and the photo wheel side by side: stack them. */
+@media (min-width: 961px) and (max-width: 1279px) {
+  .home .aboutg { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- work cards: product on its tint, caption below ---------- */
@@ -977,6 +985,8 @@
   .home .st-you:not(.done) .st-slot:hover .st-ink { transform: scale(1.15) rotate(40deg); }
 }
 .home .st-you:not(.done) .st-cap { opacity: 1; translate: -50% 0; }
+/* the empty slot is a full circle, so its label sits clear of the dashed edge */
+.home .st-you .st-cap { bottom: -26px; }
 .home .st-slot:active .st-ink { transform: scale(0.88); }
 .home .st-slot:focus-visible { outline: 2px solid rgba(47, 127, 124, 0.5); outline-offset: 4px; }
 .home .st-you.done .st-slot { border-color: transparent; cursor: default; }
@@ -995,7 +1005,7 @@
 
 /* ---------- footer: quiet, on the page itself ---------- */
 .home .sfoot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 32px; padding: 22px 0 0; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 14px; }
-.home .totop { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; margin-right: -12px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.home .totop { display: inline-flex; flex: none; align-items: center; gap: 6px; white-space: nowrap; padding: 7px 12px; margin-right: -12px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .home .totop svg { width: 14px; height: 14px; transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1); }
 .home .totop:hover { background: var(--surface-2); color: var(--ink); }
 .home .totop:hover svg { transform: translateY(-2px); }

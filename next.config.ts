@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   // of showing [REPLACE] text. Remove a line once its page is real.
   async redirects() {
     return [
-      { source: "/about", destination: "/", permanent: false },
+      { source: "/about", destination: "/#about", permanent: false },
       { source: "/work/margin", destination: "/", permanent: false },
       { source: "/work/housecall-pro", destination: "/", permanent: false },
     ];

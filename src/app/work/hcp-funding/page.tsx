@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   title: "Housecall Pro: AI you can trust with business financing",
   description:
     "One Business Financing page that shows the Stripe, Pipe and Fundbox offers side by side in dollars, with HCP AI to explain them.",
+  openGraph: { title: "Housecall Pro: AI you can trust with business financing", description: "One Business Financing page that shows the Stripe, Pipe and Fundbox offers side by side in dollars, with HCP AI to explain them." },
 };
 
 // Housecall Pro Business Financing case study, inside the homepage shell.

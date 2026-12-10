@@ -93,7 +93,7 @@ export function PhotoReel() {
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M10 2h4v4M14 2l-5 5M6 14H2v-4M2 14l5-5" />
         </svg>
-        Click a photo for the story behind it
+        Open a photo for the story behind it
       </p>
       {open !== null && <Photo i={open} onClose={() => setOpen(null)} onStep={(d) => setOpen((o) => (o === null ? o : (o + d + N) % N))} />}
     </>

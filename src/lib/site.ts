@@ -10,6 +10,8 @@ export const site = {
   // The availability line just above the contact links. Set to "" to hide it.
   status: "Open to new roles",
   email: "anushkakelkar1996@gmail.com",
+  // The live address, for link previews and the sitemap.
+  url: "https://www.anushkakelkar.site",
   description:
     "Senior product designer and ex-founder with 7 years designing AI, fintech and health tech products, in Figma and in code.",
 };

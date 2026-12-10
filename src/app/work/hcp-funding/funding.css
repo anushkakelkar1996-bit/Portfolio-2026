@@ -4,7 +4,7 @@
   homepage shell and stack them on phones.
 */
 
-.hf.hf { width: auto; padding: 0 0 120px; background: transparent; font-family: inherit; letter-spacing: normal; } /* doubled class: beats boards.css .hf canvas width on specificity, not load order */
+.hf.hf { width: 100%; padding: 0 0 120px; background: transparent; font-family: inherit; letter-spacing: normal; } /* doubled class: beats boards.css .hf canvas width on specificity, not load order */
 .hf h1 { text-wrap: balance; }
 /* text runs the full column; pretty wrapping avoids one-word last lines */
 .hf p, .hf li, .hf h2, .hf h3 { text-wrap: pretty; }

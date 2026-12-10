@@ -9,7 +9,7 @@ import "./hero.css";
 export const metadata: Metadata = {
   title: "No Word For It",
   description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.",
-  openGraph: { title: "No Word For It", description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI." },
+  openGraph: { title: "No Word For It", description: "Fifty words English doesn't have, voiced in their own languages. My experiment with unfamiliar words and voice AI.", images: ["/opengraph-image"] },
 };
 
 // The book's own type, loaded only on this page. EB Garamond is a revival of

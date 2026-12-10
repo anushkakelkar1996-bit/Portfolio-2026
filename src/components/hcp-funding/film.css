@@ -73,3 +73,55 @@
   .fm-card{gap:10px}
   .fm-title p{display:none}
 }
+
+/* ---------- callouts: dashed outline, dashed leader, label ----------
+   Drawn on the canvas so they ride the camera; --k (canvas px per screen px)
+   keeps lines and labels one size on screen at any zoom. */
+.fm-note{--c:#0057ff;--lead:calc(28px*var(--k));position:absolute;z-index:6;pointer-events:none;border:calc(1.5px*var(--k)) dashed var(--c);border-radius:calc(8px*var(--k));animation:fm-note-in 500ms var(--ease-cam) both}
+.fm-note.fm-bad{--c:#d6453d}
+.fm-note span{position:absolute;white-space:nowrap;padding:calc(5px*var(--k)) calc(10px*var(--k));border-radius:calc(999px*var(--k));background:var(--c);color:#fff;font-size:calc(13px*var(--k));font-weight:500;line-height:1.3;letter-spacing:0;box-shadow:0 calc(4px*var(--k)) calc(14px*var(--k)) calc(-4px*var(--k)) rgba(20,19,17,.3)}
+.fm-note:before{content:"";position:absolute;border-color:var(--c);border-style:dashed;border-width:0}
+.fm-note.fm-left span{right:calc(100% + var(--lead));top:50%;translate:0 -50%}
+.fm-note.fm-left:before{right:100%;top:50%;width:var(--lead);border-top-width:calc(1.5px*var(--k))}
+.fm-note.fm-right span{left:calc(100% + var(--lead));top:50%;translate:0 -50%}
+.fm-note.fm-right:before{left:100%;top:50%;width:var(--lead);border-top-width:calc(1.5px*var(--k))}
+.fm-note.fm-top span{bottom:calc(100% + var(--lead));left:50%;translate:-50% 0}
+.fm-note.fm-top:before{bottom:100%;left:50%;height:var(--lead);border-left-width:calc(1.5px*var(--k))}
+.fm-note.fm-bottom span{top:calc(100% + var(--lead));left:50%;translate:-50% 0}
+.fm-note.fm-bottom:before{top:100%;left:50%;height:var(--lead);border-left-width:calc(1.5px*var(--k))}
+@keyframes fm-note-in{from{opacity:0;scale:1.04}}
+.fm-instant .fm-note{animation:none}
+
+/* small status word over a caption: Dropped / Shipped / Check 2 */
+.fm-cap .fm-tagl{font-family:inherit;font-style:normal;font-size:12.5px;font-weight:500;color:var(--ink-3,#8a867e);letter-spacing:.01em}
+
+/* switch above a film (V1 / V2 / V3) */
+.fm-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 16px}
+.fm-sw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(20,19,17,.05)}
+.fm-sw button{border:0;background:none;padding:7px 14px;border-radius:999px;color:var(--ink-2,#55524c);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background 200ms ease,color 200ms ease,box-shadow 200ms ease}
+.fm-sw button[aria-pressed="true"]{background:#fff;color:var(--ink,#141311);box-shadow:0 1px 2px rgba(20,19,17,.1),0 0 0 .5px rgba(20,19,17,.06)}
+.fm-sw button i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;vertical-align:1px;background:#d6453d}
+.fm-sw button.ok i{background:#0057ff}
+.fm-head .fm-q{color:var(--ink-2,#55524c);font-size:14px}
+.fm-head .fm-q b{font-weight:500;color:#0057ff}
+@media (max-width:600px){.fm-sw button{padding:6px 10px;font-size:13px}}
+
+/* ---------- a film with a list of steps beside it (the four checks) ---------- */
+.fm.fm-split{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);column-gap:22px;align-items:start}
+.fm.fm-split>.fm-steps{grid-row:1/span 3}
+.fm.fm-split>:not(.fm-steps){grid-column:2}
+.fm-steps{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fm-steps button{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:12px;row-gap:4px;width:100%;padding:12px 14px;border:0;border-radius:14px;background:none;text-align:left;font:inherit;color:var(--ink-3,#8a867e);cursor:pointer;transition:background 300ms ease,color 300ms ease}
+.fm-steps button:hover{background:rgba(20,19,17,.03)}
+.fm-steps i{grid-row:1/span 2;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(20,19,17,.06);font-style:normal;font-size:12px;font-weight:500;transition:background 300ms ease,color 300ms ease}
+.fm-steps b{font-size:15px;font-weight:500;line-height:1.4}
+.fm-steps code{display:none;font-family:inherit;font-size:13.5px;line-height:1.45;color:var(--ink-2,#55524c)}
+.fm-steps .on button{background:#fff;color:var(--ink,#141311);box-shadow:0 1px 2px rgba(20,19,17,.06),0 0 0 .5px rgba(20,19,17,.06)}
+.fm-steps .on i{background:#0057ff;color:#fff}
+.fm-steps .on code{display:block}
+.fm-steps .on code:before{content:"Prompt rule: ";color:var(--ink-3,#8a867e)}
+@media (max-width:960px){
+  .fm.fm-split{display:block}
+  .fm-steps{display:none}
+}
+.fm .fm-note>span{white-space:nowrap;text-wrap:nowrap;max-width:none;width:max-content}

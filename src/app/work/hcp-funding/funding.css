@@ -164,3 +164,12 @@
   .hf-board .hf-sec.hf-first { padding-top: 72px; }
 }
 .hf .hf-mk em { font-family: var(--font-inter, inherit), Inter, system-ui, sans-serif; font-style: normal; letter-spacing: 0; }
+
+/* full-screen prototype moments (versions, checks, where HCP AI shows up) */
+.hf.hf .hf-mfilm { padding: 28px 32px 22px; margin-top: 32px; }
+.hf.hf .hf-mfilm .fm-frame { border-radius: 14px; box-shadow: 0 1px 2px rgba(20,19,17,.06), 0 24px 48px -28px rgba(20,19,17,.35); }
+.hf.hf .hf-mfilm .fm-bar, .hf.hf .hf-mfilm .fm-segs { padding-left: 0; padding-right: 0; }
+@media (max-width: 600px) {
+  .hf.hf .hf-mfilm { padding: 14px 14px 12px; margin-left: -6px; margin-right: -6px; }
+  .hf.hf .hf-mfilm .fm-frame { border-radius: 10px; }
+}

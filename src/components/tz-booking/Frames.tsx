@@ -17,7 +17,38 @@ export const WORDMARK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG0AAAAYC
 
 const ico = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
-// Right side of an in-app top bar: search, help, bell with unread dot, avatar menu.
+// Small illustrated portrait, drawn like a cropped photo (no real person).
+export function Portrait({ who = "client", size = 32 }: { who?: "client" | "therapist"; size?: number }) {
+  const t = who === "therapist";
+  const id = t ? "pt" : "pc";
+  return (
+    <svg className="tzb-pt" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id={id + "bg"} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={t ? "#dfe9e3" : "#efe4d8"} /><stop offset="1" stopColor={t ? "#c6d8cd" : "#dfcbb6"} /></linearGradient>
+        <radialGradient id={id + "sk"} cx=".45" cy=".4" r=".7"><stop offset="0" stopColor={t ? "#c99772" : "#f1cfb0"} /><stop offset="1" stopColor={t ? "#a9754f" : "#dcae88"} /></radialGradient>
+        <clipPath id={id + "c"}><circle cx="20" cy="20" r="20" /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}c)`}>
+        <rect width="40" height="40" fill={`url(#${id}bg)`} />
+        {t ? (
+          <>
+            <circle cx="20" cy="9.5" r="4.6" fill="#2b211d" />
+            <path d="M10.5 19c0-6.4 4.2-10.4 9.5-10.4s9.5 4 9.5 10.4c0 2.6-.6 4.6-1.5 6H12c-.9-1.4-1.5-3.4-1.5-6z" fill="#2b211d" />
+          </>
+        ) : (
+          <path d="M8.5 31c-1-4-1.5-8.2-.6-12.2C9.4 12 14 7.6 20 7.6s10.6 4.4 12.1 11.2c.9 4 .4 8.2-.6 12.2z" fill="#3a2a22" />
+        )}
+        <path d="M14.6 29.5h10.8v6H14.6z" fill={`url(#${id}sk)`} />
+        <ellipse cx="20" cy="19.6" rx="6.4" ry="7.6" fill={`url(#${id}sk)`} />
+        {t ? <path d="M13.6 17.2c1-4.6 4-6.4 6.6-6.4 2.8 0 5.6 1.8 6.4 6.2-2.6-1.4-5-3-6.4-4.6-1.4 1.8-3.8 3.6-6.6 4.8z" fill="#2b211d" /> : <path d="M13.4 18.6c.6-5 3.4-7.6 6.8-7.6 3.6 0 6 2.4 6.6 6.6-3.4-.4-6.6-2.2-8.4-4.4-1.2 2.6-2.8 4.4-5 5.4z" fill="#3a2a22" />}
+        <path d="M4 44c0-8 6.6-12.6 16-12.6S36 36 36 44z" fill={t ? "#2e6b4f" : "#d9c7b3"} />
+        <path d="M16.2 31.6 20 35.2l3.8-3.6" fill="none" stroke={t ? "#24573f" : "#c8b49e"} strokeWidth="1.2" />
+      </g>
+    </svg>
+  );
+}
+
+// Right side of an in-app top bar: search, bell with unread dot, portrait avatar, overflow menu.
 export function NavRight({ who = "client", compact = false }: { who?: "client" | "therapist"; compact?: boolean }) {
   const t = who === "therapist";
   return (
@@ -29,20 +60,25 @@ export function NavRight({ who = "client", compact = false }: { who?: "client" |
           <kbd>⌘K</kbd>
         </span>
       )}
-      {!compact && (
-        <span className="tzb-nr-ic" title="Help">
-          <svg width="17" height="17" viewBox="0 0 24 24" {...ico}><circle cx="12" cy="12" r="9" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6" /><path d="M12 17.2h.01" /></svg>
-        </span>
-      )}
-      <span className="tzb-nr-ic">
-        <svg width="17" height="17" viewBox="0 0 24 24" {...ico}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
+      <span className="tzb-nr-ic" title="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" {...ico}><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
         <i />
       </span>
       <span className="tzb-nr-me">
-        <span className={"tzb-av" + (t ? " t" : "")} />
+        <Portrait who={who} size={compact ? 26 : 32} />
         {!compact && <span className="tzb-nr-n"><b>{t ? "Dr. Meera Rao" : "Rhe K."}</b><em>{t ? "Rao Counseling" : "Anxiety plan"}</em></span>}
-        <svg width="12" height="12" viewBox="0 0 24 24" {...ico}><path d="M6 9l6 6 6-6" /></svg>
+        <svg className="tzb-kebab" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="18.5" r="1.7" /></svg>
       </span>
+    </span>
+  );
+}
+
+// Avatar + overflow menu chip, for bars that already have their own icons.
+export function MeChip({ who = "client" }: { who?: "client" | "therapist" }) {
+  return (
+    <span className="tzb-nr-me tzb-mechip">
+      <Portrait who={who} size={30} />
+      <svg className="tzb-kebab" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="18.5" r="1.7" /></svg>
     </span>
   );
 }

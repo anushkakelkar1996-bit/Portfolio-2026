@@ -349,3 +349,31 @@
   background: #d6ebdd !important; color: #1f3b30 !important; box-shadow: inset 0 0 0 1.2px #a9d3b9 !important; }
 .tzb-page .tzb-ph .alt .on, .tzb-page .tzb-ph .alt2 .v3pick { font-weight: 600 !important; }
 .tzb-page .tzb-ph .alt span:not(.on), .tzb-page .tzb-ph .alt2 span:not(.v3pick) { box-shadow: inset 0 0 0 1px #cfd8d3 !important; color: #2e6b4f !important; }
+
+/* top-bar profile: portrait + overflow menu on a soft tile (no outline) */
+.tzb-page .tzb-nr-me { gap: 8px; margin-left: 4px; padding: 4px 6px 4px 4px !important; border-radius: 10px !important; background: #f2f3f2; box-shadow: none !important; color: #5f6b65; }
+.tzb-page .tzb-nr-me .tzb-pt { display: block; flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff, 0 1px 3px rgba(20,19,17,.15); }
+.tzb-page .tzb-kebab { flex: none; color: #5f6b65; }
+.tzb-page .tzb-nr-ic { width: 36px; height: 36px; border-radius: 10px; }
+.tzb-page .tzb-nr-ic i { top: 8px; right: 9px; }
+.tzb-page .tzb-nr.c .tzb-nr-me { gap: 4px; padding: 3px 4px 3px 3px !important; border-radius: 8px !important; }
+.tzb-page .tzb-nr.c .tzb-kebab { width: 13px; height: 13px; }
+.tzb-page .tzb-mechip { margin-left: 2px; }
+
+/* ===== One panel system: every panel 960 wide, 28px corners, same padding;
+   every desktop screen 880 wide; every phone 280x580 with a 24px gutter ===== */
+@media (min-width: 961px) {
+  .tzb-page .hf .fig, .tzb-page .hf .vid, .tzb-page .hf .nvid, .tzb-page .hf .pair, .tzb-page .hf .ex,
+  .tzb-page .hf .vers, .tzb-page .hf .jy, .tzb-page .hf .navb {
+    padding: 56px 40px 40px !important; border-radius: 28px !important; box-sizing: border-box; }
+  .tzb-page .hf .tzb-zoom { padding: 0 40px 40px !important; }
+  .tzb-page .hf .hmw, .tzb-page .tzb-note { border-radius: 28px !important; padding: 40px !important; }
+  /* desktop screens fill the panel's inner width */
+  .tzb-page .hf .fig > .shot, .tzb-page .hf .nvid > .nvc.tzb-desk, .tzb-page .hf .vid .vcard.tzb-desk, .tzb-page .hf .nvid > .nvc.big { width: 100% !important; max-width: none; }
+  .tzb-page .hf .vid .vin:has(.tzb-desk) { width: 100%; }
+  .tzb-page .hf .nvid > .nvc.tzb-desk:not(.big) { font-size: 14px; }
+  /* phones: one gutter */
+  .tzb-page .pair:has(.tzb-ph), .tzb-page .ex:has(.tzb-ph), .tzb-page .vers:has(.tzb-ph) { gap: 24px !important; }
+  .tzb-page .pair:has(.tzb-ph) > div, .tzb-page .ex:has(.tzb-ph) > div { width: 280px; }
+}
+@media (min-width: 961px) { .tzb-page .hf .vers:has(.tzb-ph) { padding: 56px 36px 40px !important; flex-wrap: nowrap; } }

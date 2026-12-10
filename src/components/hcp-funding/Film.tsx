@@ -260,8 +260,10 @@ export function Film() {
   const where = useCallback((e: HTMLElement): Box => {
     const c = canvas.current;
     if (!c || !e) return null;
-    const k = new DOMMatrix(getComputedStyle(c).transform).a || 1;
+    // Scale from the canvas's on-screen size, not its CSS transform: the page
+    // can be CSS-zoomed (very wide windows), and rects include that zoom.
     const cr = c.getBoundingClientRect(), r = e.getBoundingClientRect();
+    const k = cr.width / W || 1;
     return { x: (r.left - cr.left) / k, y: (r.top - cr.top) / k, w: r.width / k, h: r.height / k };
   }, []);
 

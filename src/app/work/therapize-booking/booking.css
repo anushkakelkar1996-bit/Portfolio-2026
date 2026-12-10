@@ -163,3 +163,39 @@
 .tzb-page .tzb-phone .vr { flex-wrap: wrap; }
 .tzb-page .tzb-phone .alt2 { display: flex; gap: 6px; flex-wrap: nowrap; } .tzb-page .tzb-phone .alt2 span { white-space: nowrap; font-size: 11px; padding: 0 8px; }
 .tzb-page .tzb-phone > .nvc > .k:first-child { display: none; } .tzb-page .tzb-phone .nvc, .tzb-page .tzb-phone .vcard { min-height: 440px; }
+
+/* ===== In-app top bar details ===== */
+.tzb-page .tzb-nr { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #3d4a44; font-family: Inter, system-ui, sans-serif; }
+.tzb-page .tzb-nr-search { display: inline-flex; align-items: center; gap: 8px; width: 230px; height: 34px; padding: 0 8px 0 11px; margin-right: 8px; border-radius: 9px; background: #f3f5f4; box-shadow: inset 0 0 0 1px #e6ebe8; color: #8a948f; font-size: 12.5px; }
+.tzb-page .tzb-nr-search kbd { margin-left: auto; padding: 2px 5px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px #e3e8e5; font: 500 10.5px/1 Inter, system-ui, sans-serif; color: #8a948f; }
+.tzb-page .tzb-nr-ic { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: #3d4a44; }
+.tzb-page .tzb-nr-ic i { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: #c0912a; box-shadow: 0 0 0 2px #fff; }
+.tzb-page .tzb-nr-me { display: inline-flex; align-items: center; gap: 9px; margin-left: 6px; padding: 3px 8px 3px 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px #e6ebe8; color: #6c7570; }
+.tzb-page .tzb-nr-n { display: flex; flex-direction: column; line-height: 1.2; }
+.tzb-page .tzb-nr-n b { font-size: 12.5px; font-weight: 600; color: #1f3b30; }
+.tzb-page .tzb-nr-n em { font-style: normal; font-size: 11px; color: #8a948f; }
+.tzb-page .tzb-av { width: 30px; height: 30px; flex: none; border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #f0cfae 0 24%, transparent 25%), radial-gradient(ellipse 30% 22% at 50% 22%, #4a3326 0 99%, transparent), radial-gradient(ellipse at 50% 102%, #c98f6b 0 44%, transparent 45%), linear-gradient(160deg, #f6e3cf, #e8c9a8); }
+.tzb-page .tzb-av.t { background: radial-gradient(circle at 50% 38%, #c8946e 0 24%, transparent 25%), radial-gradient(ellipse 34% 26% at 50% 24%, #2a2220 0 99%, transparent), radial-gradient(ellipse at 50% 102%, #4f7a66 0 44%, transparent 45%), linear-gradient(160deg, #dbeae1, #bcd5c7); }
+.tzb-page .tzb-nr.c { gap: 2px; }
+.tzb-page .tzb-nr.c .tzb-nr-ic { width: 28px; height: 28px; }
+.tzb-page .tzb-nr.c .tzb-nr-ic i { top: 5px; right: 6px; }
+.tzb-page .tzb-nr.c .tzb-nr-me { gap: 4px; padding: 2px 6px 2px 2px; margin-left: 4px; }
+.tzb-page .tzb-nr.c .tzb-av { width: 24px; height: 24px; }
+/* active tab: green underline sitting on the bar's bottom border */
+.tzb-page .jyn { padding-top: 0 !important; padding-bottom: 0 !important; height: 52px; }
+.tzb-page .jyn > span:not(.tzb-nr):not(.jsp) { position: relative; height: 100%; display: inline-flex; align-items: center; }
+.tzb-page .jyn > .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
+.tzb-page .jyn .jlogo { height: 15px; width: auto; display: block; margin-right: 6px; }
+.tzb-page .tb header, .tzb-page .navb .win > div[style*="border-bottom"] { align-self: stretch; }
+.tzb-page .tb header nav { align-self: stretch; align-items: stretch; }
+.tzb-page .tb header nav > * { position: relative; display: inline-flex; align-items: center; }
+.tzb-page .tb header nav button[style*="#1f3b30"]::after, .tzb-page .tb header nav button[style*="rgb(31, 59, 48)"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
+.tzb-page .tb header nav button[style*="#1f3b30"], .tzb-page .tb header nav button[style*="rgb(31, 59, 48)"] { font-weight: 600; }
+.tzb-page .navb .win > div[style*="border-bottom"] { padding-top: 0 !important; padding-bottom: 0 !important; height: 50px; }
+.tzb-page .navb .win > div[style*="border-bottom"] > span[style*="font-weight: 600"] { position: relative; height: 100%; display: inline-flex; align-items: center; }
+.tzb-page .navb .win > div[style*="border-bottom"] > span[style*="font-weight: 600"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
+.tzb-page .navb .win > div[style*="border-bottom"] > span { white-space: nowrap; }
+.tzb-page .navb .win > div[style*="border-bottom"] > span:first-of-type { position: relative; height: 100%; display: inline-flex; align-items: center; }
+.tzb-page .navb .win > div[style*="border-bottom"] > span:first-of-type::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
+.tzb-page .tzb-nr-n em, .tzb-page .tzb-nr-n b { font-family: Inter, system-ui, sans-serif; }

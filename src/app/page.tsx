@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Media } from "@/components/home/Mockups";
 import { HcpCover } from "@/components/home/HcpCover";
 import { FundCover } from "@/components/home/covers/FundCover";
 import { GfmCover } from "@/components/home/covers/GfmCover";
 import { TzCover } from "@/components/home/covers/TzCover";
 import { CleanUrl } from "@/components/home/CleanUrl";
 import { Intro } from "@/components/home/Intro";
+import { AfterHours } from "@/components/home/AfterHours";
 import { PhotoReel } from "@/components/home/PhotoReel";
 import { GuestBook } from "@/components/home/GuestBook";
 import { MiniMarble } from "@/components/home/MiniMarble";
@@ -13,7 +13,7 @@ import { site } from "@/lib/site";
 import { BackToTop } from "@/components/home/BackToTop";
 import { SectionTabs } from "@/components/home/SectionTabs";
 import { Sidebar } from "@/components/home/Sidebar";
-import { coverTints, education, howIWork, jobs, projects, work, type Cover, type ProjectCard, type WorkCard } from "@/content/home";
+import { coverTints, education, howIWork, jobs, work, type Cover, type WorkCard } from "@/content/home";
 import "./home.css";
 
 // Homepage: a pinned sidebar on the left; work, projects and about on the
@@ -36,25 +36,7 @@ export default function Home() {
             </div>
           </section>
 
-          <section id="projects" className="lab" aria-labelledby="lab-h">
-            <div className="labhead">
-              <h2 className="sec-title" id="lab-h">
-                Play
-              </h2>
-              <Link href="/play" className="labmore">
-                Playground
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </Link>
-              <p className="labsub">I&rsquo;ve always loved learning about new technology by building fast and diving into tools through niche side projects. I have so many thoughts on what makes a side project good: in a time when it&rsquo;s possible to build virtually anything in minutes, intentionality and care in design feel more important than ever. Here are the side builds I&rsquo;ve enjoyed most this last year.</p>
-            </div>
-            <ul className="fan">
-              {projects.map((p, i) => (
-                <Project key={i} card={p} i={i} />
-              ))}
-            </ul>
-          </section>
+          <AfterHours />
 
           <section id="about" className="about" aria-labelledby="about-h">
             <h2 className="sec-title" id="about-h">
@@ -149,25 +131,5 @@ function Case({ card }: { card: WorkCard }) {
         <p className="story">{card.story}</p>
       </div>
     </article>
-  );
-}
-
-// A print in the fan: the piece on its tint, the name and how it was made
-// underneath. Pointing at one straightens it and lifts it above the others.
-const TILT = [-4, 1.5, 4.5, -2];
-function Project({ card, i }: { card: ProjectCard; i: number }) {
-  const href = card.href ?? "/play";
-  return (
-    <li className="fcard" style={{ "--tilt": `${TILT[i % TILT.length]}deg`, "--i": i } as React.CSSProperties}>
-      <Media mock={card.mock} ratio="4 / 3" />
-      <div className="fcap">
-        <h3>
-          <Link href={href} className="stretch">
-            {card.title}
-          </Link>
-        </h3>
-        <p className="ptags">{card.tags}</p>
-      </div>
-    </li>
   );
 }

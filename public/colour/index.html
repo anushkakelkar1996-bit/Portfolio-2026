@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour notes — a palette from a photo</title>
+<meta name="claude:search" content="Colour notes turns a photo into a palette. The photo sits on a large card, dissolves into pixel blocks while a giant counter ticks to 100%, then the blocks sort into colour columns sized by how much of the photo each colour fills. The palette is a strip where the hovered colour widens; click to copy. Exports CSS variables, a Tailwind config or JSON. Clean, near-white, studio-site style with a floating pill nav.">
+<style>
+/* VOICE: clean studio site with a playful streak.
+   IDEA: a photo that breaks into pixels and sorts itself into paint.
+   PICTURE: one big photo card that pixelates and sorts in place, with a giant counter.
+   COLOUR and TYPE: near-white ground, ink, the photo's own colours; system font, size-specific tracking.
+   LAYOUT: statement, photo card, palette strip, details, export; floating pill nav. */
+:root{color-scheme:light dark;
+/* tokens: colour */--bg:light-dark(#fcfcfb,#121211);--card:light-dark(#fdfcfa,#1a1a18);--ink:light-dark(#141311,#efede8);--soft:light-dark(#5e5b55,#b5b1a9);--mute:#8f8b83;--ring:light-dark(rgba(20,19,17,.1),rgba(255,255,255,.1));--tint:light-dark(#f4f3ef,#222220);--pill:light-dark(rgba(241,240,236,.82),rgba(255,255,255,.06));--navy:light-dark(#2c4a7c,#9db3dc);--moss:light-dark(#2e6b4f,#86c5a6);--brick:light-dark(#9a3b3b,#e39a9a);
+/* tokens: type */--t-sm:13px;--t-base:15px;--t-md:16.5px;--t-lg:20px;--t-xl:clamp(32px,4vw,44px);
+/* tokens: shape */--r-sm:10px;--r-md:16px;--r-lg:22px;--r-pill:999px;--sh:0 0 0 1px var(--ring),0 1px 2px rgba(20,19,17,.03);--sh-float:0 0 0 1px rgba(20,19,17,.07),0 6px 20px -8px rgba(20,19,17,.18);
+/* tokens: motion (the page and every export read these) */--ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-overshoot:cubic-bezier(.34,1.56,.64,1);--dur-fast:200ms;--dur-base:320ms}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit;font-feature-settings:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 16px;border:0;border-radius:var(--r-pill);background:var(--pill);box-shadow:var(--sh-float);font-size:var(--t-base);color:var(--ink);transition:transform var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:28px;padding:0 10px;font-size:var(--t-sm);color:var(--soft);background:var(--card);box-shadow:var(--sh)}.btn.sm:hover{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--pill);max-width:100%}
+.seg button{border:0;background:none;min-height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--t-sm);color:var(--mute);transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.list{display:grid}
+.list button{position:relative;border:0;background:none;padding:0 0 0 16px;min-height:34px;text-align:left;font-size:var(--t-md);color:var(--mute);transition:color var(--dur-fast) var(--ease-standard)}
+.list button::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;border-radius:2px;background:var(--ink);transform:translateY(-50%);transition:height var(--dur-base) var(--ease-standard)}
+.list button:hover,.list button[aria-pressed=true]{color:var(--ink)}.list button[aria-pressed=true]::before{height:16px}
+.meta{font-size:var(--t-sm);color:var(--mute)}
+.kbd{font:12px 'DM Mono',monospace;color:var(--mute);background:var(--card);box-shadow:var(--sh);border-radius:var(--r-pill);padding:2px 8px}
+.panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+:root{--bg:light-dark(#f6f6f4,#111110);--card:light-dark(#ffffff,#1b1b1a);--ink:light-dark(#121211,#f1f0ec);--soft:light-dark(#5a5853,#b5b2ab);--mute:light-dark(#8d8a84,#8d8a84);--ring:light-dark(rgba(18,18,17,.1),rgba(255,255,255,.1));--tint:light-dark(#ecebe7,#1f1f1d)}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-feature-settings:normal;font-optical-sizing:auto;letter-spacing:0;background:var(--bg)}
+button,input{font-family:inherit;font-feature-settings:normal}
+code,pre,.mono{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}
+.mark{display:grid;grid-template-columns:repeat(2,10px);gap:3px}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--ink);transition:background .6s var(--ease-standard)}
+.links{display:flex;gap:20px;font-size:15px;font-weight:500}
+.links button,.links label{border:0;background:none;padding:6px 0;cursor:pointer;color:var(--ink)}
+.links button:hover,.links label:hover{color:var(--mute)}
+.say{font-size:clamp(24px,3.2vw,40px);line-height:1.15;letter-spacing:-.025em;font-weight:500;max-width:24ch;margin:clamp(28px,5vw,64px) 0 clamp(24px,4vw,44px);text-wrap:balance}
+.say span{color:var(--mute)}
+</style>
+<header class="wrap top">
+  <div class="mark" id="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <nav class="links"><button id="sample">Sample</button><label for="file">Your photo</label><input type="file" id="file" accept="image/*" hidden></nav>
+</header>
+<main class="wrap">
+  <p class="say">Colour notes turns any photo into a palette you can actually use. <span>Drop one in and watch it sort itself out.</span></p>
+
+<style>
+.stage{position:relative;height:clamp(380px,62vw,640px);border-radius:6px;overflow:hidden;background:var(--tint);scroll-margin-top:16px}
+.stage.drop::after{content:"Drop it";position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,18,17,.55);color:#fff;font-size:24px;font-weight:500;z-index:9}
+.photo{position:absolute;inset:0;background:center/cover no-repeat;transition:opacity .5s var(--ease-standard),transform 1.4s var(--ease-standard)}
+.photo.out{opacity:0;transform:scale(1.04)}
+.blk{position:absolute;left:0;top:0;will-change:transform;transition:transform .9s var(--ease-in-out),background-color .6s var(--ease-standard),width .9s var(--ease-in-out),height .9s var(--ease-in-out)}
+.lbl{position:absolute;left:18px;bottom:16px;z-index:6;color:#fff;font-size:15px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.35);transition:color .4s}
+.stage.sorted .lbl{color:var(--ink);text-shadow:none}
+.count{position:absolute;right:14px;bottom:-.12em;z-index:6;font-size:clamp(90px,17vw,230px);line-height:1;font-weight:200;letter-spacing:-.06em;color:#fff;mix-blend-mode:difference;font-variant-numeric:tabular-nums;pointer-events:none;transition:opacity .5s var(--ease-standard)}
+.count small{font-size:.2em;letter-spacing:0;margin-left:.05em}
+.stage.sorted .count{opacity:0}
+.cap{position:absolute;font:12px ui-monospace,'SF Mono',Menlo,monospace;color:var(--soft);opacity:0;transition:opacity .4s var(--ease-standard)}
+.cap.on{opacity:1}
+</style>
+  <section class="stage" id="stage" aria-label="Your photo">
+    <div class="photo" id="photo"></div>
+    <span class="lbl" id="lbl">Sunset</span>
+    <span class="count" id="count" aria-live="polite">0<small>%</small></span>
+  </section>
+
+<style>
+.sec{padding:clamp(40px,6vw,80px) 0 0;scroll-margin-top:16px}
+.sec>.h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.02em}
+.sec .h p{margin:0;color:var(--mute);font-size:15px}
+.strip{display:flex;height:clamp(260px,30vw,380px);gap:6px}
+.sw{position:relative;flex:1 1 0;min-width:0;border:0;padding:0;border-radius:6px;cursor:pointer;overflow:hidden;transition:flex-grow .6s var(--ease-overshoot),transform .2s var(--ease-standard)}
+.sw:hover,.sw:focus-visible{flex-grow:2.6}
+.sw:active{transform:scale(.985)}
+.sw .n{position:absolute;left:14px;bottom:14px;right:14px;text-align:left;display:grid;gap:2px;font-size:15px;font-weight:500;white-space:nowrap}
+.sw .n code{font-size:12px;opacity:.75}
+.sw .pc{position:absolute;right:14px;top:12px;font-size:13px;opacity:.75;font-variant-numeric:tabular-nums}
+.sw[aria-pressed=true]::after{content:"";position:absolute;inset:6px;border-radius:3px;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.5}
+@media(max-width:700px){.strip{flex-direction:column;height:auto}.sw{min-height:64px}.sw:hover{flex-grow:1}}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 14px;border-radius:999px;z-index:60;transition:opacity .2s var(--ease-standard),transform .3s var(--ease-overshoot);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.big{border-radius:6px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;min-height:260px}
+.big b{font-size:clamp(40px,5vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.big p{margin:0;font-size:17px;max-width:30ch}
+.info{display:grid;gap:12px;align-content:start}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding-bottom:10px;box-shadow:0 1px 0 var(--ring)}
+.row span{color:var(--mute)}.row code{font-size:14px}
+.pass{font-size:12px;border-radius:999px;padding:2px 8px;margin-left:6px;box-shadow:inset 0 0 0 1px var(--ring);color:var(--soft)}
+.pass.ok{color:var(--moss);box-shadow:inset 0 0 0 1px currentColor}
+@media(max-width:760px){.det{grid-template-columns:minmax(0,1fr)}}
+pre.out{margin:0;background:var(--card);box-shadow:0 0 0 1px var(--ring);border-radius:6px;padding:18px 20px;font-size:13px;line-height:1.7;color:var(--soft);max-height:280px}
+.foot{padding:28px 0 120px;color:var(--mute);font-size:14px}
+</style>
+  <section class="sec" id="palette">
+    <div class="h"><h2 id="h2">Five colours</h2><p>Hover to look closer. Click to copy.</p></div>
+    <div class="strip" id="strip"></div>
+  </section>
+
+  <section class="sec" id="detail">
+    <div class="det">
+      <div class="big" id="dBig"><b id="dName"></b><p>The quick brown fox designs a calm interface.</p></div>
+      <div class="info">
+        <div class="row"><span>Hex</span><code id="dHex"></code></div>
+        <div class="row"><span>RGB</span><code id="dRgb"></code></div>
+        <div class="row"><span>Share of photo</span><code id="dShare"></code></div>
+        <div class="row"><span>White text</span><code id="dW"></code></div>
+        <div class="row"><span>Ink text</span><code id="dK"></code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="export">
+    <div class="h"><h2>Take it with you</h2><div style="display:flex;gap:8px"><div class="seg" id="fmt" role="tablist"></div><button class="btn sm" id="copy">Copy</button></div></div>
+    <pre class="out"><code id="out"></code></pre>
+  </section>
+  <p class="foot" id="note">Your photo never leaves your browser.</p>
+</main>
+
+<style>
+.dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(28,28,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.dock button{border:0;background:none;color:rgba(255,255,255,.72);font-size:14px;font-weight:500;min-height:34px;padding:0 14px;border-radius:999px;transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.dock button:hover{color:#fff}
+.dock button[aria-pressed=true]{background:#fff;color:#121211}
+.dock .sep{width:1px;margin:7px 4px;background:rgba(255,255,255,.18)}
+</style>
+<nav class="dock" aria-label="Controls">
+  <button data-go="stage">Photo</button><button data-go="palette">Palette</button><button data-go="export">Export</button>
+  <span class="sep"></span>
+  <button data-k="4">4</button><button data-k="5" aria-pressed="true">5</button><button data-k="6">6</button>
+  <span class="sep"></span>
+  <button id="replay" aria-label="Replay">↻</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+
+
+
+
+
+/* sample image drawn in code */
+function sample(){
+  const c=document.createElement('canvas');c.width=640;c.height=420;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,260);g.addColorStop(0,'#f4d3b0');g.addColorStop(.55,'#ec9a6a');g.addColorStop(1,'#c9645a');x.fillStyle=g;x.fillRect(0,0,640,260);
+  x.fillStyle='#fbe7b8';x.beginPath();x.arc(420,190,58,0,7);x.fill();
+  x.fillStyle='#6b5b8c';x.beginPath();x.moveTo(0,230);x.lineTo(120,150);x.lineTo(230,215);x.lineTo(330,160);x.lineTo(470,235);x.lineTo(560,180);x.lineTo(640,220);x.lineTo(640,270);x.lineTo(0,270);x.fill();
+  x.fillStyle='#3e3f63';x.beginPath();x.moveTo(0,255);x.lineTo(160,205);x.lineTo(300,250);x.lineTo(430,215);x.lineTo(640,262);x.lineTo(640,290);x.lineTo(0,290);x.fill();
+  g=x.createLinearGradient(0,270,0,420);g.addColorStop(0,'#4f6f93');g.addColorStop(1,'#25384f');x.fillStyle=g;x.fillRect(0,270,640,150);
+  x.fillStyle='#f6cf9a';for(let i=0;i<9;i++){x.globalAlpha=.75-i*.07;x.fillRect(372+((i*13)%30)-10,285+i*13,96-i*7,4)}x.globalAlpha=1;
+  x.fillStyle='#1d2a27';x.beginPath();x.moveTo(0,360);x.quadraticCurveTo(150,330,260,372);x.quadraticCurveTo(330,398,400,420);x.lineTo(0,420);x.fill();
+  return c;
+}
+
+/* colour maths */
+const hex=c=>'#'+c.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const lum=c=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])};
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+function hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2;let h=0,s=0;if(M!==m){const d=M-m;s=l>.5?d/(2-M-m):d/(M+m);h=M===r?(g-b)/d+(g<b?6:0):M===g?(b-r)/d+2:(r-g)/d+4;h*=60}return[h,s,l]}
+const HUE=[[15,'Blush','Brick','Oxblood'],[40,'Peach','Rust','Umber'],[65,'Butter','Ochre','Olive'],[90,'Lime','Moss','Olive'],[160,'Mint','Sage','Forest'],[195,'Seafoam','Lagoon','Teal'],[250,'Sky','Cobalt','Navy'],[290,'Lilac','Violet','Plum'],[330,'Pink','Rose','Wine'],[361,'Blush','Coral','Oxblood']];
+function name(c){const[h,s,l]=hsl(c);if(s<.13||(l<.12)){return l>.9?'Paper':l>.68?'Mist':l>.42?'Stone':l>.18?'Charcoal':'Ink'}const row=HUE.find(r=>h<r[0]);return l>.7?row[1]:l<.33?row[3]:row[2]}
+
+function kmeans(px,k){
+  const sorted=[...px].sort((a,b)=>lum(a)-lum(b));let C=Array.from({length:k},(_,i)=>[...sorted[Math.floor((i+.5)/k*sorted.length)]]);let A=new Array(px.length).fill(0);
+  for(let it=0;it<10;it++){
+    const S=C.map(()=>[0,0,0,0]);
+    px.forEach((p,i)=>{let bi=0,bd=1e9;C.forEach((c,j)=>{const d=(p[0]-c[0])**2*.3+(p[1]-c[1])**2*.59+(p[2]-c[2])**2*.11;if(d<bd){bd=d;bi=j}});A[i]=bi;const s=S[bi];s[0]+=p[0];s[1]+=p[1];s[2]+=p[2];s[3]++});
+    C=C.map((c,j)=>S[j][3]?[S[j][0]/S[j][3],S[j][1]/S[j][3],S[j][2]/S[j][3]]:c);
+  }
+  return C;
+}
+const near=(p,C)=>{let bi=0,bd=1e9;C.forEach((c,j)=>{const d=(p[0]-c[0])**2*.3+(p[1]-c[1])**2*.59+(p[2]-c[2])**2*.11;if(d<bd){bd=d;bi=j}});return bi};
+
+
+/* the show */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.getElementById('stage'),photo=document.getElementById('photo'),countEl=document.getElementById('count');
+let K=5,img=null,pal=[],sel=0,fmt='CSS',run=0;
+function analyse(src,cols,rows){
+  const c=document.createElement('canvas');c.width=cols;c.height=rows;const x=c.getContext('2d',{willReadFrequently:true});
+  const ar=src.width/src.height,SA=stage.clientWidth/stage.clientHeight;let sw=src.width,sh=src.height,sx=0,sy=0;
+  if(ar>SA){sw=src.height*SA;sx=(src.width-sw)/2}else{sh=src.width/SA;sy=(src.height-sh)/2}
+  x.drawImage(src,sx,sy,sw,sh,0,0,cols,rows);
+  const d=x.getImageData(0,0,cols,rows).data,cells=[];for(let i=0;i<cols*rows;i++)cells.push([d[i*4],d[i*4+1],d[i*4+2]]);
+  const c2=document.createElement('canvas');c2.width=c2.height=72;const x2=c2.getContext('2d',{willReadFrequently:true});x2.drawImage(src,0,0,72,72);
+  const d2=x2.getImageData(0,0,72,72).data,px=[];for(let i=0;i<d2.length;i+=4)px.push([d2[i],d2[i+1],d2[i+2]]);
+  const C=kmeans(px,K),cnt=C.map(()=>0);px.forEach(p=>cnt[near(p,C)]++);
+  const order=C.map((c,i)=>i).sort((a,b)=>lum(C[b])-lum(C[a]));
+  pal=order.map(i=>({c:C[i],share:cnt[i]/px.length}));
+  const used=new Map();pal.forEach(p=>{let n=name(p.c);const u=used.get(n)||0;used.set(n,u+1);p.name=u===0?n:u===1?'Deep '+n.toLowerCase():n+' '+(u+1)});
+  const remap=new Map(order.map((o,j)=>[o,j]));
+  return cells.map((c,i)=>({c,i,k:remap.get(near(c,C))}));
+}
+function show(src,label){
+  const me=++run;img=src;document.getElementById('lbl').textContent=label||'Your photo';
+  stage.classList.remove('sorted');stage.querySelectorAll('.blk,.cap').forEach(e=>e.remove());
+  let url='';try{url=src.toDataURL?src.toDataURL('image/jpeg',.88):src.src}catch(e){}
+  photo.style.backgroundImage=`url(${url})`;photo.classList.remove('out');
+  const W=stage.clientWidth,H=stage.clientHeight,cols=W<600?16:32,b=W/cols,rows=Math.ceil(H/b);
+  const cells=analyse(src,cols,rows);
+  const els=cells.map(cell=>{const e=document.createElement('div');e.className='blk';e.style.width=e.style.height=Math.ceil(b)+'px';e.style.background=`rgb(${cell.c.map(Math.round)})`;e.style.transform=`translate(${(cell.i%cols)*b}px,${Math.floor(cell.i/cols)*b}px)`;e.style.opacity=0;stage.insertBefore(e,document.getElementById('lbl'));return e});
+  renderStrip(true);
+  const pad=18,gap=12,cw=(W-pad*2-gap*(K-1))/K,groups=pal.map(()=>[]);cells.forEach((c,i)=>groups[c.k].push(i));
+  const maxN=Math.max(...groups.map(g=>g.length));let b2=Math.floor(b);const per=()=>Math.max(1,Math.floor(cw/b2));
+  while(Math.ceil(maxN/per())*b2>H-pad*2-40&&b2>3)b2--;
+  const caps=pal.map((p,j)=>{const e=document.createElement('span');e.className='cap';e.textContent=Math.round(p.share*100)+'%';e.style.left=(pad+j*(cw+gap))+'px';e.style.top=pad+'px';stage.appendChild(e);return e});
+  const ord=[...els.keys()].sort(()=>Math.random()-.5),T=RM?0:1600,t0=performance.now();
+  setTimeout(()=>{if(me===run&&!RM)photo.classList.add('out')},T*.55);
+  (function tick(){
+    if(me!==run)return;
+    const p=T?Math.min(1,(performance.now()-t0)/T):1,n=Math.floor(p*ord.length);
+    for(let i=0;i<n;i++)els[ord[i]].style.opacity=1;
+    countEl.firstChild.textContent=Math.round(p*100);
+    if(p<1)requestAnimationFrame(tick);else{photo.classList.add('out');setTimeout(sortStep,RM?0:300)}
+  })();
+  function sortStep(){
+    if(me!==run)return;stage.classList.add('sorted');
+    groups.forEach((g,j)=>{g.sort((a,b)=>lum(cells[a].c)-lum(cells[b].c));const n=per(),x0=pad+j*(cw+gap)+(cw-n*b2)/2;
+      g.forEach((ci,r)=>{const e=els[ci];e.style.transitionDelay=RM?'0ms':Math.round(Math.random()*450)+'ms';e.style.width=e.style.height=b2+'px';e.style.transform=`translate(${x0+(r%n)*b2}px,${H-pad-40-(Math.floor(r/n)+1)*b2}px)`})});
+    setTimeout(()=>{if(me!==run)return;groups.forEach((g,j)=>g.forEach(ci=>{els[ci].style.transitionDelay='0ms';els[ci].style.background=hex(pal[j].c)}));caps.forEach(c=>c.classList.add('on'));renderStrip(false)},RM?0:1500);
+  }
+}
+const ink=c=>ratio(c,[255,255,255])>=ratio(c,[18,18,17])?'#fff':'#121211';
+const strip=document.getElementById('strip');
+function renderStrip(pending){
+  const Wd=['','One','Two','Three','Four','Five','Six'];document.getElementById('h2').textContent=`${Wd[pal.length]} colours`;
+  strip.innerHTML=pal.map((p,j)=>`<button class="sw" data-j="${j}" aria-pressed="${j===sel}" style="background:${hex(p.c)};color:${ink(p.c)};opacity:${pending?.3:1}"><span class="pc">${Math.round(p.share*100)}%</span><span class="n">${p.name}<code>${hex(p.c)}</code></span></button>`).join('');
+  strip.querySelectorAll('.sw').forEach(b=>{b.onclick=()=>{sel=+b.dataset.j;strip.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));detail();copyTxt(hex(pal[sel].c),`Copied ${hex(pal[sel].c)}`)}});
+  document.querySelectorAll('#mark i').forEach((m,i)=>m.style.background=pal[i]?hex(pal[i].c):'');
+  if(sel>=pal.length)sel=0;detail();exportOut();
+}
+function detail(){
+  const p=pal[sel];if(!p)return;const h=hex(p.c),wr=ratio(p.c,[255,255,255]),kr=ratio(p.c,[18,18,17]);
+  const big=document.getElementById('dBig');big.style.background=h;big.style.color=ink(p.c);
+  document.getElementById('dName').textContent=p.name;document.getElementById('dHex').textContent=h;
+  document.getElementById('dRgb').textContent=p.c.map(Math.round).join(', ');document.getElementById('dShare').textContent=Math.round(p.share*100)+'%';
+  const tag=r=>`${r.toFixed(2)} : 1<span class="pass ${r>=4.5?'ok':''}">${r>=7?'AAA':r>=4.5?'AA':r>=3?'Large text only':'Fails'}</span>`;
+  document.getElementById('dW').innerHTML=tag(wr);document.getElementById('dK').innerHTML=tag(kr);
+}
+const slug=s=>s.toLowerCase().replace(/\s+/g,'-');
+const F={CSS:()=>':root {\n'+pal.map(p=>`  --${slug(p.name)}: ${hex(p.c)};`).join('\n')+'\n}',
+ Tailwind:()=>'// tailwind.config.js\nmodule.exports = {\n  theme: {\n    extend: {\n      colors: {\n'+pal.map(p=>`        '${slug(p.name)}': '${hex(p.c)}',`).join('\n')+'\n      }\n    }\n  }\n}',
+ JSON:()=>JSON.stringify(pal.map(p=>({name:p.name,hex:hex(p.c),share:+p.share.toFixed(3)})),null,2)};
+const fmtEl=document.getElementById('fmt');
+fmtEl.innerHTML=Object.keys(F).map(k=>`<button role="tab" aria-selected="${k===fmt}">${k}</button>`).join('');
+fmtEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{fmt=b.textContent;fmtEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));exportOut()});
+function exportOut(){document.getElementById('out').textContent=F[fmt]()}
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1400)}
+function copyTxt(t,m){try{navigator.clipboard.writeText(t).then(()=>say(m),()=>say('Copying is blocked here'))}catch(e){say('Copying is blocked here')}}
+document.getElementById('copy').onclick=()=>copyTxt(F[fmt](),`Copied ${fmt}`);
+document.querySelectorAll('.dock [data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:RM?'auto':'smooth'}));
+document.querySelectorAll('.dock [data-k]').forEach(b=>b.onclick=()=>{K=+b.dataset.k;document.querySelectorAll('.dock [data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=0;show(img,document.getElementById('lbl').textContent)});
+document.getElementById('replay').onclick=()=>{stage.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});show(img,document.getElementById('lbl').textContent)};
+function load(file){if(!file||!file.type.startsWith('image/'))return;const im=new Image();im.onload=()=>{sel=0;show(im,'Your photo');stage.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};im.onerror=()=>say('That file could not be read as an image');im.src=URL.createObjectURL(file)}
+document.getElementById('file').onchange=e=>load(e.target.files[0]);
+['dragenter','dragover'].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.add('drop')}));
+['dragleave','drop'].forEach(t=>stage.addEventListener(t,e=>{e.preventDefault();stage.classList.remove('drop')}));
+stage.addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+document.getElementById('sample').onclick=()=>{sel=0;show(sample(),'Sunset')};
+let rt,lastW=0;const ro=new ResizeObserver(()=>{const w=stage.clientWidth;if(Math.abs(w-lastW)<8)return;const first=!lastW;lastW=w;if(first)return;clearTimeout(rt);rt=setTimeout(()=>img&&show(img,document.getElementById('lbl').textContent),200)});ro.observe(stage);
+show(sample(),'Sunset');
+}
+</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shelf — design books that taught me to see</title>
-<meta name="claude:search" content="Shelf is a visual reading list of 25 niche design books. Scrolling turns a tight pile of original typographic book covers into a wide fanned hand over a giant wordmark; any book opens into a reader with a short note. Big shelf names reveal fanned covers on hover, and an index lists every title. Editorial, cream and ink, like a design studio site.">
+<title>My design shelf</title>
+<meta name="claude:search" content="My design shelf is a visual reading list of 25 niche design books. Scrolling turns a tight pile of original typographic book covers into a wide fanned hand over a giant wordmark; any book opens into a reader with a short note. Big shelf names reveal fanned covers on hover, and an index lists every title. Editorial, cream and ink, like a design studio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
@@ -53,10 +53,10 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 .logo{font-weight:600;font-size:20px;letter-spacing:-.03em}
 .bar nav{display:flex;gap:18px}.bar nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.02em}
 .bar nav a:hover{color:var(--mute)}
-.intro{position:absolute;top:72px;left:max(4vw,16px);max-width:30ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;letter-spacing:-.015em;z-index:250;margin:0}
+.intro{position:absolute;top:clamp(24px,5vh,48px);left:max(4vw,16px);max-width:30ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;letter-spacing:-.015em;z-index:250;margin:0}
 .intro b{font-weight:600}
 .word{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(16px,3vh,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;z-index:1;pointer-events:none}
-.word h1{font-size:clamp(84px,21vw,330px);line-height:.78;font-weight:600;letter-spacing:-.065em;margin:0}
+.word h1{font-size:clamp(40px,9.4vw,150px);line-height:.86;white-space:nowrap;font-weight:500;letter-spacing:-.055em;margin:0}
 .word h1 sup{font-size:.28em;vertical-align:.95em;letter-spacing:0;margin-left:.04em}
 .word p{margin:0 0 .6em;font:500 clamp(13px,1.2vw,16px)/1.4 Inter,sans-serif;text-align:right}
 .hintS{position:absolute;right:max(4vw,16px);top:50%;font:12px 'DM Mono',monospace;color:var(--mute);writing-mode:vertical-rl;z-index:250;transition:opacity .3s}
@@ -66,10 +66,9 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 </style>
 <section class="stage" id="stage" aria-label="The pile">
   <div class="sticky">
-    <header class="bar"><span class="logo">Shelf®</span><nav><a href="#shelves">Shelves</a><a href="#index">Index</a></nav></header>
-    <p class="intro"><b>Shelf®</b> — twenty-five design books that taught me to think, make, design for people and look closer. Mostly the quiet ones. Pick one off the pile.</p>
+        <p class="intro">I keep coming back to these books. They taught me to think, make, design for people and look a little closer. Mostly the quiet ones. Pick one off the pile.</p>
     <div id="pile"></div>
-    <div class="word"><h1>Shelf<sup>®</sup></h1><p>25 books<br>4 shelves<br>© 2026</p></div>
+    <div class="word"><h1>My design shelf</h1><p>25 books<br>4 shelves</p></div>
     <span class="hintS" id="hintS">scroll ↓</span>
   </div>
 </section>
@@ -108,11 +107,11 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 .foot{padding:0 max(4vw,16px) 48px;max-width:1400px;margin:0 auto;font-size:14px;color:var(--mute)}
 </style>
 <section class="shelves" id="shelves">
-  <p class="meta">Four shelves</p>
+  <p class="meta">The shelves</p>
   <div id="shRows"></div>
 </section>
 <section class="index" id="index">
-  <p class="meta">The whole pile</p>
+  <p class="meta">Every book</p>
   <div class="rows" id="rows"></div>
 </section>
 <p class="foot">Covers are my own typographic takes, not the publishers’. Links go to Bookshop.org, which supports independent bookstores.</p>

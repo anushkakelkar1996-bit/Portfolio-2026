@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   },
   // Placeholder pages that aren't ready yet. Send visitors home instead
   // of showing [REPLACE] text. Remove a line once its page is real.
+  // Standalone static toys that live in /public.
+  async rewrites() {
+    return [{ source: "/pixel-posy", destination: "/pixel-posy/index.html" }];
+  },
   async redirects() {
     return [
       { source: "/about", destination: "/#about", permanent: false },

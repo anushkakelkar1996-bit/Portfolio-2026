@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Posy</title>
+<meta name="claude:search" content="A playful pixel-art flower vase builder in a retro arcade style. Pick a vase and a backdrop, add pixel flowers like daisies, tulips, roses and sunflowers, drag them into a bouquet, recolour them and save the arrangement as a picture card. Like a tiny bouquet maker or flower arranging toy with chunky 8-bit buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE: playful arcade toy, quick to pick up, delightful to fiddle with
+   IDEA: a flower stall inside an arcade cabinet: insert a vase, press buttons, get a bouquet
+   PICTURE: the live pixel stage itself, large, with chunky framed "screen"
+   COLOUR and TYPE: night-purple field, lime for actions, cream text, pink accent; Press Start 2P + Pixelify Sans
+   LAYOUT: modest title, stage left and control deck right; stacks to stage then controls under 860px */
+:root{color-scheme:dark;--bg:#231a45;--deep:#160f2e;--ink:#fff3dc;--dim:#b9acdf;--lime:#9be36b;--pink:#ff7aa8;--line:#0d0820;--card:#2e2358}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px)}
+.px{font-family:"Press Start 2P",monospace}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);background:var(--deep);border-bottom:3px solid var(--line)}
+.logo{color:var(--lime);font-size:14px}
+.hud{display:flex;gap:18px;font-size:11px;color:var(--lime)}
+.hud b{color:var(--ink);font-weight:400}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(20px,3.4vw,34px);line-height:1.3;margin:0 0 10px;text-wrap:balance;color:var(--ink)}
+.lede{margin:0 0 26px;color:var(--dim);max-width:60ch}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.screen{background:var(--deep);border:4px solid var(--line);box-shadow:8px 8px 0 var(--line);padding:10px}
+.bar{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);padding:2px 4px 10px}
+.bar i{font-style:normal;color:var(--lime)}
+#stage{display:block;width:100%;aspect-ratio:160/150;image-rendering:pixelated;cursor:grab;touch-action:none;outline:none;border:3px solid var(--line)}
+#stage:focus-visible{border-color:var(--lime)}
+#stage.drag{cursor:grabbing}
+.hint{font-size:14px;color:var(--dim);margin:10px 4px 0}
+.deck{display:grid;gap:18px}
+.box{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:14px}
+.box h2{font-size:10px;margin:0 0 12px;color:var(--pink);font-weight:400;line-height:1.4}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.chip{display:grid;justify-items:center;gap:4px;padding:8px 4px;background:var(--deep);color:var(--ink);border:3px solid var(--line);font:inherit;font-size:14px;line-height:1.1;cursor:pointer;min-height:44px}
+.chip canvas{width:40px;height:40px;image-rendering:pixelated}
+.chip:hover{border-color:var(--dim)}
+.chip[aria-pressed=true]{border-color:var(--lime);background:#3a2d70}
+.chip:focus-visible,.btn:focus-visible,.sw:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font-family:"Press Start 2P",monospace;font-size:10px;line-height:1.3;min-height:44px;padding:10px 14px;background:transparent;color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.btn.go{background:var(--lime);color:var(--line);border-color:var(--line)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.sw{width:36px;height:36px;border:3px solid var(--line);cursor:pointer;padding:0;box-shadow:3px 3px 0 var(--line)}
+.sw[aria-pressed=true]{outline:3px solid var(--lime);outline-offset:2px}
+.muted{color:var(--dim);font-size:15px;margin:0}
+label{display:block;font-size:15px;color:var(--dim);margin-bottom:6px}
+input{width:100%;font:16px "Pixelify Sans",sans-serif;padding:10px 12px;background:var(--deep);color:var(--ink);border:3px solid var(--line)}
+.modal{position:fixed;inset:0;background:rgba(13,8,32,.82);display:none;place-items:center;padding:16px;z-index:5}
+.modal.on{display:grid}
+.modal .box{max-width:520px;width:100%;text-align:center}
+.modal img{width:100%;image-rendering:pixelated;border:3px solid var(--line);display:block;margin-bottom:12px}
+.modal .row{justify-content:center}
+#msg{min-height:1.5em;color:var(--lime);font-size:15px;margin:10px 0 0}
+footer{padding:20px max(4vw,16px) 34px;color:var(--dim);font-size:14px;text-align:center}
+@media(max-width:600px){.hud{gap:10px;font-size:9px}.btn{font-size:9px;padding:10px}}
+</style>
+</head>
+<body>
+<header><span class="logo px">PIXEL POSY</span><div class="hud px"><span>SCORE <b id="score">000000</b></span><span>STEMS <b id="count">0/16</b></span></div></header>
+<main class="band">
+  <h1 class="px">Arrange a tiny bouquet</h1>
+  <p class="lede">Pick a vase, tap flowers to drop them in, then drag the blooms wherever they look best. Save it as a card when you're happy.</p>
+  <div class="grid">
+    <section class="screen" aria-label="Bouquet stage">
+      <div class="bar px"><span><i>●</i> ARRANGING</span><span id="vname">BLUE JUG</span></div>
+      <canvas id="stage" width="160" height="150" tabindex="0" aria-label="Pixel bouquet. Drag a flower to move it. With a flower selected, arrow keys nudge it and Delete removes it."></canvas>
+      <p class="hint">Drag a bloom to move it. Selected? Arrow keys nudge, Delete removes, Ctrl+Z undoes.</p>
+    </section>
+    <div class="deck">
+      <section class="box"><h2 class="px">1. VASE</h2><div class="chips" id="vases"></div></section>
+      <section class="box"><h2 class="px">2. ADD FLOWERS</h2><div class="chips" id="flowers"></div></section>
+      <section class="box" id="selbox"><h2 class="px">3. SELECTED BLOOM</h2>
+        <p class="muted" id="selnone">Tap a flower on the stage to recolour or move it.</p>
+        <div id="selctl" hidden><div class="row" id="swatches" style="margin-bottom:14px"></div>
+        <div class="row"><button class="btn" id="front">Front</button><button class="btn" id="back">Back</button><button class="btn" id="del">Remove</button></div></div>
+      </section>
+      <section class="box"><h2 class="px">4. BACKDROP AND CARD</h2>
+        <div class="chips" id="scenes" style="margin-bottom:14px"></div>
+        <label for="note">Card note</label><input id="note" maxlength="24" placeholder="for you, just because">
+      </section>
+      <div class="row"><button class="btn go" id="save">Save card</button><button class="btn" id="shuffle">Surprise me</button><button class="btn" id="undo">Undo</button><button class="btn" id="clear">Clear</button></div>
+    </div>
+  </div>
+</main>
+<footer>Every flower here is drawn pixel by pixel. Your bouquet stays in this browser.</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
+  <h2 class="px" id="mt">YOUR BOUQUET</h2><img id="out" alt="Your bouquet card">
+  <div class="row"><button class="btn go" id="copy">Copy image</button><button class="btn" id="closeM">Back</button></div>
+  <p id="msg">Right-click or long-press the picture to save it.</p>
+</div></div>
+<script>
+{
+const W=160,H=150,TY=126,MAX=16,OL='#1a1230';
+const $=id=>document.getElementById(id);
+const cv=$('stage'),cx=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* flower sprites: A main, B shade, L light, C centre, D centre dark */
+const K=[
+ {n:'Daisy',s:['....A....','.A.AAA.A.','..AAAAA..','.AACCCAB.','AAACDCABB','.AACCCAB.','..ABBBB..','.B.BBB.B.','....B....'],leaf:1,
+  v:[{A:'#fff8e7',B:'#cfc3e6',C:'#ffd23f',D:'#e08a1e'},{A:'#ffc3dd',B:'#e78fb5',C:'#ffd23f',D:'#e08a1e'},{A:'#d6c2ff',B:'#9f86e0',C:'#fff1a8',D:'#ffb347'}]},
+ {n:'Tulip',s:['A..A..A','AA.A.AB','AAAAABB','LAAAABB','LAAAABB','LAAAABB','.AAABB.','..ABB..'],leaf:1,
+  v:[{A:'#ff4b5c',B:'#b8253a',L:'#ff9aa2'},{A:'#ffd23f',B:'#d99a1c',L:'#fff1a8'},{A:'#a66cff',B:'#6b3fc2',L:'#d4b8ff'},{A:'#ff8a3d',B:'#c45a1c',L:'#ffc08a'}]},
+ {n:'Rose',s:['..AAAAA..','.AABBBAA.','AABAAABAA','ABALLABBA','ABAALBABA','AABBBBAAB','.AAAAABB.','..BBBBB..'],leaf:1,
+  v:[{A:'#ff7aa8',B:'#c94377',L:'#ffc3dd'},{A:'#e8364f',B:'#8f1630',L:'#ff8a9a'},{A:'#ffb38a',B:'#d9774f',L:'#ffe0c7'},{A:'#fff3dc',B:'#d6c2b0',L:'#ffffff'}]},
+ {n:'Sunflower',s:['...A.A.A...','..AAAAAAA..','.AAADDDAAA.','AAADCDCDAAA','.ADCDCDCDA.','AADDCDCDDAA','.ADCDCDCDA.','AAADCDCDAAA','.AAADDDAAB.','..ABBBBBB..','...B.B.B...'],leaf:1,
+  v:[{A:'#ffc928',B:'#e0901b',C:'#7a4422',D:'#3d2112'},{A:'#ff7a3d',B:'#c4471c',C:'#7a4422',D:'#3d2112'}]},
+ {n:'Lavender',s:['..A..','.LA..','.AAB.','..AB.','.LAA.','.AAB.','..AB.','.AAA.','.ABB.','..A..','..B..'],leaf:0,
+  v:[{A:'#a98bff',B:'#6b4fc9',L:'#d8c8ff'},{A:'#f0eaff',B:'#b7a8e0',L:'#ffffff'}]},
+ {n:'Forget-me-not',s:['.A....A..','ACA..ACA.','.A.A..A..','..ACA....','...A..A..','.....ACA.','......A..'],leaf:0,
+  v:[{A:'#7ec8ff',C:'#fff1a8'},{A:'#ff9ec7',C:'#fff1a8'},{A:'#fff8e7',C:'#ffd23f'}]},
+ {n:"Baby's breath",s:['.A...A...','A.A.A.A.A','.A...A.A.','...A.....','..A.A.A..','...A.A.A.','.A...A...','A.A......','.A.......'],leaf:0,
+  v:[{A:'#fff8e7'},{A:'#ffc3dd'}]},
+ {n:'Eucalyptus',s:['..AA...','.AALA..','..AA.AA','...AALA','.AA.AA.','ALAA...','.AA.AA.','...AALA','..A.AA.'],leaf:0,
+  v:[{A:'#8fc9a3',L:'#c6ecd0'},{A:'#6fae5b',L:'#b6e39b'}]}
+];
+/* vases: half-width profile over t (0 top to 1 bottom), colours, pattern */
+const V=[
+ {n:'Blue jug',h:34,f:t=>t<.1?8:t<.22?6:6+8*Math.sin(Math.PI*Math.min(1,(t-.22)/.85))+(t>.9?-2:0),c:['#4f7fe0','#2f4fa6','#9fc3ff','#fff3dc'],p:(x,y)=>y%7==3},
+ {n:'Clay pot',h:28,f:t=>t<.18?12:10.5-3.5*t,c:['#d9774f','#9a4a2a','#ffb38a','#fff1a8'],p:(x,y)=>y==11||y==13},
+ {n:'Glass jar',h:30,f:t=>t<.08?9:t>.9?10-(t-.9)*30:11,c:['#bfe6ff','#7fb5d9','#ffffff','#bfe6ff'],glass:1},
+ {n:'Bud vase',h:44,f:t=>t<.06?5:t<.45?3.5:3.5+6*Math.sin(Math.PI*(t-.45)/1.1),c:['#ff7aa8','#c94377','#ffc3dd','#fff3dc'],p:(x,y)=>y>22&&(x+y)%6==0&&y%3==0},
+ {n:'Moon mug',h:24,f:t=>t<.1?11:10,c:['#fff3dc','#cfc3e6','#ffffff','#a98bff'],p:(x,y)=>(x-1)**2+(y-12)**2<12&&!((x+1)**2+(y-11)**2<10),handle:1}
+];
+const SC=[
+ {n:'Arcade night',top:'#7a62c9',front:'#4d3a8f',edge:'#a48ef0'},
+ {n:'Sunny sill',top:'#c98a52',front:'#9a5f33',edge:'#e3ad78'},
+ {n:'Pink hour',top:'#7c3d6b',front:'#55264a',edge:'#a8578f'}
+];
+let st={vase:0,scene:0,note:'',stems:[]},sel=-1,undo=[],fx=[],drag=null,uid=1;
+const seed=()=>[[0,0,58,52,1],[1,1,84,40,1],[2,0,104,54,1],[3,0,72,30,1],[5,0,46,70,0],[7,0,116,74,0],[4,0,92,22,0]].map(([k,v,x,y,l])=>({k,v,x,y,leaf:l,id:uid++}));
+try{const s=JSON.parse(localStorage.getItem('pixelposy.v1'));if(s&&Array.isArray(s.stems)){st=s;uid=st.stems.reduce((m,o)=>Math.max(m,o.id||0),0)+1}else st.stems=seed()}catch(e){st.stems=seed()}
+const persist=()=>{try{localStorage.setItem('pixelposy.v1',JSON.stringify(st))}catch(e){}};
+const snap=()=>{undo.push(JSON.stringify(st));if(undo.length>40)undo.shift();$('undo').disabled=false};
+let rs=1;const rnd=()=>(rs=(rs*16807)%2147483647)/2147483647;
+const geom=()=>{const v=V[st.vase],by=TY+8,my=by-v.h;return{v,by,my,mouth:Math.round(v.f(0))}};
+function sprite(g,s,col,x0,y0,outline){
+  if(outline)for(let y=0;y<s.length;y++)for(let x=0;x<s[y].length;x++)if(s[y][x]!='.'){g.fillStyle=OL;g.fillRect(x0+x-1,y0+y,3,1);g.fillRect(x0+x,y0+y-1,1,3)}
+  for(let y=0;y<s.length;y++)for(let x=0;x<s[y].length;x++){const ch=s[y][x];if(ch=='.')continue;g.fillStyle=col[ch]||col.A;g.fillRect(x0+x,y0+y,1,1)}
+}
+const dims=k=>({w:K[k].s[0].length,h:K[k].s.length});
+function drawScene(g){
+  const s=st.scene;
+  if(s==0){g.fillStyle='#2b2150';g.fillRect(0,0,W,H);rs=7;for(let i=0;i<46;i++){g.fillStyle=i%6?'#6f5fb8':'#fff3dc';g.fillRect(rnd()*W|0,rnd()*TY|0,1,1)}
+    g.fillStyle='#fff3dc';for(let y=-8;y<=8;y++){const w=Math.round(Math.sqrt(64-y*y));g.fillRect(134-w,24+y,w*2,1)}g.fillStyle='#2b2150';for(let y=-7;y<=7;y++){const w=Math.round(Math.sqrt(49-y*y));g.fillRect(139-w,21+y,w*2,1)}}
+  else if(s==1){for(let x=0;x<W;x+=8){g.fillStyle=(x/8)%2?'#ffd99e':'#ffe3b3';g.fillRect(x,0,8,H)}
+    g.fillStyle='#fff8e7';g.fillRect(26,10,108,96);g.fillStyle='#8fd3ff';g.fillRect(30,14,100,88);g.fillStyle='#bfe6ff';g.fillRect(30,70,100,32);
+    g.fillStyle='#fff';[[40,28,18],[46,24,8],[92,44,22],[100,40,10]].forEach(([x,y,w])=>g.fillRect(x,y,w,5));g.fillStyle='#fff8e7';g.fillRect(78,14,4,88);g.fillRect(30,56,100,4)}
+  else{['#ff9ec7','#ffadb5','#ffbfa3','#ffcf96','#ffdc8f'].forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*26,W,26)});g.fillStyle='#fff1a8';for(let y=-16;y<=16;y++){if(y>2&&y%4==0)continue;const w=Math.round(Math.sqrt(256-y*y));g.fillRect(120-w,64+y,w*2,1)}}
+  const t=SC[s];g.fillStyle=t.top;g.fillRect(0,TY,W,12);g.fillStyle=t.edge;g.fillRect(0,TY,W,1);g.fillStyle=t.front;g.fillRect(0,TY+12,W,H-TY);g.fillStyle=OL;g.fillRect(0,TY+12,W,1);
+}
+function stemPath(o,G){
+  const {w,h}=dims(o.k),bx=80+Math.max(-(G.mouth-3),Math.min(G.mouth-3,Math.round((o.x-80)*.3))),by=G.my+5,hy=o.y+(h>>1),pts=[],seen={};
+  for(let i=0;i<=80;i++){const t=i/80,u=1-t,x=Math.round(u*u*bx+2*u*t*bx+t*t*o.x),y=Math.round(u*u*by+2*u*t*((by+hy)/2)+t*t*hy),k=x+','+y;if(!seen[k]){seen[k]=1;pts.push([x,y])}}
+  return pts;
+}
+function drawStems(g,G){
+  st.stems.forEach(o=>{const p=stemPath(o,G);g.fillStyle='#2f7a3a';p.forEach(([x,y])=>g.fillRect(x,y,1,1));
+    if(o.leaf){const [lx,ly]=p[Math.floor(p.length*.45)],d=o.x>=80?-1:1;g.fillStyle='#5fb84f';[[1,0],[2,0],[2,-1],[3,-1],[4,-1],[3,-2]].forEach(([a,b])=>g.fillRect(lx+a*d,ly+b,1,1))}});
+}
+function drawVase(g,G){
+  const {v,by,my}=G;g.fillStyle='rgba(13,8,32,.35)';g.fillRect(80-Math.round(v.f(.95))-3,by,Math.round(v.f(.95))*2+7,2);
+  if(v.handle){g.fillStyle=OL;g.fillRect(90,my+5,6,14);g.fillStyle=v.c[0];g.fillRect(91,my+6,4,12);g.fillStyle=OL;g.fillRect(91,my+8,2,8)}
+  for(let y=0;y<v.h;y++){const hw=Math.max(1,Math.round(v.f(y/v.h)));for(let x=-hw;x<=hw;x++){let c;
+    if(x==-hw||x==hw||y==0||y==v.h-1)c=OL;else if(y<3&&Math.abs(x)<hw-1)c=v.glass?'rgba(13,8,32,.15)':'#1a1230';else if(x<=-hw+2)c=v.c[2];else if(x>=hw*.45)c=v.c[1];else c=(v.p&&v.p(x,y))?v.c[3]:v.c[0];
+    if(v.glass&&c!=OL&&y>=3){c=y>v.h*.4?'rgba(127,200,255,.45)':'rgba(220,240,255,.18)';if(x==-hw+1||x==-hw+2)c='rgba(255,255,255,.55)'}
+    g.fillStyle=c;g.fillRect(80+x,my+y,1,1)}}
+}
+function render(g,showSel,tick){
+  const G=geom();drawScene(g);
+  if(V[st.vase].glass){drawVase(g,G);drawStems(g,G);G.v.glass&&drawGlassFront(g,G)}else{drawStems(g,G);drawVase(g,G)}
+  st.stems.forEach((o,i)=>{const {w,h}=dims(o.k),K0=K[o.k];sprite(g,K0.s,K0.v[o.v%K0.v.length],o.x-(w>>1),o.y-(h>>1),1);
+    if(showSel&&i==sel&&(calm||Math.floor(tick/400)%2==0)){g.fillStyle='#9be36b';const x0=o.x-(w>>1)-3,y0=o.y-(h>>1)-3,x1=x0+w+5,y1=y0+h+5;[[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{g.fillRect(Math.min(x,x+a*2),y,3,1);g.fillRect(x,Math.min(y,y+b*2),1,3)})}});
+  if(showSel)fx=fx.filter(p=>{p.l--;if(p.l<=0)return false;g.fillStyle=p.l%4<2?'#fff3dc':'#9be36b';const r=Math.round((18-p.l)/4);g.fillRect(p.x-r,p.y,1,1);g.fillRect(p.x+r,p.y,1,1);g.fillRect(p.x,p.y-r,1,1);g.fillRect(p.x,p.y+r,1,1);return true});
+}
+function drawGlassFront(g,G){const {v,my}=G;for(let y=3;y<v.h-1;y++){const hw=Math.round(v.f(y/v.h));g.fillStyle='rgba(255,255,255,.35)';g.fillRect(80-hw+1,my+y,1,1);g.fillStyle=OL;g.fillRect(80-hw,my+y,1,1);g.fillRect(80+hw,my+y,1,1)}g.fillStyle='#bfe6ff';g.fillRect(80-Math.round(v.f(0))+1,my,Math.round(v.f(0))*2-1,1);g.fillStyle=OL;g.fillRect(80-Math.round(v.f(.99)),my+v.h-1,Math.round(v.f(.99))*2+1,1)}
+function loop(t){render(cx,1,t);requestAnimationFrame(loop)}
+function clampO(o){const G=geom(),{w,h}=dims(o.k);o.x=Math.max((w>>1)+1,Math.min(W-(w>>1)-2,Math.round(o.x)));o.y=Math.max((h>>1)+2,Math.min(G.my-(h>>1)-3,Math.round(o.y)))}
+function score(){const s=st.stems,kinds=new Set(s.map(o=>o.k)).size,cols=new Set(s.map(o=>o.k+'-'+o.v)).size,sp=s.length?Math.max(...s.map(o=>o.x))-Math.min(...s.map(o=>o.x)):0;
+  $('score').textContent=String(s.length*120+kinds*350+cols*90+sp*5).padStart(6,'0');$('count').textContent=s.length+'/'+MAX}
+function ui(){
+  [...$('vases').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==st.vase));[...$('scenes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==st.scene));
+  $('vname').textContent=V[st.vase].n.toUpperCase();
+  [...$('flowers').children].forEach(b=>b.disabled=st.stems.length>=MAX);
+  const o=st.stems[sel];$('selnone').hidden=!!o;$('selctl').hidden=!o;
+  if(o){const K0=K[o.k];$('swatches').innerHTML=K0.v.map((c,i)=>`<button class="sw" style="background:${c.A}" aria-label="${K0.n} colour ${i+1}" aria-pressed="${i==o.v}" data-i="${i}"></button>`).join('');$('selbox').querySelector('h2').textContent='3. SELECTED: '+K0.n.toUpperCase()}
+  else $('selbox').querySelector('h2').textContent='3. SELECTED BLOOM';
+  $('undo').disabled=!undo.length;score();persist();
+}
+function mini(draw){const c=document.createElement('canvas');c.width=c.height=20;draw(c.getContext('2d'));return c}
+V.forEach((v,i)=>{const b=document.createElement('button');b.className='chip';b.append(mini(g=>{const s=Math.min(1,18/v.h);g.save();g.translate(10,19);g.scale(s,s);g.translate(-80,-(TY+8));const keep=st.vase;st.vase=i;drawVase(g,geom());st.vase=keep;g.restore()}),v.n);
+  b.onclick=()=>{if(st.vase==i)return;snap();st.vase=i;st.stems.forEach(clampO);ui()};$('vases').append(b)});
+K.forEach((k,i)=>{const b=document.createElement('button');b.className='chip';b.append(mini(g=>{const {w,h}=dims(i);sprite(g,k.s,k.v[0],10-(w>>1),10-(h>>1),1)}),k.n);b.onclick=()=>add(i);$('flowers').append(b)});
+SC.forEach((s,i)=>{const b=document.createElement('button');b.className='chip';b.append(mini(g=>{const keep=st.scene;st.scene=i;g.save();g.scale(20/W,20/W);drawScene(g);g.restore();st.scene=keep}),s.n);b.onclick=()=>{snap();st.scene=i;ui()};$('scenes').append(b)});
+function add(k){if(st.stems.length>=MAX)return;snap();const G=geom(),a=Math.random()*Math.PI-Math.PI,r=14+Math.random()*30;
+  const o={k,v:Math.floor(Math.random()*K[k].v.length),x:80+Math.cos(a)*r*1.3,y:G.my-12+Math.sin(a)*r,leaf:K[k].leaf&&Math.random()<.7?1:0,id:uid++};clampO(o);st.stems.push(o);sel=st.stems.length-1;
+  if(!calm)for(let i=0;i<4;i++)fx.push({x:o.x+(i%2?6:-6),y:o.y+(i<2?-5:5),l:18});ui()}
+const pt=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+function hit(p){for(let i=st.stems.length-1;i>=0;i--){const o=st.stems[i],{w,h}=dims(o.k);if(Math.abs(p.x-o.x)<=(w>>1)+4&&Math.abs(p.y-o.y)<=(h>>1)+4)return i}return-1}
+cv.addEventListener('pointerdown',e=>{const p=pt(e),i=hit(p);sel=i;if(i>=0){drag={dx:st.stems[i].x-p.x,dy:st.stems[i].y-p.y,moved:0};cv.setPointerCapture(e.pointerId);cv.classList.add('drag')}ui()});
+cv.addEventListener('pointermove',e=>{if(!drag||sel<0)return;const p=pt(e),o=st.stems[sel];if(!drag.moved){snap();drag.moved=1}o.x=p.x+drag.dx;o.y=p.y+drag.dy;clampO(o)});
+const end=()=>{if(drag){drag=null;cv.classList.remove('drag');ui()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+function remove(){if(sel<0)return;snap();st.stems.splice(sel,1);sel=-1;ui()}
+function layer(d){if(sel<0)return;snap();const [o]=st.stems.splice(sel,1);if(d>0)st.stems.push(o);else st.stems.unshift(o);sel=d>0?st.stems.length-1:0;ui()}
+function doUndo(){if(!undo.length)return;st=JSON.parse(undo.pop());sel=-1;$('note').value=st.note||'';ui()}
+cv.addEventListener('keydown',e=>{const o=st.stems[sel];if(!o)return;const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(m){e.preventDefault();const s=e.shiftKey?4:1;o.x+=m[0]*s;o.y+=m[1]*s;clampO(o);persist()}else if(e.key=='Delete'||e.key=='Backspace'){e.preventDefault();remove()}});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&e.target.tagName!='INPUT'){e.preventDefault();doUndo()}if(e.key=='Escape')$('modal').classList.remove('on')});
+$('swatches').onclick=e=>{const b=e.target.closest('.sw');if(!b||sel<0)return;snap();st.stems[sel].v=+b.dataset.i;ui()};
+$('front').onclick=()=>layer(1);$('back').onclick=()=>layer(-1);$('del').onclick=remove;$('undo').onclick=doUndo;
+$('clear').onclick=()=>{if(!st.stems.length)return;snap();st.stems=[];sel=-1;ui()};
+$('shuffle').onclick=()=>{snap();st.vase=Math.floor(Math.random()*V.length);st.stems=[];sel=-1;const n=6+Math.floor(Math.random()*5),G=geom();
+  for(let i=0;i<n;i++){const k=Math.floor(Math.random()*K.length),t=n>1?i/(n-1):.5,o={k,v:Math.floor(Math.random()*K[k].v.length),x:80+(t-.5)*96+(Math.random()-.5)*10,y:G.my-14-Math.sin(t*Math.PI)*32-Math.random()*14,leaf:K[k].leaf&&Math.random()<.6?1:0,id:uid++};clampO(o);st.stems.push(o)}
+  st.stems.sort((a,b)=>a.y-b.y);ui()};
+$('note').value=st.note||'';$('note').oninput=e=>{st.note=e.target.value;persist()};
+let blob=null;
+$('save').onclick=async()=>{try{await document.fonts.load('28px "Press Start 2P"')}catch(e){}
+  const S=6,c=document.createElement('canvas');c.width=W*S;c.height=H*S+170;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  const lo=document.createElement('canvas');lo.width=W;lo.height=H;render(lo.getContext('2d'),0,0);g.drawImage(lo,0,0,W*S,H*S);
+  g.fillStyle='#160f2e';g.fillRect(0,H*S,c.width,170);g.fillStyle='#9be36b';g.fillRect(0,H*S,c.width,6);
+  g.textAlign='center';g.fillStyle='#fff3dc';g.font='28px "Press Start 2P", monospace';g.fillText((st.note||'a bouquet for you').toUpperCase(),c.width/2,H*S+80);
+  g.fillStyle='#b9acdf';g.font='16px "Press Start 2P", monospace';const d=new Date();g.fillText('PIXEL POSY · '+st.stems.length+' STEMS · '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear(),c.width/2,H*S+128);
+  $('out').src=c.toDataURL('image/png');c.toBlob(b=>blob=b);$('msg').textContent='Right-click or long-press the picture to save it.';$('modal').classList.add('on');$('copy').focus()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);$('msg').textContent='Copied. Paste it anywhere.'}catch(e){$('msg').textContent='Copying is blocked here. Right-click or long-press the picture instead.'}};
+$('closeM').onclick=()=>$('modal').classList.remove('on');$('modal').onclick=e=>{if(e.target.id=='modal')$('modal').classList.remove('on')};
+st.stems.forEach(clampO);ui();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

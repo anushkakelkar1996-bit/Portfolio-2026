@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   },
   // Placeholder pages that aren't ready yet. Send visitors home instead
   // of showing [REPLACE] text. Remove a line once its page is real.
+  // Cue (motion library) is a static page in public/cue. Serve it at /cue.
+  async rewrites() {
+    return [
+      { source: "/cue", destination: "/cue/index.html" },
+      { source: "/books", destination: "/books/index.html" },
+    ];
+  },
   async redirects() {
     return [
       { source: "/about", destination: "/#about", permanent: false },

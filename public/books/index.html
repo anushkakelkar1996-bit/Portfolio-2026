@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My design shelf</title>
+<meta name="claude:search" content="My design shelf is a visual reading list of 25 niche design books. Scrolling turns a tight pile of original typographic book covers into a wide fanned hand over a giant wordmark; any book opens into a reader with a short note. Big shelf names reveal fanned covers on hover, and an index lists every title. Editorial, cream and ink, like a design studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial and bold, warm underneath; a studio-site take on a reading list.
+   IDEA: a pile of books dropped on a table that fans into a hand of cards as you scroll.
+   PICTURE: large original typographic covers, scroll-driven, over a giant wordmark.
+   COLOUR and TYPE: Cue's tokens (paper, ink, stone; navy, rust, moss, brick); Inter cv11 ss01, DM Mono for numbers.
+   LAYOUT: sticky scroll stage, big shelf rows, index, reader overlay. */
+:root{color-scheme:light dark;
+/* tokens: colour */--bg:light-dark(#fcfcfb,#121211);--card:light-dark(#fdfcfa,#1a1a18);--ink:light-dark(#141311,#efede8);--soft:light-dark(#5e5b55,#b5b1a9);--mute:#8f8b83;--ring:light-dark(rgba(20,19,17,.1),rgba(255,255,255,.1));--tint:light-dark(#f4f3ef,#222220);--pill:light-dark(rgba(241,240,236,.82),rgba(255,255,255,.06));--navy:light-dark(#2c4a7c,#9db3dc);--moss:light-dark(#2e6b4f,#86c5a6);--brick:light-dark(#9a3b3b,#e39a9a);
+/* tokens: type */--t-sm:13px;--t-base:15px;--t-md:16.5px;--t-lg:20px;--t-xl:clamp(32px,4vw,44px);
+/* tokens: shape */--r-sm:10px;--r-md:16px;--r-lg:22px;--r-pill:999px;--sh:0 0 0 1px var(--ring),0 1px 2px rgba(20,19,17,.03);--sh-float:0 0 0 1px rgba(20,19,17,.07),0 6px 20px -8px rgba(20,19,17,.18);
+/* tokens: motion (the page and every export read these) */--ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-overshoot:cubic-bezier(.34,1.56,.64,1);--dur-fast:200ms;--dur-base:320ms}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit;font-feature-settings:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 16px;border:0;border-radius:var(--r-pill);background:var(--pill);box-shadow:var(--sh-float);font-size:var(--t-base);color:var(--ink);transition:transform var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:28px;padding:0 10px;font-size:var(--t-sm);color:var(--soft);background:var(--card);box-shadow:var(--sh)}.btn.sm:hover{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--pill);max-width:100%}
+.seg button{border:0;background:none;min-height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--t-sm);color:var(--mute);transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.list{display:grid}
+.list button{position:relative;border:0;background:none;padding:0 0 0 16px;min-height:34px;text-align:left;font-size:var(--t-md);color:var(--mute);transition:color var(--dur-fast) var(--ease-standard)}
+.list button::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;border-radius:2px;background:var(--ink);transform:translateY(-50%);transition:height var(--dur-base) var(--ease-standard)}
+.list button:hover,.list button[aria-pressed=true]{color:var(--ink)}.list button[aria-pressed=true]::before{height:16px}
+.meta{font-size:var(--t-sm);color:var(--mute)}
+.kbd{font:12px 'DM Mono',monospace;color:var(--mute);background:var(--card);box-shadow:var(--sh);border-radius:var(--r-pill);padding:2px 8px}
+.panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+@property --lift{syntax:'<length>';inherits:false;initial-value:0px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{height:420vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:22px max(4vw,16px);z-index:300}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.03em}
+.bar nav{display:flex;gap:18px}.bar nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.02em}
+.bar nav a:hover{color:var(--mute)}
+.intro{position:absolute;top:clamp(24px,5vh,48px);left:max(4vw,16px);max-width:30ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;letter-spacing:-.015em;z-index:250;margin:0}
+.intro b{font-weight:600}
+.word{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(16px,3vh,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;z-index:1;pointer-events:none}
+.word h1{font-size:clamp(40px,9.4vw,150px);line-height:.86;white-space:nowrap;font-weight:500;letter-spacing:-.055em;margin:0}
+.word h1 sup{font-size:.28em;vertical-align:.95em;letter-spacing:0;margin-left:.04em}
+.word p{margin:0 0 .6em;font:500 clamp(13px,1.2vw,16px)/1.4 Inter,sans-serif;text-align:right}
+.hintS{position:absolute;right:max(4vw,16px);top:50%;font:12px 'DM Mono',monospace;color:var(--mute);writing-mode:vertical-rl;z-index:250;transition:opacity .3s}
+.bk{--w:clamp(138px,19vw,262px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:2/3;margin:calc(var(--w)*-.9) 0 0 calc(var(--w)/-2);transform-origin:50% 270%;transition:--lift .35s var(--ease-overshoot);cursor:pointer;container-type:inline-size;border:0;padding:0;background:none}
+.bk:hover,.bk:focus-visible{--lift:-34px}
+.bk .cv{box-shadow:0 1px 1px rgba(20,19,17,.1),0 22px 44px -20px rgba(20,19,17,.5)}
+</style>
+<section class="stage" id="stage" aria-label="The pile">
+  <div class="sticky">
+        <p class="intro">I keep coming back to these books. They taught me to think, make, design for people and look a little closer. Mostly the quiet ones. Pick one off the pile.</p>
+    <div id="pile"></div>
+    <div class="word"><h1>My design shelf</h1><p>25 books<br>4 shelves</p></div>
+    <span class="hintS" id="hintS">scroll ↓</span>
+  </div>
+</section>
+
+<style>
+/* covers, sized to their own width */
+.cv{position:absolute;inset:0;border-radius:1.6cqw 3.6cqw 3.6cqw 1.6cqw;overflow:hidden;background:var(--bg);color:var(--fg);padding:7cqw 7cqw 7cqw 9.6cqw;display:flex;flex-direction:column;text-align:left;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01"}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.6cqw;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.14) 60%,transparent)}
+.cv .t{font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.cv .a{margin-top:auto;font:4.4cqw 'DM Mono',monospace;opacity:.8}
+.v0 .t{font-size:10.8cqw}
+.v1 .big{font-size:60cqw;line-height:.8;font-weight:500;letter-spacing:-.06em;color:var(--ac)}.v1 .t{font-size:6.8cqw;margin-top:auto}.v1 .a{margin-top:3cqw}
+.v2 .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12cqw;max-height:72%}.v2 .rule{position:absolute;right:7cqw;top:7cqw;bottom:7cqw;width:.8cqw;background:var(--ac)}
+.v3 .c{width:64%;aspect-ratio:1;border-radius:50%;background:var(--ac);margin:8% auto 0}.v3 .t{font-size:7.6cqw;margin-top:auto;text-align:center}.v3 .a{margin-top:3cqw;text-align:center}
+.v4{background:repeating-linear-gradient(180deg,var(--bg) 0 9cqw,var(--ac) 9cqw 10cqw)}.v4 .t{font-size:9.2cqw;background:var(--bg);padding:2.4cqw 3cqw 3cqw;margin:-2.4cqw -3cqw 0;align-self:flex-start}.v4 .a{background:var(--bg);align-self:flex-start;padding:1.6cqw 3cqw;margin-left:-3cqw}
+.v5 .fr2{position:absolute;inset:5.6cqw 5.6cqw 5.6cqw 8cqw;border:.6cqw solid var(--ac)}.v5 .t{font-size:8cqw;text-align:center;margin:auto 4cqw 0}.v5 .a{text-align:center;margin:4cqw 0 auto}
+</style>
+
+<style>
+.shelves{padding:clamp(48px,8vw,120px) max(4vw,16px) 24px;max-width:1400px;margin:0 auto}
+.shelves>.meta,.index>.meta{margin:0 0 18px}
+.sh{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;border:0;background:none;text-align:left;padding:clamp(14px,2vw,22px) 0;box-shadow:0 1px 0 var(--ring);color:var(--ink);transition:color var(--dur-base) var(--ease-standard),padding var(--dur-base) var(--ease-standard)}
+.sh span{font:13px 'DM Mono',monospace;color:var(--mute)}
+.sh b{font-size:clamp(30px,6vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.sh small{font-size:14px;color:var(--mute)}
+.sh:hover{padding-left:16px}.sh:hover b{color:var(--navy)}
+.peek{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:400}
+.peek .bk{--w:130px;position:absolute;left:0;top:0;margin:0;transform-origin:50% 120%;transition:transform .45s var(--ease-overshoot),opacity .25s}
+@media(hover:none){.peek{display:none}}
+.index{padding:clamp(40px,6vw,80px) max(4vw,16px);max-width:1400px;margin:0 auto}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}
+.rows button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;align-items:baseline;text-align:left;border:0;background:none;padding:12px 0;box-shadow:0 1px 0 var(--ring);color:var(--ink)}
+.rows button span{font:12px 'DM Mono',monospace;color:var(--mute)}
+.rows b{font-weight:400}.rows small{grid-column:2;color:var(--mute);font-size:var(--t-sm)}
+.rows button:hover b{color:var(--navy)}
+.foot{padding:0 max(4vw,16px) 48px;max-width:1400px;margin:0 auto;font-size:14px;color:var(--mute)}
+</style>
+<section class="shelves" id="shelves">
+  <p class="meta">The shelves</p>
+  <div id="shRows"></div>
+</section>
+<section class="index" id="index">
+  <p class="meta">Every book</p>
+  <div class="rows" id="rows"></div>
+</section>
+<p class="foot">Covers are my own typographic takes, not the publishers’. Links go to Bookshop.org, which supports independent bookstores.</p>
+<div class="peek" id="peek"></div>
+
+<style>
+.rd{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-standard)}
+.rd.on{opacity:1;pointer-events:auto}
+.rdIn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:980px;width:100%}
+.rdCv{--w:min(320px,38vw);position:relative;width:var(--w);aspect-ratio:2/3;container-type:inline-size}
+.rdCv .cv{box-shadow:0 30px 60px -24px rgba(20,19,17,.55)}
+.rdTx{display:grid;gap:14px;align-content:center}
+.rdTx .num{font:13px 'DM Mono',monospace;color:var(--mute)}
+.rdTx h2{font-size:clamp(30px,4.2vw,56px);line-height:1;letter-spacing:-.045em;font-weight:500}
+.rdTx .au{margin:0;color:var(--soft);font-size:var(--t-md)}
+.rdTx .why{margin:6px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:32ch}
+.rdTx .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rdTx a.btn{text-decoration:none;padding:0 16px}
+.x{position:absolute;top:20px;right:max(4vw,16px)}
+@media(max-width:700px){.rdIn{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.rdCv{--w:min(200px,52vw)}.rdTx .why{margin-inline:auto}.rdTx .acts{justify-content:center}}
+</style>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT">
+  <button class="btn sm x" id="rdX">Close</button>
+  <div class="rdIn">
+    <div class="rdCv" id="rdCv"></div>
+    <div class="rdTx">
+      <span class="num" id="rdN"></span>
+      <h2 id="rdT"></h2>
+      <p class="au" id="rdA"></p>
+      <p class="why" id="rdW"></p>
+      <div class="acts"><a class="btn" id="rdL" target="_blank" rel="noopener">Find it on Bookshop ↗</a><button class="btn sm" id="rdP" aria-label="Previous book">←</button><button class="btn sm" id="rdNx" aria-label="Next book">→</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const SH={Thinking:'Ways of thinking',Craft:'Craft, type and form',Screens:'Screens and people',Culture:'Beauty and responsibility'};
+const B=[
+['Speculative Everything','Anthony Dunne & Fiona Raby','Thinking','Design as a way to ask “what if”, not only to make things easier to buy.'],
+['Could Should Might Don’t','Nick Foster','Thinking','Why our pictures of the future are usually wrong, and how to think about it better.'],
+['The Invention of Design','Maggie Gram','Thinking','Where the idea of “design” came from, and why it means so many things now.'],
+['Notes on the Synthesis of Form','Christopher Alexander','Thinking','The short, strange book behind pattern languages and, quietly, design systems.'],
+['Thinking in Systems','Donella Meadows','Thinking','Not about design, but you’ll never see a product as one screen again.'],
+['How Buildings Learn','Stewart Brand','Thinking','Buildings keep changing after they’re built. So does everything we ship.'],
+['Designing Programmes','Karl Gerstner','Craft','Design as rules that make layouts. Generative design, decades early.'],
+['Detail in Typography','Jost Hochuli','Craft','A tiny book about the spaces between letters, words and lines.'],
+['The Form of the Book','Jan Tschichold','Craft','Calm, classic layout, from a modernist who changed his mind.'],
+['A Co-Program for Graphic Design','David Reinfurt','Craft','What it means to teach, and do, graphic design right now.'],
+['The Shape of Design','Frank Chimero','Craft','Short and warm. About why we make things, not how.'],
+['Making and Breaking the Grid','Timothy Samara','Craft','Learn the grid properly, then learn when to leave it.'],
+['Envisioning Information','Edward Tufte','Craft','How to put a lot on a page and keep it clear.'],
+['Calm Technology','Amber Case','Screens','Technology that stays quiet until you need it.'],
+['Design for Real Life','Eric Meyer & Sara Wachter-Boettcher','Screens','Designing for people on their worst day, not just their best.'],
+['Mismatch','Kat Holmes','Screens','Exclusion as a design problem, and inclusion as a way to make better things.'],
+['The Best Interface Is No Interface','Golden Krishna','Screens','A funny, cranky case against putting a screen on everything.'],
+['Designing Interactions','Bill Moggridge','Screens','The people who invented the mouse, the desktop and the laptop, in their own words.'],
+['In Praise of Shadows','Jun’ichirō Tanizaki','Culture','A short essay on dimness, patina and the beauty of the imperfect.'],
+['Wabi-Sabi for Artists, Designers, Poets & Philosophers','Leonard Koren','Culture','A small book about beauty that is imperfect, impermanent and incomplete.'],
+['Lo—TEK','Julia Watson','Culture','Indigenous technologies built with nature, not against it.'],
+['Caps Lock','Ruben Pater','Culture','How capitalism shaped graphic design, and how to work differently.'],
+['Ways of Seeing','John Berger','Culture','A thin classic on how images shape what we believe.'],
+['Ruined by Design','Mike Monteiro','Culture','Design isn’t neutral. A loud, necessary reminder.'],
+['As Little Design as Possible','Sophie Lovell','Culture','Dieter Rams’ work, and the quiet idea of “less, but better”.']
+];
+const PAL=[['#2c4a7c','#f3efe6','#e8b07a'],['#b4501a','#fbf4ea','#2a1d14'],['#e9e4d8','#141311','#b4501a'],['#2e6b4f','#eef1e8','#d9c98a'],['#1c1b19','#f1efea','#9db3dc'],['#9a3b3b','#f8efe6','#f1c9a5'],['#d9d1ee','#1d2448','#2c4a7c'],['#f1d9a8','#2a1d14','#2e6b4f']];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=i=>String(i+1).padStart(2,'0');
+function cover(i){
+  const b=B[i],[bg,fg,ac]=PAL[(i*3)%PAL.length],v=i%6,t=esc(b[0]),a=esc(b[1]);
+  const inner=[`<span class="t">${t}</span><span class="a">${a}</span>`,
+   `<span class="big">${t[0]}</span><span class="t">${t}</span><span class="a">${a}</span>`,
+   `<span class="rule"></span><span class="t">${t}</span><span class="a">${a}</span>`,
+   `<span class="c"></span><span class="t">${t}</span><span class="a">${a}</span>`,
+   `<span class="t">${t}</span><span class="a">${a}</span>`,
+   `<span class="fr2"></span><span class="t">${t}</span><span class="a">${a}</span>`][v];
+  return `<span class="cv v${v}" style="--bg:${bg};--fg:${fg};--ac:${ac}">${inner}</span>`;
+}
+const link=b=>'https://bookshop.org/search?keywords='+encodeURIComponent(b[0]+' '+b[1].split(' & ')[0]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n=B.length,ROT=[-3,6,-8,4,-12,9];
+
+/* the pile */
+const pile=document.getElementById('pile');
+pile.innerHTML=B.map((b,i)=>`<button class="bk" data-i="${i}" aria-label="${esc(b[0])} by ${esc(b[1])}">${cover(i)}</button>`).join('');
+const cards=[...pile.children];
+const stage=document.getElementById('stage'),word=document.querySelector('.word'),intro=document.querySelector('.intro'),hintS=document.getElementById('hintS');
+const cl=x=>x<0?0:x>1?1:x,ez=x=>1-Math.pow(1-cl(x),3);
+function frame(){
+  const r=stage.getBoundingClientRect(),span=r.height-innerHeight;
+  const p=RM?.62:cl(-r.top/span);
+  const a=ez(p/.22),b=ez((p-.24)/.36),c=ez((p-.64)/.36);
+  cards.forEach((el,i)=>{
+    const t=i/(n-1)-.5,sr=ROT[i%6]*(i<6?1:.35);
+    const rot=sr*(1-b)+t*118*b+t*46*c;
+    const y=(1-a)*10-b*40-c*40,s=.92+.08*a;
+    el.style.transform=`translateY(${y}px) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(3)}) translateY(var(--lift))`;
+    el.style.zIndex=b>.5?10+i:10+n-i;
+  });
+  word.style.transform=`translateY(${(1-a)*45}%)`;word.style.opacity=.15+.85*a;
+  intro.style.opacity=1-b*.9;hintS.style.opacity=p>.05?0:1;
+}
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+if(!RM)cards.forEach((el,i)=>el.animate([{opacity:0,translate:'0 80px'},{opacity:1,translate:'0 0'}],{duration:700,delay:Math.min(i,8)*60,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}));
+cards.forEach(el=>el.onclick=()=>open(+el.dataset.i,el));
+
+/* shelves with fanned peek */
+const shEl=document.getElementById('shRows'),peek=document.getElementById('peek');
+shEl.innerHTML=Object.entries(SH).map(([k,v],j)=>`<button class="sh" data-s="${k}"><span>0${j+1}</span><b>${v}</b><small>${B.filter(b=>b[2]===k).length} books</small></button>`).join('');
+let px=0,py=0,pk=[];
+function showPeek(s){
+  const ids=B.map((b,i)=>i).filter(i=>B[i][2]===s).slice(0,4);
+  peek.innerHTML=ids.map(i=>`<span class="bk">${cover(i)}</span>`).join('');pk=[...peek.children];
+  requestAnimationFrame(()=>pk.forEach((el,k)=>{el.style.transform=`translate(${k*26}px,0) rotate(${(k-1.5)*11}deg)`}));
+}
+function hidePeek(){pk.forEach(el=>{el.style.opacity=0;el.style.transform='rotate(0) scale(.8)'})}
+shEl.querySelectorAll('.sh').forEach(r=>{
+  r.onmouseenter=()=>showPeek(r.dataset.s);r.onmouseleave=hidePeek;
+  r.onclick=()=>{const i=B.findIndex(b=>b[2]===r.dataset.s);open(i,null,r.dataset.s)};
+});
+addEventListener('pointermove',e=>{px=e.clientX+28;py=e.clientY-120;peek.style.transform=`translate(${px}px,${py}px)`},{passive:true});
+
+/* index */
+const rowsEl=document.getElementById('rows');
+rowsEl.innerHTML=B.map((b,i)=>`<button data-i="${i}"><span>${num(i)}</span><b>${esc(b[0])}</b><small>${esc(b[1])}</small></button>`).join('');
+rowsEl.querySelectorAll('button').forEach(r=>r.onclick=()=>open(+r.dataset.i,null));
+
+/* reader */
+const rd=document.getElementById('rd'),rdCv=document.getElementById('rdCv');
+let cur=0,list=B.map((_,i)=>i),last=null;
+function fill(i){
+  const b=B[i];cur=i;
+  rdCv.innerHTML=cover(i);
+  document.getElementById('rdN').textContent=`No. ${num(i)} · ${SH[b[2]]}`;
+  document.getElementById('rdT').textContent=b[0];
+  document.getElementById('rdA').textContent=b[1];
+  document.getElementById('rdW').textContent=b[3];
+  document.getElementById('rdL').href=link(b);
+}
+function open(i,src,shelf){
+  last=document.activeElement;list=shelf?B.map((_,j)=>j).filter(j=>B[j][2]===shelf):B.map((_,j)=>j);
+  fill(i);rd.classList.add('on');document.getElementById('rdX').focus({preventScroll:true});
+  if(RM)return;
+  if(src){
+    const a=src.getBoundingClientRect(),z=rdCv.getBoundingClientRect();
+    rdCv.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px) scale(${a.width/z.width}) rotate(-8deg)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,0,0,1)'});
+  }else rdCv.animate([{transform:'translateY(40px) rotate(-6deg)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'});
+}
+function step(d){
+  const k=(list.indexOf(cur)+d+list.length)%list.length;fill(list[k]);
+  if(!RM)rdCv.animate([{transform:`translateX(${d*60}px) rotate(${d*8}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,0,0,1)'});
+}
+function close(){rd.classList.remove('on');last&&last.focus&&last.focus({preventScroll:true})}
+document.getElementById('rdX').onclick=close;
+document.getElementById('rdP').onclick=()=>step(-1);
+document.getElementById('rdNx').onclick=()=>step(1);
+rd.addEventListener('click',e=>{if(e.target===rd)close()});
+addEventListener('keydown',e=>{if(!rd.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typed — a font made of characters</title>
+<meta name="claude:search" content="Typed is a small pixel typeface drawn entirely in ASCII and box-drawing characters. Type a word and it renders live; switch how each pixel is drawn (blocks, connected lines, the letter itself, shading or binary), watch characters glitch near the cursor, and copy the result as plain text for a README, terminal or post. Cream and ink, like a specimen sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, crafted, a type specimen with a sense of humour.
+   IDEA: a typeface where every pixel is a typed character.
+   PICTURE: the live word, large, drawn in characters on a calm stage; cursor glitches it.
+   COLOUR and TYPE: Cue's tokens; DM Mono for the glyph grid, Inter for UI.
+   LAYOUT: one column: title, stage, controls, specimen. */
+:root{color-scheme:light dark;
+/* tokens: colour */--bg:light-dark(#fcfcfb,#121211);--card:light-dark(#fdfcfa,#1a1a18);--ink:light-dark(#141311,#efede8);--soft:light-dark(#5e5b55,#b5b1a9);--mute:#8f8b83;--ring:light-dark(rgba(20,19,17,.1),rgba(255,255,255,.1));--tint:light-dark(#f4f3ef,#222220);--pill:light-dark(rgba(241,240,236,.82),rgba(255,255,255,.06));--navy:light-dark(#2c4a7c,#9db3dc);--moss:light-dark(#2e6b4f,#86c5a6);--brick:light-dark(#9a3b3b,#e39a9a);
+/* tokens: type */--t-sm:13px;--t-base:15px;--t-md:16.5px;--t-lg:20px;--t-xl:clamp(32px,4vw,44px);
+/* tokens: shape */--r-sm:10px;--r-md:16px;--r-lg:22px;--r-pill:999px;--sh:0 0 0 1px var(--ring),0 1px 2px rgba(20,19,17,.03);--sh-float:0 0 0 1px rgba(20,19,17,.07),0 6px 20px -8px rgba(20,19,17,.18);
+/* tokens: motion (the page and every export read these) */--ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-overshoot:cubic-bezier(.34,1.56,.64,1);--dur-fast:200ms;--dur-base:320ms}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit;font-feature-settings:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 16px;border:0;border-radius:var(--r-pill);background:var(--pill);box-shadow:var(--sh-float);font-size:var(--t-base);color:var(--ink);transition:transform var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:28px;padding:0 10px;font-size:var(--t-sm);color:var(--soft);background:var(--card);box-shadow:var(--sh)}.btn.sm:hover{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--pill);max-width:100%}
+.seg button{border:0;background:none;min-height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--t-sm);color:var(--mute);transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.list{display:grid}
+.list button{position:relative;border:0;background:none;padding:0 0 0 16px;min-height:34px;text-align:left;font-size:var(--t-md);color:var(--mute);transition:color var(--dur-fast) var(--ease-standard)}
+.list button::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;border-radius:2px;background:var(--ink);transform:translateY(-50%);transition:height var(--dur-base) var(--ease-standard)}
+.list button:hover,.list button[aria-pressed=true]{color:var(--ink)}.list button[aria-pressed=true]::before{height:16px}
+.meta{font-size:var(--t-sm);color:var(--mute)}
+.kbd{font:12px 'DM Mono',monospace;color:var(--mute);background:var(--card);box-shadow:var(--sh);border-radius:var(--r-pill);padding:2px 8px}
+.panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(4vw,16px);display:grid;gap:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.head h1{font-size:clamp(32px,4vw,44px);line-height:1.05;letter-spacing:-.04em}
+.head p{margin:8px 0 0;color:var(--soft);max-width:46ch}
+.stage{position:relative;padding:clamp(16px,3vw,32px);min-height:260px;display:grid;align-items:center;overflow:hidden}
+.stage canvas{display:block;width:100%;cursor:crosshair}
+.ctl{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto;gap:12px;align-items:center;padding:12px}
+.ctl input[type=text]{min-height:44px;border:0;border-radius:var(--r-pill);background:var(--tint);padding:0 18px;font:16px 'DM Mono',monospace;color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+.ctl input[type=text]:focus{outline:2px solid var(--navy);outline-offset:2px}
+.size{display:flex;align-items:center;gap:10px;font-size:var(--t-sm);color:var(--mute)}
+.size input{-webkit-appearance:none;appearance:none;width:110px;height:32px;background:none}
+.size input::-webkit-slider-runnable-track{height:2px;background:var(--ring)}
+.size input::-moz-range-track{height:2px;background:var(--ring)}
+.size input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px rgba(20,19,17,.18),0 2px 4px rgba(20,19,17,.12)}
+.size input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px rgba(20,19,17,.18),0 2px 4px rgba(20,19,17,.12)}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.note{font-size:var(--t-sm);color:var(--mute);margin:0}
+@media(max-width:760px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <header class="head">
+    <div><h1>Typed</h1><p>A tiny typeface where every pixel is a character you could type. Write something, pick how it’s drawn, and copy it anywhere plain text goes.</p></div>
+    <p class="meta">Design + code · Type · 2026</p>
+  </header>
+
+  <section class="panel stage" aria-label="Live preview"><canvas id="cv" role="img" aria-label="Your text drawn in ASCII characters"></canvas></section>
+
+  <section class="panel ctl" aria-label="Controls">
+    <input type="text" id="txt" value="DESIGN IN PIXELS" maxlength="40" aria-label="Your text" spellcheck="false" autocomplete="off">
+    <div class="seg" id="styles" role="group" aria-label="Drawing style"></div>
+    <label class="size">Size <input type="range" id="sz" min="8" max="22" value="14" aria-label="Character size"></label>
+  </section>
+
+  <div class="bar2">
+    <p class="note" id="note">Move your cursor over the letters. Letters, numbers and ! ? . , - ' : work.</p>
+    <button class="btn" id="copy">Copy as text <span class="kbd">⌘C</span></button>
+  </div>
+
+<style>
+.spec{padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.spec canvas{display:block;width:100%}
+</style>
+  <section class="panel spec" aria-label="Specimen">
+    <p class="meta">The whole alphabet, 5 × 7</p>
+    <canvas id="sp" role="img" aria-label="The full Typed alphabet A to Z and 0 to 9"></canvas>
+  </section>
+</main>
+
+<script>
+{
+const G={A:'.xxx.x...xx...xxxxxxx...xx...xx...x',B:'xxxx.x...xx...xxxxx.x...xx...xxxxx.',C:'.xxxxx....x....x....x....x.....xxxx',D:'xxxx.x...xx...xx...xx...xx...xxxxx.',E:'xxxxxx....x....xxxx.x....x....xxxxx',F:'xxxxxx....x....xxxx.x....x....x....',G:'.xxxxx....x....x..xxx...xx...x.xxxx',H:'x...xx...xx...xxxxxxx...xx...xx...x',I:'xxxxx..x....x....x....x....x..xxxxx',J:'..xxx...x....x....x....x.x..x..xx..',K:'x...xx..x.x.x..xx...x.x..x..x.x...x',L:'x....x....x....x....x....x....xxxxx',M:'x...xxx.xxx.x.xx.x.xx...xx...xx...x',N:'x...xxx..xx.x.xx..xxx...xx...xx...x',O:'.xxx.x...xx...xx...xx...xx...x.xxx.',P:'xxxx.x...xx...xxxxx.x....x....x....',Q:'.xxx.x...xx...xx...xx.x.xx..x..xx.x',R:'xxxx.x...xx...xxxxx.x.x..x..x.x...x',S:'.xxxxx....x.....xxx.....x....xxxxx.',T:'xxxxx..x....x....x....x....x....x..',U:'x...xx...xx...xx...xx...xx...x.xxx.',V:'x...xx...xx...xx...xx...x.x.x...x..',W:'x...xx...xx...xx.x.xx.x.xxx.xxx...x',X:'x...xx...x.x.x...x...x.x.x...xx...x',Y:'x...xx...x.x.x...x....x....x....x..',Z:'xxxxx....x...x...x...x...x....xxxxx',
+'0':'.xxx.x...xx..xxx.x.xxx..xx...x.xxx.','1':'..x...xx....x....x....x....x...xxx.','2':'.xxx.x...x....x...x...x...x...xxxxx','3':'xxxx.....x....x.xxx.....x....xxxxx.','4':'...x...xx..x.x.x..x.xxxxx...x....x.','5':'xxxxxx....xxxx.....x....xx...x.xxx.','6':'.xxx.x....x....xxxx.x...xx...x.xxx.','7':'xxxxx....x...x...x...x....x....x...','8':'.xxx.x...xx...x.xxx.x...xx...x.xxx.','9':'.xxx.x...xx...x.xxxx....x....x.xxx.',
+'!':'..x....x....x....x....x.........x..','?':'.xxx.x...x....x...x...x.........x..','.':'................................x..',',':'.........................x...x.....','-':'...............xxxxx...............',"'":'..x....x...........................',':':'.......x...................x.......',' ':'...................................'};
+const BOX=['■','┃','━','┗','┃','┃','┏','┣','━','┛','━','┻','┓','┫','┳','╋'];
+const RAMP='@%#*+=',GL='!<>-_\\/[]{}=+*^?#%&';
+const STY=[['block','Blocks'],['lines','Lines'],['self','Letters'],['shade','Shade'],['bits','Binary']];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+let style='block';
+
+function layout(text,maxCols){
+  const per=Math.max(1,Math.floor((maxCols+1)/6)),words=text.toUpperCase().split(' '),lines=[];let cur='';
+  for(const w of words){const t=cur?cur+' '+w:w;if(t.length<=per)cur=t;else{if(cur)lines.push(cur);cur=w.slice(0,per);let r=w.slice(per);while(r){lines.push(cur);cur=r.slice(0,per);r=r.slice(per)}}}
+  lines.push(cur);
+  const W=Math.max(...lines.map(l=>l.length))*6-1,H=lines.length*9-2,on=new Map();
+  lines.forEach((l,li)=>[...l].forEach((c,ci)=>{const g=G[c]||G['?'];for(let k=0;k<35;k++)if(g[k]==='x')on.set((li*9+Math.floor(k/5))*10000+ci*6+k%5,c)}));
+  return{W,H,on};
+}
+const has=(g,x,y)=>g.on.has(y*10000+x);
+function glyphAt(g,x,y,c,t,st){
+  if(st==='block')return'█';
+  if(st==='lines'){const m=(has(g,x,y-1)?1:0)|(has(g,x+1,y)?2:0)|(has(g,x,y+1)?4:0)|(has(g,x-1,y)?8:0);if(m)return BOX[m];if(has(g,x+1,y-1)||has(g,x-1,y+1))return'╱';if(has(g,x-1,y-1)||has(g,x+1,y+1))return'╲';return'■'}
+  if(st==='self')return c.toLowerCase()===c?c:c.toLowerCase();
+  if(st==='shade')return RAMP[Math.floor(((x+y)*.18+t*.003))%RAMP.length];
+  return((x*7+y*13+Math.floor(t/180))%5<2)?'1':'0';
+}
+function toText(g){
+  const out=[];for(let y=0;y<g.H;y++){let s='';for(let x=0;x<g.W;x++){const c=g.on.get(y*10000+x);s+=c?glyphAt(g,x,y,c,0,style):' '}out.push(s.replace(/\s+$/,''))}
+  return out.join('\n');
+}
+function renderer(cv,opts){
+  const ctx=cv.getContext('2d');let g=null,cw=0,chh=0,fs=14,born=new Map(),mouse=null,t0=0;
+  function size(text){
+    fs=opts.size();ctx.font=`${fs}px 'DM Mono', ui-monospace, monospace`;cw=ctx.measureText('M').width||fs*.6;chh=fs*1.02;
+    const W=cv.clientWidth||cv.parentElement.clientWidth,cols=Math.floor(W/cw);
+    g=layout(text,cols);
+    const dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=Math.max(1,(g.H+2)*chh)*dpr;cv.style.height=(g.H+2)*chh+'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    t0=performance.now();born=new Map();if(opts.intro&&!RM)g.on.forEach((c,k)=>born.set(k,t0+(k%10000)*9+Math.random()*220));
+  }
+  function draw(t){
+    if(!g)return;
+    const W=cv.clientWidth,ox=Math.max(0,(W-g.W*cw)/2);
+    ctx.clearRect(0,0,W,cv.height);ctx.font=`${fs}px 'DM Mono', ui-monospace, monospace`;ctx.textBaseline='top';
+    const ink=css('--ink'),mute=css('--mute'),navy=css('--navy');
+    for(let y=0;y<g.H;y++)for(let x=0;x<g.W;x++){
+      const k=y*10000+x,c=g.on.get(k),px=ox+x*cw,py=chh+y*chh;
+      if(!c){if(opts.dots){ctx.fillStyle=mute;ctx.globalAlpha=.28;ctx.fillText('·',px,py);ctx.globalAlpha=1}continue}
+      let ch=glyphAt(g,x,y,c,t,style),col=ink;
+      const b=born.get(k);if(b&&t<b){ch=GL[(Math.random()*GL.length)|0];col='#b4501a'}
+      if(mouse&&!RM){const d=Math.hypot(mouse.x-px,mouse.y-py);if(d<fs*4&&Math.random()<.55-d/(fs*9)){ch=GL[(Math.random()*GL.length)|0];col=navy}}
+      ctx.fillStyle=col;ctx.fillText(ch,px,py);
+    }
+  }
+  cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse={x:e.clientX-r.left,y:e.clientY-r.top}});
+  cv.addEventListener('pointerleave',()=>mouse=null);
+  return{size,draw,get g(){return g}};
+}
+const inp=document.getElementById('txt'),szEl=document.getElementById('sz');
+const main=renderer(document.getElementById('cv'),{size:()=>+szEl.value,dots:true,intro:true});
+const spec=renderer(document.getElementById('sp'),{size:()=>Math.max(6,Math.min(10,innerWidth/120)),dots:false,intro:false});
+const clean=v=>v.toUpperCase().replace(/[^A-Z0-9!?.,\-': ]/g,'');
+function rebuild(){const v=clean(inp.value)||' ';main.size(v);spec.size('ABCDEFGHIJKLM NOPQRSTUVWXYZ 0123456789 !?.,-\':')}
+const st=document.getElementById('styles');
+st.innerHTML=STY.map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===style}">${v}</button>`).join('');
+st.querySelectorAll('button').forEach(b=>b.onclick=()=>{style=b.dataset.k;st.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));main.size(clean(inp.value)||' ')});
+inp.addEventListener('input',()=>{const p=inp.selectionStart;inp.value=clean(inp.value);try{inp.setSelectionRange(p,p)}catch(e){}main.size(clean(inp.value)||' ')});
+szEl.addEventListener('input',rebuild);
+const ro=new ResizeObserver(rebuild);ro.observe(document.querySelector('.stage'));
+function loop(t){main.draw(t);spec.draw(t);if(!RM)requestAnimationFrame(loop)}
+rebuild();RM?loop(0):requestAnimationFrame(loop);
+const cp=document.getElementById('copy'),note=document.getElementById('note');
+function copy(){
+  const txt=toText(main.g);
+  try{navigator.clipboard.writeText(txt).then(()=>{cp.firstChild.textContent='Copied ';setTimeout(()=>cp.firstChild.textContent='Copy as text ',1400)},()=>{note.textContent='Copying was blocked in this view. Open the page in its own tab and try again.'})}catch(e){}
+}
+cp.onclick=copy;
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='c'&&document.activeElement!==inp&&!getSelection().toString()){e.preventDefault();copy()}});
+}
+</script>
+</body>
+</html>

@@ -384,3 +384,22 @@
 /* page top spacing matches the HCP case */
 .tzb-page.main.cs { padding-top: 0 !important; }
 .tzb-page .tag .tzb-ctx { font-family: var(--font-inter, Inter), system-ui, sans-serif; font-size: 12.5px; }
+
+/* ===== Static desktop screens drawn at the same scale as the live prototypes
+   (a 1200px app window shown at 880px), each with the real app top bar ===== */
+@media (min-width: 961px) {
+  .tzb-page .hf .tzb-desk { width: 1200px !important; max-width: none !important; zoom: 0.7333; min-height: 600px; box-sizing: border-box; }
+  .tzb-page .hf .vid .vin:has(.tzb-desk), .tzb-page .hf .nvid:has(> .tzb-desk) { overflow: visible; }
+}
+.tzb-page .tzb-apptop { display: flex; align-items: center; gap: 28px; height: 60px; margin: -10px -24px 16px; padding: 0 24px; border-bottom: 1px solid #eef1ef; font-family: Inter, system-ui, sans-serif; font-size: 13.5px; color: #5f6b65; }
+.tzb-page .vcard.tzb-desk .tzb-apptop { margin: -10px -26px 16px; padding: 0 26px; }
+.tzb-page .nvc.big.tzb-desk .tzb-apptop { margin: -10px -30px 18px; padding: 0 30px; }
+.tzb-page .tzb-apptop img { height: 18px; width: auto; display: block; }
+.tzb-page .tzb-apptop nav { display: flex; gap: 24px; align-self: stretch; }
+.tzb-page .tzb-apptop nav span { position: relative; display: inline-flex; align-items: center; white-space: nowrap; }
+.tzb-page .tzb-apptop nav .on { color: #1f3b30; font-weight: 600; }
+.tzb-page .tzb-apptop nav .on::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; border-radius: 2px; background: #2e6b4f; }
+/* row overflow menu and help link in the care plan */
+.tzb-page .tzb-rowmenu { display: grid; place-items: center; width: 20px; height: 28px; color: #9aa39e; }
+.tzb-page .hx-frame { display: flex; flex-direction: column; }
+@media (min-width: 961px) { .tzb-page .hf .tzb-desk { min-height: 0; padding-bottom: 32px !important; } }

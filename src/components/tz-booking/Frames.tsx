@@ -82,3 +82,15 @@ export function MeChip({ who = "client" }: { who?: "client" | "therapist" }) {
     </span>
   );
 }
+
+// In-app top bar for static desktop screens: wordmark, tabs, search, bell, profile.
+export function AppTop({ who = "client", active }: { who?: "client" | "therapist"; active: string }) {
+  const tabs = who === "therapist" ? ["Today", "Schedule", "Clients", "Messages"] : ["Home", "Care plan", "Find a therapist", "Messages"];
+  return (
+    <div className="tzb-apptop">
+      <img src={WORDMARK} alt="Therapize" />
+      <nav>{tabs.map((t) => <span key={t} className={t === active ? "on" : ""}>{t}</span>)}</nav>
+      <NavRight who={who} />
+    </div>
+  );
+}

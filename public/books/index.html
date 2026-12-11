@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shelf — design books that taught me to see</title>
-<meta name="claude:search" content="Shelf is a curated collection of 25 niche design books, shown as a fanned stack of original typographic covers you can flick through, flip open for a short note, and filter by shelf. A large typographic sentence with numbered dots leads into four shelves: ways of thinking, craft, screens and people, and beauty and responsibility. Calm, cream and ink, like a designer's reading list.">
+<meta name="claude:search" content="Shelf is a visual reading list of 25 niche design books. Scrolling turns a tight pile of original typographic book covers into a wide fanned hand over a giant wordmark; any book opens into a reader with a short note. Big shelf names reveal fanned covers on hover, and an index lists every title. Editorial, cream and ink, like a design studio site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
 <style>
-/* VOICE: quiet, warm, a little playful; a designer's reading list.
-   IDEA: a pile of books on a desk that you pick up, flick through and open.
-   PICTURE: a fanned stack of original typographic covers, each in the house palette.
+/* VOICE: editorial and bold, warm underneath; a studio-site take on a reading list.
+   IDEA: a pile of books dropped on a table that fans into a hand of cards as you scroll.
+   PICTURE: large original typographic covers, scroll-driven, over a giant wordmark.
    COLOUR and TYPE: Cue's tokens (paper, ink, stone; navy, rust, moss, brick); Inter cv11 ss01, DM Mono for numbers.
-   LAYOUT: sticky sidebar with shelves; statement panel; stack + reading card; numbered index. */
+   LAYOUT: sticky scroll stage, big shelf rows, index, reader overlay. */
 :root{color-scheme:light dark;
 /* tokens: colour */--bg:light-dark(#fcfcfb,#121211);--card:light-dark(#fdfcfa,#1a1a18);--ink:light-dark(#141311,#efede8);--soft:light-dark(#5e5b55,#b5b1a9);--mute:#8f8b83;--ring:light-dark(rgba(20,19,17,.1),rgba(255,255,255,.1));--tint:light-dark(#f4f3ef,#222220);--pill:light-dark(rgba(241,240,236,.82),rgba(255,255,255,.06));--navy:light-dark(#2c4a7c,#9db3dc);--moss:light-dark(#2e6b4f,#86c5a6);--brick:light-dark(#9a3b3b,#e39a9a);
 /* tokens: type */--t-sm:13px;--t-base:15px;--t-md:16.5px;--t-lg:20px;--t-xl:clamp(32px,4vw,44px);
@@ -40,115 +40,112 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 .kbd{font:12px 'DM Mono',monospace;color:var(--mute);background:var(--card);box-shadow:var(--sh);border-radius:var(--r-pill);padding:2px 8px}
 .panel{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh)}
 
+@property --lift{syntax:'<length>';inherits:false;initial-value:0px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.page{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(24px,4vw,56px) max(4vw,16px)}
-.side{position:sticky;top:48px;align-self:start;display:grid;gap:28px}
-.orb{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 32%),conic-gradient(from 200deg,#cbd7ec,#eadcd0,#d3e6dc,#dcd6ee,#cbd7ec);box-shadow:inset -5px -7px 12px rgba(44,74,124,.22),inset 3px 3px 8px rgba(255,255,255,.8),0 6px 14px rgba(20,19,17,.08)}
-.side h1{font-size:var(--t-lg);letter-spacing:-.01em;line-height:1.3}
-.side p{margin:4px 0 0;color:var(--soft);font-size:var(--t-base)}
-.lbl{font-size:14px;color:var(--mute);margin-bottom:8px}
-.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin:0}
-.status i{width:7px;height:7px;border-radius:50%;background:var(--rust,#b4501a);box-shadow:0 0 0 3px rgba(180,80,26,.18)}
-@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.side{position:static;gap:20px}.list{display:flex;flex-wrap:wrap;gap:0 20px}}
+.stage{height:420vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:baseline;padding:22px max(4vw,16px);z-index:300}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.03em}
+.bar nav{display:flex;gap:18px}.bar nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.02em}
+.bar nav a:hover{color:var(--mute)}
+.intro{position:absolute;top:72px;left:max(4vw,16px);max-width:30ch;font-size:clamp(17px,1.6vw,21px);line-height:1.45;letter-spacing:-.015em;z-index:250;margin:0}
+.intro b{font-weight:600}
+.word{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(16px,3vh,32px);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;z-index:1;pointer-events:none}
+.word h1{font-size:clamp(84px,21vw,330px);line-height:.78;font-weight:600;letter-spacing:-.065em;margin:0}
+.word h1 sup{font-size:.28em;vertical-align:.95em;letter-spacing:0;margin-left:.04em}
+.word p{margin:0 0 .6em;font:500 clamp(13px,1.2vw,16px)/1.4 Inter,sans-serif;text-align:right}
+.hintS{position:absolute;right:max(4vw,16px);top:50%;font:12px 'DM Mono',monospace;color:var(--mute);writing-mode:vertical-rl;z-index:250;transition:opacity .3s}
+.bk{--w:clamp(138px,19vw,262px);position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:2/3;margin:calc(var(--w)*-.9) 0 0 calc(var(--w)/-2);transform-origin:50% 270%;transition:--lift .35s var(--ease-overshoot);cursor:pointer;container-type:inline-size;border:0;padding:0;background:none}
+.bk:hover,.bk:focus-visible{--lift:-34px}
+.bk .cv{box-shadow:0 1px 1px rgba(20,19,17,.1),0 22px 44px -20px rgba(20,19,17,.5)}
 </style>
-<div class="page">
-<aside class="side">
-  <span class="orb" aria-hidden="true"></span>
-  <div><h1>Shelf</h1><p>Design books that taught me to see. Mostly the quiet ones.</p></div>
-  <div><div class="lbl">Shelves</div><div class="list" id="filters" role="group" aria-label="Filter by shelf"></div></div>
-  <p class="status"><i></i><span id="count">25 books · 4 shelves</span></p>
-</aside>
-
-<main>
-<style>
-.say{padding:clamp(24px,4vw,44px);margin-bottom:20px}
-.say h2{font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.035em;max-width:18ch}
-.say h2 .m{color:var(--mute)}
-.dot{position:relative;display:inline-grid;place-items:center;width:.62em;height:.62em;margin:0 .14em 0 .04em;vertical-align:.06em;border:0;border-radius:50%;background:var(--brick);color:transparent;font-size:inherit;padding:0;transition:transform var(--dur-base) var(--ease-overshoot)}
-.dot:nth-of-type(2){background:var(--navy)}.dot:nth-of-type(3){background:var(--moss)}.dot:nth-of-type(4){background:#b4501a}
-.dot:hover,.dot[aria-pressed=true]{transform:scale(1.25)}
-.dot sup{position:absolute;top:-1.05em;left:50%;transform:translateX(-50%);font:12px 'DM Mono',monospace;color:var(--mute);letter-spacing:0}
-.dot .tip{position:absolute;bottom:calc(100% + 26px);left:50%;transform:translate(-50%,6px);white-space:nowrap;font:400 13px Inter,sans-serif;letter-spacing:0;color:var(--ink);background:var(--card);box-shadow:var(--sh-float);border-radius:var(--r-pill);padding:6px 12px;opacity:0;pointer-events:none;transition:opacity var(--dur-fast) var(--ease-standard),transform var(--dur-fast) var(--ease-standard)}
-.dot:hover .tip,.dot:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
-.say p{margin:18px 0 0;color:var(--soft);max-width:44ch}
-</style>
-<section class="panel say">
-  <h2>Books that taught me to <button class="dot" data-s="Thinking"><sup>1</sup><span class="tip">Ways of thinking</span>1</button>think, <button class="dot" data-s="Craft"><sup>2</sup><span class="tip">Craft, type and form</span>2</button>make, <button class="dot" data-s="Screens"><sup>3</sup><span class="tip">Screens and people</span>3</button>design for people <span class="m">and</span> <button class="dot" data-s="Culture"><sup>4</sup><span class="tip">Beauty and responsibility</span>4</button>look closer.</h2>
-  <p>Flick through the pile, open a book for a short note, or tap a dot to pull one shelf.</p>
+<section class="stage" id="stage" aria-label="The pile">
+  <div class="sticky">
+    <header class="bar"><span class="logo">Shelf®</span><nav><a href="#shelves">Shelves</a><a href="#index">Index</a></nav></header>
+    <p class="intro"><b>Shelf®</b> — twenty-five design books that taught me to think, make, design for people and look closer. Mostly the quiet ones. Pick one off the pile.</p>
+    <div id="pile"></div>
+    <div class="word"><h1>Shelf<sup>®</sup></h1><p>25 books<br>4 shelves<br>© 2026</p></div>
+    <span class="hintS" id="hintS">scroll ↓</span>
+  </div>
 </section>
 
 <style>
-.desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;padding:8px;margin-bottom:20px}
-.pile{position:relative;min-height:470px;border-radius:var(--r-md);background:var(--tint);overflow:hidden;perspective:1400px;touch-action:pan-y}
-.bk{position:absolute;left:50%;top:50%;width:min(250px,58vw);aspect-ratio:2/3;margin:calc(min(250px,58vw)*-.75) 0 0 calc(min(250px,58vw)*-.5);transition:transform .55s var(--ease-standard),opacity .4s var(--ease-standard);cursor:grab;user-select:none;-webkit-user-select:none}
-.bk.drag{transition:none;cursor:grabbing}
-.in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s var(--ease-standard)}
-.bk.open .in{transform:rotateY(180deg)}
-.fr,.bs{position:absolute;inset:0;border-radius:6px 10px 10px 6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 1px 1px rgba(20,19,17,.08),0 18px 40px -18px rgba(20,19,17,.45)}
-.bs{transform:rotateY(180deg);background:var(--card);box-shadow:0 0 0 1px var(--ring),0 18px 40px -18px rgba(20,19,17,.45);padding:22px;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--soft)}
-.bs b{font-weight:500;color:var(--ink);font-size:16px;line-height:1.3}
-.bs a{margin-top:auto;color:var(--navy);text-decoration:none;font-size:13px}
-.bs a:hover{text-decoration:underline}
-.nav{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px;z-index:200}
-.nav .btn{padding:0 14px}
-.read{padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:14px}
-.read .num{font:13px 'DM Mono',monospace;color:var(--mute)}
-.read h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1}
-.read .au{color:var(--soft);margin:0}
-.read .why{margin:0;font-size:var(--t-md);line-height:1.55;max-width:34ch}
-.read .tag{align-self:flex-start;font-size:var(--t-sm);color:var(--soft);background:var(--pill);border-radius:var(--r-pill);padding:4px 12px}
-.read .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
-.hint{font-size:var(--t-sm);color:var(--mute);margin:0}
-@media(max-width:900px){.desk{grid-template-columns:minmax(0,1fr)}.pile{min-height:430px}}
-/* covers */
-.cv{position:absolute;inset:0;background:var(--bg);color:var(--fg);padding:18px 18px 18px 24px;display:flex;flex-direction:column;font-feature-settings:"cv11","ss01"}
-.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.12) 60%,transparent)}
+/* covers, sized to their own width */
+.cv{position:absolute;inset:0;border-radius:1.6cqw 3.6cqw 3.6cqw 1.6cqw;overflow:hidden;background:var(--bg);color:var(--fg);padding:7cqw 7cqw 7cqw 9.6cqw;display:flex;flex-direction:column;text-align:left;font-family:Inter,sans-serif;font-feature-settings:"cv11","ss01"}
+.cv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.6cqw;background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.14) 60%,transparent)}
 .cv .t{font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
-.cv .a{margin-top:auto;font:11px 'DM Mono',monospace;opacity:.8}
-.v0 .t{font-size:27px}
-.v1 .big{font-size:150px;line-height:.8;font-weight:500;letter-spacing:-.06em;color:var(--ac)}.v1 .t{font-size:17px;margin-top:auto}.v1 .a{margin-top:8px}
-.v2 .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:30px;max-height:72%}.v2 .rule{position:absolute;right:18px;top:18px;bottom:18px;width:2px;background:var(--ac)}
-.v3 .c{width:64%;aspect-ratio:1;border-radius:50%;background:var(--ac);margin:8% auto 0}.v3 .t{font-size:19px;margin-top:auto;text-align:center}.v3 .a{margin-top:8px;text-align:center}
-.v4{background:repeating-linear-gradient(180deg,var(--bg) 0 22px,var(--ac) 22px 25px)}.v4 .t{font-size:23px;background:var(--bg);padding:6px 8px 8px;margin:-6px -8px 0;align-self:flex-start}.v4 .a{background:var(--bg);align-self:flex-start;padding:4px 8px;margin-left:-8px}
-.v5 .fr2{position:absolute;inset:14px 14px 14px 20px;border:1.5px solid var(--ac)}.v5 .t{font-size:20px;text-align:center;margin:auto 10px 0}.v5 .a{text-align:center;margin:10px 0 auto}
+.cv .a{margin-top:auto;font:4.4cqw 'DM Mono',monospace;opacity:.8}
+.v0 .t{font-size:10.8cqw}
+.v1 .big{font-size:60cqw;line-height:.8;font-weight:500;letter-spacing:-.06em;color:var(--ac)}.v1 .t{font-size:6.8cqw;margin-top:auto}.v1 .a{margin-top:3cqw}
+.v2 .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12cqw;max-height:72%}.v2 .rule{position:absolute;right:7cqw;top:7cqw;bottom:7cqw;width:.8cqw;background:var(--ac)}
+.v3 .c{width:64%;aspect-ratio:1;border-radius:50%;background:var(--ac);margin:8% auto 0}.v3 .t{font-size:7.6cqw;margin-top:auto;text-align:center}.v3 .a{margin-top:3cqw;text-align:center}
+.v4{background:repeating-linear-gradient(180deg,var(--bg) 0 9cqw,var(--ac) 9cqw 10cqw)}.v4 .t{font-size:9.2cqw;background:var(--bg);padding:2.4cqw 3cqw 3cqw;margin:-2.4cqw -3cqw 0;align-self:flex-start}.v4 .a{background:var(--bg);align-self:flex-start;padding:1.6cqw 3cqw;margin-left:-3cqw}
+.v5 .fr2{position:absolute;inset:5.6cqw 5.6cqw 5.6cqw 8cqw;border:.6cqw solid var(--ac)}.v5 .t{font-size:8cqw;text-align:center;margin:auto 4cqw 0}.v5 .a{text-align:center;margin:4cqw 0 auto}
 </style>
-<section class="panel desk" aria-label="Book stack">
-  <div class="pile" id="pile">
-    <div class="nav"><button class="btn sm" id="prev" aria-label="Previous book">←</button><button class="btn sm" id="flip">Open</button><button class="btn sm" id="next" aria-label="Next book">→</button></div>
-  </div>
-  <div class="read" aria-live="polite">
-    <span class="num" id="rNum"></span>
-    <div><h3 id="rTitle"></h3><p class="au" id="rAuthor"></p></div>
-    <p class="why" id="rWhy"></p>
-    <span class="tag" id="rShelf"></span>
-    <div class="acts"><a class="btn sm" id="rLink" href="#" target="_blank" rel="noopener">Find it on Bookshop ↗</a></div>
-    <p class="hint">Drag the top book aside, or use ← and →. Click it to open.</p>
-  </div>
-</section>
 
 <style>
-.idx{padding:clamp(18px,3vw,28px)}
-.idx>.meta{margin:0 0 10px}
+.shelves{padding:clamp(48px,8vw,120px) max(4vw,16px) 24px;max-width:1400px;margin:0 auto}
+.shelves>.meta,.index>.meta{margin:0 0 18px}
+.sh{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:baseline;gap:12px;width:100%;border:0;background:none;text-align:left;padding:clamp(14px,2vw,22px) 0;box-shadow:0 1px 0 var(--ring);color:var(--ink);transition:color var(--dur-base) var(--ease-standard),padding var(--dur-base) var(--ease-standard)}
+.sh span{font:13px 'DM Mono',monospace;color:var(--mute)}
+.sh b{font-size:clamp(30px,6vw,84px);font-weight:500;letter-spacing:-.05em;line-height:1}
+.sh small{font-size:14px;color:var(--mute)}
+.sh:hover{padding-left:16px}.sh:hover b{color:var(--navy)}
+.peek{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:400}
+.peek .bk{--w:130px;position:absolute;left:0;top:0;margin:0;transform-origin:50% 120%;transition:transform .45s var(--ease-overshoot),opacity .25s}
+@media(hover:none){.peek{display:none}}
+.index{padding:clamp(40px,6vw,80px) max(4vw,16px);max-width:1400px;margin:0 auto}
 .rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:32px}
-.rows button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 10px;align-items:baseline;text-align:left;border:0;background:none;padding:12px 0;box-shadow:0 1px 0 var(--ring);color:var(--ink);transition:color var(--dur-fast) var(--ease-standard)}
+.rows button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:2px 10px;align-items:baseline;text-align:left;border:0;background:none;padding:12px 0;box-shadow:0 1px 0 var(--ring);color:var(--ink)}
 .rows button span{font:12px 'DM Mono',monospace;color:var(--mute)}
-.rows button small{grid-column:2;color:var(--mute);font-size:var(--t-sm)}
-.rows button:hover b,.rows button[aria-current=true] b{color:var(--navy)}
-.rows b{font-weight:400}
-.rows button[hidden]{display:none}
-.foot{margin-top:40px;padding-top:24px;box-shadow:0 -1px 0 var(--ring);font-size:14px;color:var(--mute)}
+.rows b{font-weight:400}.rows small{grid-column:2;color:var(--mute);font-size:var(--t-sm)}
+.rows button:hover b{color:var(--navy)}
+.foot{padding:0 max(4vw,16px) 48px;max-width:1400px;margin:0 auto;font-size:14px;color:var(--mute)}
 </style>
-<section class="panel idx" aria-label="All books">
+<section class="shelves" id="shelves">
+  <p class="meta">Four shelves</p>
+  <div id="shRows"></div>
+</section>
+<section class="index" id="index">
   <p class="meta">The whole pile</p>
   <div class="rows" id="rows"></div>
 </section>
-<p class="foot">Covers are my own typographic takes, not the publishers'. Links go to Bookshop.org, which supports independent bookstores.</p>
-</main>
+<p class="foot">Covers are my own typographic takes, not the publishers’. Links go to Bookshop.org, which supports independent bookstores.</p>
+<div class="peek" id="peek"></div>
+
+<style>
+.rd{position:fixed;inset:0;z-index:500;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity var(--dur-base) var(--ease-standard)}
+.rd.on{opacity:1;pointer-events:auto}
+.rdIn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;max-width:980px;width:100%}
+.rdCv{--w:min(320px,38vw);position:relative;width:var(--w);aspect-ratio:2/3;container-type:inline-size}
+.rdCv .cv{box-shadow:0 30px 60px -24px rgba(20,19,17,.55)}
+.rdTx{display:grid;gap:14px;align-content:center}
+.rdTx .num{font:13px 'DM Mono',monospace;color:var(--mute)}
+.rdTx h2{font-size:clamp(30px,4.2vw,56px);line-height:1;letter-spacing:-.045em;font-weight:500}
+.rdTx .au{margin:0;color:var(--soft);font-size:var(--t-md)}
+.rdTx .why{margin:6px 0 0;font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:32ch}
+.rdTx .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.rdTx a.btn{text-decoration:none;padding:0 16px}
+.x{position:absolute;top:20px;right:max(4vw,16px)}
+@media(max-width:700px){.rdIn{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.rdCv{--w:min(200px,52vw)}.rdTx .why{margin-inline:auto}.rdTx .acts{justify-content:center}}
+</style>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdT">
+  <button class="btn sm x" id="rdX">Close</button>
+  <div class="rdIn">
+    <div class="rdCv" id="rdCv"></div>
+    <div class="rdTx">
+      <span class="num" id="rdN"></span>
+      <h2 id="rdT"></h2>
+      <p class="au" id="rdA"></p>
+      <p class="why" id="rdW"></p>
+      <div class="acts"><a class="btn" id="rdL" target="_blank" rel="noopener">Find it on Bookshop ↗</a><button class="btn sm" id="rdP" aria-label="Previous book">←</button><button class="btn sm" id="rdNx" aria-label="Next book">→</button></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -183,81 +180,98 @@ const B=[
 ];
 const PAL=[['#2c4a7c','#f3efe6','#e8b07a'],['#b4501a','#fbf4ea','#2a1d14'],['#e9e4d8','#141311','#b4501a'],['#2e6b4f','#eef1e8','#d9c98a'],['#1c1b19','#f1efea','#9db3dc'],['#9a3b3b','#f8efe6','#f1c9a5'],['#d9d1ee','#1d2448','#2c4a7c'],['#f1d9a8','#2a1d14','#2e6b4f']];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function cover(b,i){
-  const [bg,fg,ac]=PAL[(i*3)%PAL.length],v=i%6,t=esc(b[0]),a=esc(b[1]);
+const num=i=>String(i+1).padStart(2,'0');
+function cover(i){
+  const b=B[i],[bg,fg,ac]=PAL[(i*3)%PAL.length],v=i%6,t=esc(b[0]),a=esc(b[1]);
   const inner=[`<span class="t">${t}</span><span class="a">${a}</span>`,
    `<span class="big">${t[0]}</span><span class="t">${t}</span><span class="a">${a}</span>`,
    `<span class="rule"></span><span class="t">${t}</span><span class="a">${a}</span>`,
    `<span class="c"></span><span class="t">${t}</span><span class="a">${a}</span>`,
    `<span class="t">${t}</span><span class="a">${a}</span>`,
    `<span class="fr2"></span><span class="t">${t}</span><span class="a">${a}</span>`][v];
-  return `<div class="cv v${v}" style="--bg:${bg};--fg:${fg};--ac:${ac}">${inner}</div>`;
+  return `<span class="cv v${v}" style="--bg:${bg};--fg:${fg};--ac:${ac}">${inner}</span>`;
 }
 const link=b=>'https://bookshop.org/search?keywords='+encodeURIComponent(b[0]+' '+b[1].split(' & ')[0]);
-const pile=document.getElementById('pile'),nav=pile.querySelector('.nav');
-const els=B.map((b,i)=>{const d=document.createElement('div');d.className='bk';d.innerHTML=`<div class="in"><div class="fr">${cover(b,i)}</div><div class="bs"><span class="meta">No. ${String(i+1).padStart(2,'0')} · ${SH[b[2]]}</span><b>${esc(b[0])}</b><span>${esc(b[3])}</span><a href="${link(b)}" target="_blank" rel="noopener">Find it on Bookshop ↗</a></div></div>`;pile.insertBefore(d,nav);return d});
-const ROT=[0,-5,4,-9,7,-3];
-let filter='All',order=B.map((_,i)=>i);
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n=B.length,ROT=[-3,6,-8,4,-12,9];
 
-function render(){
-  const vis=new Set(order);
-  els.forEach((el,i)=>{
-    const k=order.indexOf(i);
-    if(k<0){el.style.opacity=0;el.style.pointerEvents='none';el.style.transform='translate(0,40px) scale(.9)';el.style.zIndex=0;return}
-    const d=Math.min(k,5);
-    el.style.opacity=k<6?1:0;el.style.pointerEvents=k===0?'auto':'none';el.style.zIndex=100-k;
-    el.style.transform=`translate(${d*7}px,${d*-5}px) rotate(${ROT[d]}deg)`;
-    if(k!==0)el.classList.remove('open');
+/* the pile */
+const pile=document.getElementById('pile');
+pile.innerHTML=B.map((b,i)=>`<button class="bk" data-i="${i}" aria-label="${esc(b[0])} by ${esc(b[1])}">${cover(i)}</button>`).join('');
+const cards=[...pile.children];
+const stage=document.getElementById('stage'),word=document.querySelector('.word'),intro=document.querySelector('.intro'),hintS=document.getElementById('hintS');
+const cl=x=>x<0?0:x>1?1:x,ez=x=>1-Math.pow(1-cl(x),3);
+function frame(){
+  const r=stage.getBoundingClientRect(),span=r.height-innerHeight;
+  const p=RM?.62:cl(-r.top/span);
+  const a=ez(p/.22),b=ez((p-.24)/.36),c=ez((p-.64)/.36);
+  cards.forEach((el,i)=>{
+    const t=i/(n-1)-.5,sr=ROT[i%6]*(i<6?1:.35);
+    const rot=sr*(1-b)+t*118*b+t*46*c;
+    const y=(1-a)*10-b*40-c*40,s=.92+.08*a;
+    el.style.transform=`translateY(${y}px) rotate(${rot.toFixed(2)}deg) scale(${s.toFixed(3)}) translateY(var(--lift))`;
+    el.style.zIndex=b>.5?10+i:10+n-i;
   });
-  const i=order[0],b=B[i];
-  document.getElementById('rNum').textContent=`No. ${String(i+1).padStart(2,'0')} · ${order.length>1?'1 of '+order.length:'1 book'}`;
-  document.getElementById('rTitle').textContent=b[0];
-  document.getElementById('rAuthor').textContent=b[1];
-  document.getElementById('rWhy').textContent=b[3];
-  document.getElementById('rShelf').textContent=SH[b[2]];
-  document.getElementById('rLink').href=link(b);
-  document.getElementById('flip').textContent=els[i].classList.contains('open')?'Close':'Open';
-  rows.forEach((r,j)=>{r.hidden=!vis.has(j);r.setAttribute('aria-current',j===i)});
-  document.getElementById('count').textContent=filter==='All'?`${B.length} books · 4 shelves`:`${order.length} books · ${SH[filter]}`;
+  word.style.transform=`translateY(${(1-a)*45}%)`;word.style.opacity=.15+.85*a;
+  intro.style.opacity=1-b*.9;hintS.style.opacity=p>.05?0:1;
 }
-function flyNext(dir=1){
-  if(order.length<2)return;
-  const el=els[order[0]];el.classList.remove('open');
-  el.style.transform=`translate(${dir*130}%,-6%) rotate(${dir*18}deg)`;
-  setTimeout(()=>{order.push(order.shift());render()},RM?0:260);
+let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;frame()})};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+if(!RM)cards.forEach((el,i)=>el.animate([{opacity:0,translate:'0 80px'},{opacity:1,translate:'0 0'}],{duration:700,delay:Math.min(i,8)*60,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'}));
+cards.forEach(el=>el.onclick=()=>open(+el.dataset.i,el));
+
+/* shelves with fanned peek */
+const shEl=document.getElementById('shRows'),peek=document.getElementById('peek');
+shEl.innerHTML=Object.entries(SH).map(([k,v],j)=>`<button class="sh" data-s="${k}"><span>0${j+1}</span><b>${v}</b><small>${B.filter(b=>b[2]===k).length} books</small></button>`).join('');
+let px=0,py=0,pk=[];
+function showPeek(s){
+  const ids=B.map((b,i)=>i).filter(i=>B[i][2]===s).slice(0,4);
+  peek.innerHTML=ids.map(i=>`<span class="bk">${cover(i)}</span>`).join('');pk=[...peek.children];
+  requestAnimationFrame(()=>pk.forEach((el,k)=>{el.style.transform=`translate(${k*26}px,0) rotate(${(k-1.5)*11}deg)`}));
 }
-function prev(){if(order.length<2)return;order.unshift(order.pop());render()}
-function flip(){const el=els[order[0]];el.classList.toggle('open');render()}
-document.getElementById('next').onclick=()=>flyNext(1);
-document.getElementById('prev').onclick=prev;
-document.getElementById('flip').onclick=flip;
-addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')flyNext(1);if(e.key==='ArrowLeft')prev();if(e.key===' '&&e.target===document.body){e.preventDefault();flip()}});
+function hidePeek(){pk.forEach(el=>{el.style.opacity=0;el.style.transform='rotate(0) scale(.8)'})}
+shEl.querySelectorAll('.sh').forEach(r=>{
+  r.onmouseenter=()=>showPeek(r.dataset.s);r.onmouseleave=hidePeek;
+  r.onclick=()=>{const i=B.findIndex(b=>b[2]===r.dataset.s);open(i,null,r.dataset.s)};
+});
+addEventListener('pointermove',e=>{px=e.clientX+28;py=e.clientY-120;peek.style.transform=`translate(${px}px,${py}px)`},{passive:true});
 
-let sx=0,dx=0,dragging=null;
-pile.addEventListener('pointerdown',e=>{const el=e.target.closest('.bk');if(!el||el!==els[order[0]]||e.target.closest('a'))return;dragging=el;sx=e.clientX;dx=0;el.setPointerCapture(e.pointerId)});
-pile.addEventListener('pointermove',e=>{if(!dragging)return;dx=e.clientX-sx;if(Math.abs(dx)>4)dragging.classList.add('drag');dragging.style.transform=`translate(${dx}px,${-Math.abs(dx)*.06}px) rotate(${dx/14}deg)`});
-const end=()=>{if(!dragging)return;const el=dragging;dragging=null;el.classList.remove('drag');if(Math.abs(dx)>90)flyNext(Math.sign(dx));else if(Math.abs(dx)<5)flip();else render()};
-pile.addEventListener('pointerup',end);pile.addEventListener('pointercancel',end);
-
-function setFilter(s){
-  filter=s;order=B.map((_,i)=>i).filter(i=>s==='All'||B[i][2]===s);
-  fl.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
-  document.querySelectorAll('.dot').forEach(d=>d.setAttribute('aria-pressed',d.dataset.s===s));
-  render();
-}
-const fl=document.getElementById('filters');
-fl.innerHTML=[['All','All books'],...Object.entries(SH)].map(([k,v])=>`<button data-s="${k}" aria-pressed="${k==='All'}">${v}</button>`).join('');
-fl.querySelectorAll('button').forEach(b=>b.onclick=()=>setFilter(b.dataset.s));
-document.querySelectorAll('.dot').forEach(d=>d.onclick=()=>{setFilter(filter===d.dataset.s?'All':d.dataset.s);document.getElementById('pile').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
-
+/* index */
 const rowsEl=document.getElementById('rows');
-rowsEl.innerHTML=B.map((b,i)=>`<button data-i="${i}"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(b[0])}</b><small>${esc(b[1])}</small></button>`).join('');
-const rows=[...rowsEl.querySelectorAll('button')];
-rows.forEach(r=>r.onclick=()=>{const i=+r.dataset.i;if(!order.includes(i))setFilter('All');while(order[0]!==i)order.push(order.shift());render();pile.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});
+rowsEl.innerHTML=B.map((b,i)=>`<button data-i="${i}"><span>${num(i)}</span><b>${esc(b[0])}</b><small>${esc(b[1])}</small></button>`).join('');
+rowsEl.querySelectorAll('button').forEach(r=>r.onclick=()=>open(+r.dataset.i,null));
 
-render();
-if(!RM){els.forEach((el,i)=>{const k=order.indexOf(i);if(k<6)el.animate([{transform:'translate(0,60px) rotate(0deg)',opacity:0},{opacity:1}],{duration:600,delay:k*70,easing:'cubic-bezier(.2,0,0,1)',fill:'backwards'})})}
+/* reader */
+const rd=document.getElementById('rd'),rdCv=document.getElementById('rdCv');
+let cur=0,list=B.map((_,i)=>i),last=null;
+function fill(i){
+  const b=B[i];cur=i;
+  rdCv.innerHTML=cover(i);
+  document.getElementById('rdN').textContent=`No. ${num(i)} · ${SH[b[2]]}`;
+  document.getElementById('rdT').textContent=b[0];
+  document.getElementById('rdA').textContent=b[1];
+  document.getElementById('rdW').textContent=b[3];
+  document.getElementById('rdL').href=link(b);
+}
+function open(i,src,shelf){
+  last=document.activeElement;list=shelf?B.map((_,j)=>j).filter(j=>B[j][2]===shelf):B.map((_,j)=>j);
+  fill(i);rd.classList.add('on');document.getElementById('rdX').focus({preventScroll:true});
+  if(RM)return;
+  if(src){
+    const a=src.getBoundingClientRect(),z=rdCv.getBoundingClientRect();
+    rdCv.animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px) scale(${a.width/z.width}) rotate(-8deg)`},{transform:'none'}],{duration:620,easing:'cubic-bezier(.2,0,0,1)'});
+  }else rdCv.animate([{transform:'translateY(40px) rotate(-6deg)',opacity:0},{transform:'none',opacity:1}],{duration:500,easing:'cubic-bezier(.34,1.56,.64,1)'});
+}
+function step(d){
+  const k=(list.indexOf(cur)+d+list.length)%list.length;fill(list[k]);
+  if(!RM)rdCv.animate([{transform:`translateX(${d*60}px) rotate(${d*8}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,0,0,1)'});
+}
+function close(){rd.classList.remove('on');last&&last.focus&&last.focus({preventScroll:true})}
+document.getElementById('rdX').onclick=close;
+document.getElementById('rdP').onclick=()=>step(-1);
+document.getElementById('rdNx').onclick=()=>step(1);
+rd.addEventListener('click',e=>{if(e.target===rd)close()});
+addEventListener('keydown',e=>{if(!rd.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 }
 </script>
 </body>

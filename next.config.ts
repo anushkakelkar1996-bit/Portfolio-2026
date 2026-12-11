@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/cue", destination: "/cue/index.html" },
       { source: "/books", destination: "/books/index.html" },
+      { source: "/type", destination: "/type/index.html" },
     ];
   },
   async redirects() {

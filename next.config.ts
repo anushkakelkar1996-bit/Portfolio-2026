@@ -10,7 +10,10 @@ const nextConfig: NextConfig = {
   // of showing [REPLACE] text. Remove a line once its page is real.
   // Cue (motion library) is a static page in public/cue. Serve it at /cue.
   async rewrites() {
-    return [{ source: "/cue", destination: "/cue/index.html" }];
+    return [
+      { source: "/cue", destination: "/cue/index.html" },
+      { source: "/books", destination: "/books/index.html" },
+    ];
   },
   async redirects() {
     return [

@@ -239,7 +239,7 @@ export function AfterHours() {
     <section id="projects" className="lab ah" aria-labelledby="ah-h">
       <div className="labhead">
         <h2 className="sec-title" id="ah-h">
-          After Hours
+          After Hours <span className="ah-oclock">(code × design o’clock)</span>
         </h2>
         {!flat && (
           <button type="button" className={`labmore ah-spin${kick ? " kick" : ""}`} onClick={toggle}>

@@ -413,3 +413,5 @@
   .tzb-page .tzb-apptop nav, .tzb-page .tzb-apptop .tzb-nr-search, .tzb-page .tzb-apptop .tzb-nr-n { display: none; }
 }
 @media (max-width: 1299px) { .tzb-page .hf .vers:has(.tzb-ph) { flex-wrap: wrap !important; } }
+.tzb-page .tzb-Main .hx-two { display: block !important; max-width: none !important; }
+.tzb-page .tzb-Main .hx-prose { max-width: none !important; width: 100%; }

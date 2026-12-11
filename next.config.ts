@@ -15,6 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/books", destination: "/books/index.html" },
       { source: "/type", destination: "/type/index.html" },
       { source: "/fix-contrast", destination: "/fix-contrast/index.html" },
+      { source: "/pixel-posy", destination: "/pixel-posy/index.html" },
     ];
   },
   async redirects() {

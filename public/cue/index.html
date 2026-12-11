@@ -72,10 +72,14 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 <main>
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
-.intro{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:300px}
-.intro h2{font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.04em}
+.intro{padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px}
+.intro .top{display:flex;align-items:center;gap:10px}
+.intro .top .orb{width:22px;height:22px}
+.intro .txt{display:grid;gap:12px}
+.fmt{display:flex;gap:6px;flex-wrap:wrap}.fmt span{font:12px 'DM Mono',monospace;color:var(--soft);background:var(--tint);border-radius:var(--r-pill);padding:4px 10px}
+.intro h2{font-size:clamp(28px,3vw,36px);line-height:1.08;letter-spacing:-.035em;max-width:14ch}
 .intro h2 span{color:var(--mute);display:inline-block}
-.intro p{margin:0;color:var(--soft);font-size:16px;max-width:40ch}
+.intro .txt p{margin:0;color:var(--soft);font-size:var(--t-base);max-width:36ch}
 .ed{padding:14px;display:grid;gap:12px}
 .ed svg{width:100%;height:auto;max-height:240px;display:block;touch-action:none;border-radius:14px;background:var(--tint)}
 .h{cursor:grab}.h:active{cursor:grabbing}
@@ -87,9 +91,12 @@ pre{overflow-x:auto}code{overflow-wrap:anywhere}
 </style>
 <section class="hero">
   <div class="panel intro">
-    <p class="meta">Cue · Phase 1</p>
-    <h2>Motion you can trust, <span id="once">from Figma to code.</span></h2>
-    <p>Small interface motions, each written once as a spec that design and code share.</p>
+    <div class="top"><span class="orb" aria-hidden="true"></span><span class="meta">Cue · Phase 1</span></div>
+    <div class="txt">
+      <h2>Motion you can trust, <span id="once">from Figma to code.</span></h2>
+      <p>Small interface motions, each written once as a spec that design and code share.</p>
+    </div>
+    <div class="fmt" aria-label="Export formats"><span>CSS</span><span>Framer Motion</span><span>JSON spec</span></div>
   </div>
   <div class="panel ed" id="editor" aria-label="Custom easing editor">
     <svg id="curve" viewBox="0 0 220 220" role="img" aria-label="Drag the two handles to shape the custom easing curve"></svg>

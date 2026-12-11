@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue — motion, specified once</title>
+<meta name="claude:search" content="Cue is a calm motion library for designers and developers, grouped by UX moment such as loading, success, error and delight. Each animation plays inside a small product-style preview card, has tunable duration and easing, and exports to CSS, Framer Motion or a JSON spec. A draggable easing curve sits at the top beside a quiet portfolio-style sidebar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=DM+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, elevated, crafted; play lives in the motion, not the chrome.
+   IDEA: a designer's portfolio where each cue is a piece of selected work.
+   PICTURE: small product-style previews (toasts, fields, lists) animating inside ring-shadow cards.
+   COLOUR and TYPE: paper #fcfcfb, card #fdfcfa, ink #141311, stone #8f8b83; navy #2c4a7c accent; Inter cv11 ss01 at 400/500.
+   LAYOUT: sticky sidebar list on the left, cards on the right. */
+:root{color-scheme:light dark;
+/* tokens: colour */--bg:light-dark(#fcfcfb,#121211);--card:light-dark(#fdfcfa,#1a1a18);--ink:light-dark(#141311,#efede8);--soft:light-dark(#5e5b55,#b5b1a9);--mute:#8f8b83;--ring:light-dark(rgba(20,19,17,.1),rgba(255,255,255,.1));--tint:light-dark(#f4f3ef,#222220);--pill:light-dark(rgba(241,240,236,.82),rgba(255,255,255,.06));--navy:light-dark(#2c4a7c,#9db3dc);--moss:light-dark(#2e6b4f,#86c5a6);--brick:light-dark(#9a3b3b,#e39a9a);
+/* tokens: type */--t-sm:13px;--t-base:15px;--t-md:16.5px;--t-lg:20px;--t-xl:clamp(32px,4vw,44px);
+/* tokens: shape */--r-sm:10px;--r-md:16px;--r-lg:22px;--r-pill:999px;--sh:0 0 0 1px var(--ring),0 1px 2px rgba(20,19,17,.03);--sh-float:0 0 0 1px rgba(20,19,17,.07),0 6px 20px -8px rgba(20,19,17,.18);
+/* tokens: motion (the page and every export read these) */--ease-standard:cubic-bezier(.2,0,0,1);--ease-enter:cubic-bezier(0,0,.2,1);--ease-exit:cubic-bezier(.4,0,1,1);--ease-in-out:cubic-bezier(.65,0,.35,1);--ease-overshoot:cubic-bezier(.34,1.56,.64,1);--dur-fast:200ms;--dur-base:320ms}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-weight:500;margin:0;text-wrap:balance}
+button,select,input{font:inherit;color:inherit;font-feature-settings:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+pre{overflow-x:auto}code{overflow-wrap:anywhere}
+/* components */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 16px;border:0;border-radius:var(--r-pill);background:var(--pill);box-shadow:var(--sh-float);font-size:var(--t-base);color:var(--ink);transition:transform var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:28px;padding:0 10px;font-size:var(--t-sm);color:var(--soft);background:var(--card);box-shadow:var(--sh)}.btn.sm:hover{color:var(--ink)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--pill);max-width:100%}
+.seg button{border:0;background:none;min-height:28px;padding:0 12px;border-radius:var(--r-pill);font-size:var(--t-sm);color:var(--mute);transition:background var(--dur-fast) var(--ease-standard),color var(--dur-fast) var(--ease-standard)}
+.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.list{display:grid}
+.list button{position:relative;border:0;background:none;padding:0 0 0 16px;min-height:34px;text-align:left;font-size:var(--t-md);color:var(--mute);transition:color var(--dur-fast) var(--ease-standard)}
+.list button::before{content:"";position:absolute;left:0;top:50%;width:2px;height:0;border-radius:2px;background:var(--ink);transform:translateY(-50%);transition:height var(--dur-base) var(--ease-standard)}
+.list button:hover,.list button[aria-pressed=true]{color:var(--ink)}.list button[aria-pressed=true]::before{height:16px}
+.meta{font-size:var(--t-sm);color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.page{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.side{position:sticky;top:48px;align-self:start;display:grid;gap:28px}
+.orb{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 12%,transparent 32%),conic-gradient(from 200deg,#cbd7ec,#eadcd0,#d3e6dc,#dcd6ee,#cbd7ec);box-shadow:inset -5px -7px 12px rgba(44,74,124,.22),inset 3px 3px 8px rgba(255,255,255,.8),0 6px 14px rgba(20,19,17,.08)}
+.orb.on{animation:wob .7s cubic-bezier(.34,1.56,.64,1)}
+@keyframes wob{30%{transform:scale(1.14,.88)}60%{transform:scale(.94,1.07)}}
+.side h1{font-size:20px;letter-spacing:-.01em;line-height:1.3}
+.side p{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.6}
+.lbl{font-size:14px;color:var(--mute);margin-bottom:8px}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin:0}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--moss);box-shadow:0 0 0 3px color-mix(in srgb,var(--moss) 18%,transparent)}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.side{position:static;gap:20px}.list{display:flex;flex-wrap:wrap;gap:0 20px}}
+</style>
+<div class="page">
+<aside class="side">
+  <span class="orb" id="lamp" aria-hidden="true"></span>
+  <div>
+    <h1>Cue</h1>
+    <p>A motion library for people who design in pixels and code.</p>
+  </div>
+  <div><div class="lbl">Moments</div><div class="list" id="filters" role="group" aria-label="Filter by moment"></div></div>
+  <div><button class="btn" id="goAll">Play all <span class="kbd">G</span></button></div>
+  <p class="status"><i></i>Design + code · Motion · 2026</p>
+</aside>
+
+<main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.intro{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:300px}
+.intro h2{font-size:clamp(32px,4vw,44px);line-height:1;letter-spacing:-.04em}
+.intro h2 span{color:var(--mute);display:inline-block}
+.intro p{margin:0;color:var(--soft);font-size:16px;max-width:40ch}
+.ed{padding:14px;display:grid;gap:12px}
+.ed svg{width:100%;height:auto;max-height:240px;display:block;touch-action:none;border-radius:14px;background:var(--tint)}
+.h{cursor:grab}.h:active{cursor:grabbing}
+.lane{position:relative;height:40px;border-radius:999px;background:var(--tint)}
+.ball{position:absolute;top:6px;left:6px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 14%,transparent 34%),conic-gradient(from 200deg,#cbd7ec,#eadcd0,#d3e6dc,#dcd6ee,#cbd7ec);box-shadow:inset -3px -4px 7px rgba(44,74,124,.22),0 3px 8px rgba(20,19,17,.1)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.read{font:13px 'DM Mono',monospace;color:var(--soft);flex:1;white-space:nowrap;overflow-x:auto;padding-left:6px}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.intro{min-height:0}}
+</style>
+<section class="hero">
+  <div class="panel intro">
+    <p class="meta">Cue · Phase 1</p>
+    <h2>Motion you can trust, <span id="once">from Figma to code.</span></h2>
+    <p>In a time when it’s possible to build virtually anything in minutes, intentionality and care in design feel more important than ever. Cue is a small set of interface motions, each written once as a spec that design and code share.</p>
+  </div>
+  <div class="panel ed" id="editor" aria-label="Custom easing editor">
+    <svg id="curve" viewBox="0 0 220 220" role="img" aria-label="Drag the two handles to shape the custom easing curve"></svg>
+    <div class="lane"><span class="ball" id="ball"></span></div>
+    <div><div class="seg" id="presets"></div></div>
+    <div class="row"><code class="read" id="readout"></code><button class="btn sm" id="copyEase">Copy</button></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:8px;display:flex;flex-direction:column;transition:box-shadow .3s,transform .4s cubic-bezier(.2,0,0,1)}
+.card:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--ring),0 12px 28px -12px rgba(20,19,17,.16)}
+.stage{height:200px;border-radius:16px;display:grid;place-items:center;background:var(--tint);position:relative;overflow:hidden;cursor:pointer}
+.body{padding:16px 12px 10px;display:grid;gap:12px;flex:1}
+.ct{font-size:18px;letter-spacing:-.01em;line-height:1.3}
+.intent{margin:0;font-size:15px;color:var(--soft)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.ctl input{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none}
+.ctl input::-webkit-slider-runnable-track{height:2px;background:var(--ring);border-radius:2px}
+.ctl input::-moz-range-track{height:2px;background:var(--ring)}
+.ctl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px rgba(20,19,17,.18),0 2px 4px rgba(20,19,17,.12)}
+.ctl input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px rgba(20,19,17,.18),0 2px 4px rgba(20,19,17,.12)}
+.ctl select{min-height:32px;border-radius:var(--r-pill);border:0;background:var(--pill);padding:0 10px;font-size:var(--t-sm);color:var(--soft)}
+.ms{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:58px;text-align:right}
+.code{position:relative}.code .btn{position:absolute;top:6px;right:6px}
+.code pre{margin:0;max-height:150px;background:var(--tint);border-radius:14px;padding:12px 14px;font:12px/1.65 'DM Mono',monospace;color:var(--soft)}
+/* preview components, borrowed from product-screen mocks */
+.ui{background:var(--card);border-radius:14px;box-shadow:0 0 0 1px var(--ring),0 8px 20px -10px rgba(20,19,17,.2);font-size:13px;line-height:1.4}
+.think{display:flex;align-items:center;gap:10px;padding:10px 16px 10px 14px;border-radius:999px;color:var(--soft)}
+.dots{display:flex;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--navy)}
+.skel{width:72%;padding:16px;display:grid;gap:9px}.skel b{display:block;height:9px;border-radius:5px;background:var(--tint);position:relative;overflow:hidden}.skel b:first-child{width:40%}.skel b:last-child{width:65%}
+.sheen{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-100%)}
+.toast{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px}
+.chk{width:30px;height:30px;color:var(--moss);flex:none}
+.toast b{display:block;font-weight:500;color:var(--ink)}.toast small{color:var(--mute);font-size:12px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;color:var(--ink)}.badge i{width:7px;height:7px;border-radius:50%;background:var(--moss)}
+.fld{width:70%;display:grid;gap:6px;font-size:12px}
+.fld .in{height:38px;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px var(--brick),0 0 0 4px color-mix(in srgb,var(--brick) 12%,transparent);display:flex;align-items:center;padding:0 12px;font-size:13px;color:var(--ink)}
+.fld b{font-size:12px;color:var(--soft);font-weight:400}.fld small{color:var(--brick)}
+.lst{width:70%;padding:8px;display:grid;gap:4px}.lst span{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border-radius:8px;background:var(--tint)}.lst span::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--card);box-shadow:var(--sh)}.lst span::after{content:"";height:6px;width:50%;border-radius:3px;background:var(--ring)}
+.press{padding:10px 20px;border:0;border-radius:999px;color:var(--ink);font-size:14px}
+.heart{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--brick)}
+.heart svg{width:22px;position:relative}.ring{position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 1.5px currentColor;opacity:0}
+.note{font-size:14px;color:var(--mute);margin:20px 4px 0}
+</style>
+<style>
+.how{margin:0 0 20px;padding:clamp(22px,3vw,32px)}
+.how>.meta{margin:0 0 18px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,32px)}
+.steps li{display:grid;gap:6px;align-content:start}
+.steps span{font:12px 'DM Mono',monospace;color:var(--mute)}
+.steps h3{font-size:var(--t-lg);letter-spacing:-.01em;line-height:1.3}
+.steps p{margin:0;color:var(--soft);font-size:var(--t-base)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="panel how" aria-label="How Cue helps">
+  <p class="meta">How it helps</p>
+  <ol class="steps">
+    <li><span>01</span><h3>What it’s for</h3><p>Choosing the right motion for a moment: a payment that went through, a field that needs fixing, a list that’s still loading.</p></li>
+    <li><span>02</span><h3>Who it’s for</h3><p>Product designers who prototype in Figma and ship with engineers, and engineers who want the motion to match the mock.</p></li>
+    <li><span>03</span><h3>How it helps</h3><p>Tune a cue here, then copy it as CSS, Framer Motion or JSON. One spec, so the handoff never drifts.</p></li>
+  </ol>
+</section>
+<section id="cues"><div class="grid" id="grid"></div>
+<p class="note">Click a preview to replay it. With reduced motion on, every cue becomes a short fade.</p></section>
+
+<style>
+.foot{margin-top:48px;padding-top:28px;box-shadow:0 -1px 0 var(--ring);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.foot h3{font-size:15px;margin-bottom:4px}.foot p{margin:0;color:var(--soft);font-size:14px}
+</style>
+<footer class="foot" id="about">
+  <div><h3>One spec</h3><p>Each cue is a small JSON object with keyframes, duration, easing and stagger. The CSS and Framer Motion exports are generated from it.</p></div>
+  <div><h3>Next</h3><p>GSAP, SwiftUI and Figma values, then an MCP endpoint so coding agents can fetch exact specs.</p></div>
+  <div><h3>Accessible</h3><p>Every CSS export ships with a prefers-reduced-motion fallback.</p></div>
+</footer>
+</main>
+</div>
+
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CS=getComputedStyle(document.documentElement);
+const tok=n=>CS.getPropertyValue('--ease-'+n).match(/-?[\d.]+/g).map(Number);
+const E={};['standard','enter','exit','in-out','overshoot'].forEach(n=>E[n]=tok(n));E.custom=[.5,-.3,.3,1.4];
+const bz=a=>`cubic-bezier(${a.map(n=>+n.toFixed(2)).join(', ')})`;
+const CUES=[
+ {id:'pulse-dots',name:'Pulse dots',m:'Loading',intent:'Something is working and will finish soon. Use for waits under a few seconds.',dur:600,ease:'in-out',stagger:120,iter:3,
+  html:'<div class="ui think"><div class="dots"><i></i><i></i><i></i></div>Drafting a reply</div>',layers:[{sel:'i',kf:[{transform:'translateY(0)',opacity:.4},{transform:'translateY(-5px)',opacity:1},{transform:'translateY(0)',opacity:.4}]}]},
+ {id:'skeleton-sheen',name:'Skeleton sheen',m:'Loading',intent:'Content is on its way and keeps this shape. Prefer it over a spinner for lists and cards.',dur:1200,ease:'in-out',stagger:90,iter:2,
+  html:'<div class="ui skel"><b><span class="sheen"></span></b><b><span class="sheen"></span></b><b><span class="sheen"></span></b></div>',layers:[{sel:'.sheen',kf:[{transform:'translateX(-100%)'},{transform:'translateX(100%)'}]}]},
+ {id:'check-draw',name:'Check draw',m:'Success',intent:'Confirms that a task is done. The stroke draws in, so the result feels earned.',dur:520,ease:'enter',stagger:0,iter:1,
+  html:'<div class="ui toast"><svg class="chk" viewBox="0 0 84 84" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="36" pathLength="1" stroke-dasharray="1"/><path d="M26 43l11 11 21-23" pathLength="1" stroke-dasharray="1"/></svg><div><b>Payment sent</b><small>$1,240.00 to Studio Ko</small></div></div>',
+  layers:[{sel:'circle,path',kf:[{strokeDashoffset:1},{strokeDashoffset:0}]}]},
+ {id:'pop-badge',name:'Pop badge',m:'Success',intent:'A new status or reward arrives. The overshoot adds a little joy; keep it for rare moments.',dur:480,ease:'overshoot',stagger:0,iter:1,
+  html:'<span class="ui badge"><i></i>Saved to library</span>',layers:[{sel:'.badge',kf:[{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}]}]},
+ {id:'field-shake',name:'Field shake',m:'Error',intent:'The input was rejected. Shake once, never loop, and always pair it with text that says why.',dur:420,ease:'standard',stagger:0,iter:1,
+  html:'<div class="fld"><b>Email</b><div class="in">anushka@</div><small>Add the rest of the address</small></div>',layers:[{sel:'.fld',kf:[{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'translateX(2px)'},{transform:'translateX(0)'}]}]},
+ {id:'rise-list',name:'Rise list',m:'Empty',intent:'Fills an empty view with its first items. The stagger guides the eye from top to bottom.',dur:420,ease:'enter',stagger:80,iter:1,
+  html:'<div class="ui lst"><span></span><span></span><span></span></div>',layers:[{sel:'span',kf:[{transform:'translateY(10px)',opacity:0},{transform:'translateY(0)',opacity:1}]}]},
+ {id:'press-squish',name:'Press squish',m:'Feedback',intent:'Acknowledges a tap right away. Keep it under 300 ms so it never slows the action down.',dur:260,ease:'standard',stagger:0,iter:1,
+  html:'<button class="ui press" tabindex="-1">Add to bag</button>',layers:[{sel:'.press',kf:[{transform:'scale(1)'},{transform:'scale(.94)'},{transform:'scale(1.02)'},{transform:'scale(1)'}]}]},
+ {id:'heart-burst',name:'Heart burst',m:'Delight',intent:'Rewards a like or a save. Use it on small, frequent actions people do on purpose.',dur:560,ease:'overshoot',stagger:0,iter:1,
+  html:'<div class="ui heart"><span class="ring"></span><svg viewBox="0 0 24 22" fill="currentColor"><path d="M12 21s-9-5.6-9-12A5 5 0 0 1 12 6a5 5 0 0 1 9 3c0 6.4-9 12-9 12z"/></svg></div>',
+  layers:[{sel:'svg',kf:[{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(.9)'},{transform:'scale(1)'}]},{sel:'.ring',kf:[{transform:'scale(.3)',opacity:1},{transform:'scale(1.5)',opacity:0}]}]}
+];
+const MOM=['All',...new Set(CUES.map(c=>c.m))];
+const kebab=s=>s.replace(/[A-Z]/g,c=>'-'+c.toLowerCase());
+const pct=(i,n)=>Math.round(i/(n-1)*100);
+
+function cssOf(c){
+  let o='';
+  c.layers.forEach((l,j)=>{
+    const nm=c.id+(c.layers.length>1?'-'+(j+1):'');
+    o+=`@keyframes ${nm} {\n`+l.kf.map((f,i)=>`  ${pct(i,l.kf.length)}% { ${Object.entries(f).map(([k,v])=>kebab(k)+': '+v).join('; ')}; }`).join('\n')+'\n}\n';
+    o+=`.${nm} {\n  animation: ${nm} ${c.dur}ms ${bz(E[c.ease])} ${c.iter>1?c.iter+' ':''}both;${c.stagger?`\n  animation-delay: calc(var(--i) * ${c.stagger}ms); /* set --i per item */`:''}\n}\n`;
+  });
+  return o+`@media (prefers-reduced-motion: reduce) {\n  [class*="${c.id}"] { animation: none; }\n}`;
+}
+function framerOf(c){
+  return c.layers.map(l=>{
+    const props={};l.kf.forEach(f=>Object.entries(f).forEach(([k,v])=>(props[k]=props[k]||[]).push(v)));
+    const a=Object.entries(props).map(([k,v])=>`    ${k}: [${v.map(x=>typeof x==='number'?x:`"${x}"`).join(', ')}]`).join(',\n');
+    const t=l.kf.length>2?`,\n    times: [${l.kf.map((_,i)=>+(i/(l.kf.length-1)).toFixed(2)).join(', ')}]`:'';
+    return `<motion.div\n  animate={{\n${a}\n  }}\n  transition={{\n    duration: ${c.dur/1000},\n    ease: [${E[c.ease].map(n=>+n.toFixed(2)).join(', ')}]${t}${c.iter>1?`,\n    repeat: ${c.iter-1}`:''}${c.stagger?`,\n    delay: index * ${c.stagger/1000}`:''}\n  }}\n/>`;
+  }).join('\n\n');
+}
+const specOf=c=>JSON.stringify({id:c.id,moment:c.m,duration:c.dur,easing:E[c.ease].map(n=>+n.toFixed(2)),stagger:c.stagger,iterations:c.iter,reducedMotion:'fade',layers:c.layers.map(l=>({target:l.sel,keyframes:l.kf}))},null,2);
+const OUT={CSS:cssOf,Framer:framerOf,Spec:specOf};
+
+const grid=document.getElementById('grid');
+grid.innerHTML=CUES.map(c=>`<article class="card" data-id="${c.id}" data-m="${c.m}">
+ <div class="stage" data-m="${c.m}" title="Click to replay">${c.html}</div>
+ <div class="body">
+  <div><h3 class="ct">${c.name}</h3><p class="meta" style="margin:2px 0 0">${c.m}</p></div>
+  <p class="intent">${c.intent}</p>
+  <label class="ctl"><input type="range" min="100" max="2000" step="20" value="${c.dur}" aria-label="Duration"><span class="ms">${c.dur} ms</span></label>
+  <div class="ctl"><select aria-label="Easing">${Object.keys(E).map(k=>`<option${k===c.ease?' selected':''}>${k}</option>`).join('')}</select><button class="btn sm play">Play</button></div>
+  <div><div class="seg" role="tablist">${Object.keys(OUT).map((k,i)=>`<button role="tab" aria-selected="${!i}">${k}</button>`).join('')}</div></div>
+  <div class="code"><pre><code></code></pre><button class="btn sm cp">Copy</button></div>
+ </div></article>`).join('');
+
+const byId=id=>CUES.find(c=>c.id===id);
+function render(card){const c=byId(card.dataset.id);card.querySelector('code').textContent=OUT[card.dataset.tab||'CSS'](c)}
+function play(card){
+  const c=byId(card.dataset.id),st=card.querySelector('.stage');
+  st.getAnimations({subtree:true}).forEach(a=>a.cancel());
+  c.layers.forEach(l=>st.querySelectorAll(l.sel).forEach((el,i)=>{
+    RM?el.animate([{opacity:.3},{opacity:1}],{duration:200}):
+    el.animate(l.kf,{duration:c.dur,easing:bz(E[c.ease]),delay:i*c.stagger,iterations:c.iter,fill:'both'});
+  }));
+}
+grid.querySelectorAll('.card').forEach(card=>{
+  const c=byId(card.dataset.id);render(card);
+  card.querySelector('.stage').onclick=()=>play(card);
+  card.querySelector('.play').onclick=()=>play(card);
+  const r=card.querySelector('input'),ms=card.querySelector('.ms');
+  r.oninput=()=>{c.dur=+r.value;ms.textContent=c.dur+' ms';render(card)};
+  r.onchange=()=>play(card);
+  card.querySelector('select').onchange=e=>{c.ease=e.target.value;render(card);play(card)};
+  card.querySelectorAll('[role=tab]').forEach(t=>t.onclick=()=>{card.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));card.dataset.tab=t.textContent;render(card)});
+  const cp=card.querySelector('.cp');cp.onclick=()=>copy(card.querySelector('code').textContent,cp);
+});
+function copy(txt,btn){
+  const done=()=>{btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1200)};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{btn.textContent='Select & copy'})}catch(e){btn.textContent='Select & copy'}
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){play(e.target);io.unobserve(e.target)}}),{threshold:.5});
+grid.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+const fl=document.getElementById('filters');
+fl.innerHTML=MOM.map((m,i)=>`<button aria-pressed="${!i}">${m}</button>`).join('');
+fl.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  grid.querySelectorAll('.card').forEach(c=>{const s=b.textContent==='All'||c.dataset.m===b.textContent;c.hidden=!s;if(s)play(c)});
+});
+
+function goAll(){
+  const lamp=document.getElementById('lamp');lamp.classList.remove('on');void lamp.offsetWidth;lamp.classList.add('on');
+  [...grid.querySelectorAll('.card:not([hidden])')].forEach((c,i)=>setTimeout(()=>play(c),i*90));
+  if(!RM)document.getElementById('once').animate([{opacity:1},{opacity:.35},{opacity:1}],{duration:500,easing:bz(E.overshoot)});
+}
+document.getElementById('goAll').onclick=goAll;
+addEventListener('keydown',e=>{if(e.key==='g'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))goAll()});
+
+/* easing editor */
+const sv=document.getElementById('curve'),X=x=>20+x*180,Y=y=>200-(y+.45)/1.9*180-10;
+const ballEl=document.getElementById('ball'),ro=document.getElementById('readout');
+let ballAnim;
+function drawCurve(){
+  const a=E.custom,p0=[X(0),Y(0)],p1=[X(a[0]),Y(a[1])],p2=[X(a[2]),Y(a[3])],p3=[X(1),Y(1)];
+  let g='';for(let i=0;i<=4;i++){g+=`<line x1="${X(i/4)}" y1="${Y(-.4)}" x2="${X(i/4)}" y2="${Y(1.4)}" stroke="var(--ring)"/>`}
+  sv.innerHTML=g+`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="3 4"/><line x1="${X(0)}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-dasharray="3 4"/>
+  <line x1="${p0}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--mute)" stroke-width="1"/><line x1="${p3[0]}" y1="${p3[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="var(--mute)" stroke-width="1"/>
+  <path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/>
+  <circle class="h" data-h="0" cx="${p1[0]}" cy="${p1[1]}" r="8" fill="var(--card)" stroke="rgba(20,19,17,.25)" stroke-width="1.5"/><circle class="h" data-h="1" cx="${p2[0]}" cy="${p2[1]}" r="8" fill="var(--card)" stroke="rgba(20,19,17,.25)" stroke-width="1.5"/>
+  <text x="${X(0)}" y="214" font-size="11" fill="var(--mute)">time</text><text x="${X(1)}" y="${Y(1)-6}" font-size="11" fill="var(--mute)" text-anchor="end">end</text>`;
+  ro.textContent=bz(a);
+  grid.querySelectorAll('.card').forEach(c=>{if(byId(c.dataset.id).ease==='custom')render(c)});
+}
+function runBall(){
+  if(RM)return;ballAnim&&ballAnim.cancel();
+  const w=ballEl.parentElement.clientWidth-40;
+  ballAnim=ballEl.animate([{transform:'translateX(0)'},{transform:`translateX(${w}px)`}],{duration:1100,easing:bz(E.custom),iterations:Infinity,direction:'alternate',endDelay:300});
+}
+let drag=null;
+sv.addEventListener('pointerdown',e=>{if(e.target.classList.contains('h')){drag=+e.target.dataset.h;sv.setPointerCapture(e.pointerId)}});
+sv.addEventListener('pointermove',e=>{
+  if(drag===null)return;
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());
+  const x=Math.min(1,Math.max(0,(pt.x-20)/180)),y=Math.min(1.4,Math.max(-.4,(200-10-pt.y)/180*1.9-.45));
+  E.custom[drag*2]=x;E.custom[drag*2+1]=y;drawCurve();
+});
+sv.addEventListener('pointerup',()=>{if(drag!==null){drag=null;runBall();setPresetState('custom')}});
+const pr=document.getElementById('presets');
+pr.innerHTML=Object.keys(E).filter(k=>k!=='custom').map(k=>`<button data-k="${k}" aria-pressed="false">${k}</button>`).join('');
+function setPresetState(k){pr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))}
+pr.querySelectorAll('button').forEach(b=>b.onclick=()=>{E.custom=[...E[b.dataset.k]];setPresetState(b.dataset.k);drawCurve();runBall()});
+document.getElementById('copyEase').onclick=e=>copy(ro.textContent,e.target);
+drawCurve();runBall();
+const rz=new ResizeObserver(runBall);rz.observe(ballEl.parentElement);
+}
+</script>
+</body>
+</html>

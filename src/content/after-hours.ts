@@ -17,8 +17,11 @@ export type AhItem = {
   motive?: string;
 };
 
-export const ahIntro =
-  "I’ve always loved learning about new technology by building fast and diving into tools through niche side projects. I have so many thoughts on what makes a side project good: in a time when it’s possible to build virtually anything in minutes, intentionality and care in design feel more important than ever. Here are the side builds I’ve enjoyed most this last year.";
+// Two sentences of setup, then the point. On phones they break into two paragraphs.
+export const ahIntro = [
+  "I’ve always loved learning about new technology by building fast and diving into tools through niche side projects.",
+  "I have so many thoughts on what makes a side project good: in a time when it’s possible to build virtually anything in minutes, intentionality and care in design feel more important than ever. Here are the side builds I’ve enjoyed most this last year.",
+];
 
 export const ahTypes: { type: AhType; plural: string }[] = [
   { type: "Tool", plural: "Tools" },

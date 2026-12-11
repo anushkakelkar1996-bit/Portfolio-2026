@@ -251,7 +251,9 @@ export function AfterHours() {
             {laid ? "Give it a spin" : "Lay them out"}
           </button>
         )}
-        <p className="labsub">{ahIntro}</p>
+        <p className="labsub">
+          {ahIntro[0]} <span className="ah-p2">{ahIntro[1]}</span>
+        </p>
       </div>
 
       <div className="ah-seg" role="group" aria-label="Show projects by type">

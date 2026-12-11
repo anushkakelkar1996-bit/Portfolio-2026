@@ -403,3 +403,8 @@
 .tzb-page .tzb-rowmenu { display: grid; place-items: center; width: 20px; height: 28px; color: #9aa39e; }
 .tzb-page .hx-frame { display: flex; flex-direction: column; }
 @media (min-width: 961px) { .tzb-page .hf .tzb-desk { min-height: 0; padding-bottom: 32px !important; } }
+.tzb-page .tzb-apptop { overflow: hidden; }
+@media (max-width: 960px) {
+  .tzb-page .tzb-apptop nav, .tzb-page .tzb-apptop .tzb-nr-search, .tzb-page .tzb-apptop .tzb-nr-n { display: none; }
+  .tzb-page .tzb-apptop { gap: 12px; }
+}

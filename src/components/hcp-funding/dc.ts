@@ -20,7 +20,10 @@ export class DCLogic {
 
 export function useDC(Cls: any, props: any) {
   const [, force] = useReducer((x: number) => x + 1, 0);
-  const [L] = useState(() => new Cls(props));
+  const [L0, setL] = useState(() => new Cls(props));
+  // Fast Refresh keeps old state but swaps in a new class: start fresh then.
+  const L = L0 instanceof Cls ? L0 : new Cls(props);
+  if (L !== L0) setL(L);
   L.props = props;
   L._r = force;
   return L.renderVals();

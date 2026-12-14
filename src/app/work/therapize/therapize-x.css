@@ -116,7 +116,7 @@
 /* ---------- extra phone parts ---------- */
 .mp.paper .mp-sc { background: #fbf8f0; }
 :where(.mp) button { all: unset; box-sizing: border-box; cursor: pointer; }
-.mx-cal { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 7px 8px; border-left: 2px solid #8fa7c9; border-radius: 4px; background: #eef2f8; }
+.mx-cal { display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 7px 8px; border-radius: 4px; background: #eef2f8; }
 .mx-cal.ghost { border-left-color: #d9a07a; background: #fbefe6; color: #7a4622; }
 .mx-msg { max-width: 82%; padding: 6px 9px; border-radius: 12px; font-size: 9.5px; }
 .mx-msg.in { align-self: flex-start; background: #f0efeb; }
@@ -172,7 +172,7 @@
 .mx-q { font-size: 11px; font-weight: 500; }
 .mx-opt { padding: 7px 9px; border-radius: 9px; box-shadow: inset 0 0 0 1px #e3e1dc; background: #fff; }
 .mx-opt.on { box-shadow: inset 0 0 0 1.5px var(--tz); color: var(--tz); }
-.mx-add { padding: 8px 9px; border-left: 2px solid var(--tz); background: #f8fbf9; }
+.mx-add { padding: 8px 9px; border-radius: 6px; background: #f8fbf9; }
 .mx-ghost { align-self: center; color: var(--tz); font-weight: 500; }
 .mx-off { padding: 7px 9px; border-radius: 8px; background: #eef3fa; color: #33527e; font-size: 9px; }
 .mx-empty { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 26px 8px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e3ece6; text-align: center; }

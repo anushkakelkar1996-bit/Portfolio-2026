@@ -13,7 +13,7 @@ import { Bloom, type BloomTone } from "./Bloom";
 
 // The marbles keep their teal and the marker stays ink for every case, so the
 // page holds one palette. (Kept per case so a case can be tuned later.)
-const HUE: Record<Cover, number> = { hcp: 0, fund: 0, gfm: 0, tz: 0 };
+const HUE: Record<Cover, number> = { hcp: 0, fund: 0, tax: 0, gfm: 0, tz: 0 };
 
 // Words in the bio that point at the work: hovering one lights its cases in
 // the index below and sends the marker marble to the first of them.
@@ -164,7 +164,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             {work.map((c) => (
               <li key={c.id} className={now?.id === c.id ? "open" : undefined}>
                 <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={lit(c.id) ? "on" : undefined} aria-current={!peek && now?.id === c.id ? "true" : undefined}>
-                  <span className="cx-co">{c.company}</span>
+                  <span className="cx-co">{c.index ?? c.company}</span>
                 </Link>
               </li>
             ))}

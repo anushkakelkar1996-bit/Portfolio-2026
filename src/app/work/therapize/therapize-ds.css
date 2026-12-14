@@ -66,7 +66,7 @@
 /* cards & rows: white, hairline, one radius */
 .tzc .mp-card { gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--n0); box-shadow: var(--hair); }
 .tzc .mp-card.focus { box-shadow: 0 0 0 1.5px var(--g600); }
-.tzc .mp-carry { gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--g50); color: #173d28; box-shadow: inset 2px 0 0 var(--g600); }
+.tzc .mp-carry { gap: 2px; padding: 8px 10px; border-radius: 10px; background: var(--g50); color: #173d28; }
 .tzc .mp-carry small { color: var(--g700); }
 .tzc .mp-carry.neutral { background: var(--n0); color: var(--n700); box-shadow: var(--hair); }
 .tzc .mp-carry.neutral small { color: var(--n500); }
@@ -105,7 +105,7 @@
 .tzc .mx-toast.ok::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #8fd3ad; }
 /* session-ended prompt: a white EHR card, not a dark banner. Sage eyebrow,
    ink headline, one green action, and the time it will take. */
-.tzc .mx-banner { gap: 3px; padding: 12px; border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair), inset 3px 0 0 var(--g600); }
+.tzc .mx-banner { gap: 3px; padding: 12px; border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair); }
 .tzc .mx-banner small { color: var(--g700); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
 .tzc .mx-banner span { color: var(--n700); }
 .tzc .mx-banner i { background: var(--g600); color: #fff; padding: 6px 12px; }
@@ -124,7 +124,7 @@
 .tzc .mx-ghost { display: inline-flex; align-items: center; gap: 4px; }
 .tzc .mx-opt { padding: 9px 10px; border-radius: 10px; box-shadow: var(--hair); }
 .tzc .mx-opt.on { box-shadow: 0 0 0 1.5px var(--g600); color: var(--n900); }
-.tzc .mx-due { padding: 12px; border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair), inset 3px 0 0 var(--c600); }
+.tzc .mx-due { padding: 12px; border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair); }
 .tzc .mx-due span { color: var(--n500); }
 .tzc .mx-due i { background: var(--g600); }
 .tzc .mx-off, .tzc .mx-cal.ghost { border-radius: 10px; }
@@ -143,19 +143,19 @@
 .tzc .mx-off { background: var(--b50); color: #33527e; }
 .tzc .mx-date { color: rgba(255, 255, 255, 0.85); font-size: 9.5px; font-weight: 500; letter-spacing: 0.01em; }
 .tzc .ss-sw { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tzc .sf-flag { box-shadow: var(--hair), inset 3px 0 0 var(--r600); }
+.tzc .sf-flag { box-shadow: var(--hair); }
 .tzc .sf-flag small { color: var(--r600) !important; }
 .tzc .mx-notif { border-radius: 16px; padding: 10px 12px; }
 .tzc .mx-kb { background: #d3d6db; }
 .tzc .mx-kb i { border-radius: 5px; box-shadow: 0 1px 0 #9fa3a8; }
-.tzc .sf-flag { border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair), inset 3px 0 0 var(--c600); }
+.tzc .sf-flag { border-radius: 14px; background: var(--n0); color: var(--n900); box-shadow: var(--hair); }
 .tzc .sf-flag small { color: var(--c600) !important; }
 .tzc .sf-flag span { color: var(--n500); }
 .tzc .sf-flag button { background: var(--g600) !important; }
 .tzc .sf-line { border-radius: 10px; background: var(--n0); color: var(--n900); box-shadow: var(--hair); }
 .tzc .sf-line small { color: var(--n500) !important; }
 .tzc .sf-line button { color: var(--g600) !important; }
-.tzc .sf-done { border-radius: 10px; box-shadow: inset 2px 0 0 var(--g600); border-left: 0; }
+.tzc .sf-done { border-radius: 10px; border-left: 0; }
 .tzc .cl-sum span { border-radius: 10px; box-shadow: var(--hair); }
 
 /* ---------- desktop screens ---------- */
@@ -165,7 +165,7 @@
 .tzc .tzd-day, .tzc .tzd-ctx, .tzc .dx-prof, .tzc .cs2-log, .tzc .cl-side { background: var(--n25); }
 .tzc .tzd-ses { border-radius: 8px; }
 .tzc .tzd-ses.now { box-shadow: 0 0 0 1px var(--g600); }
-.tzc .tzd-carry { border-radius: 8px; box-shadow: inset 2px 0 0 var(--g600); }
+.tzc .tzd-carry { border-radius: 8px; }
 .tzc .tzd-past, .tzc .dx-sc, .tzc .dx-ev { border-radius: 8px; box-shadow: 0 0 0 1px var(--n100); }
 .tzc .tzd-priv, .tzc .dx-pill, .tzc .cs2-st { border-radius: 6px; }
 .tzc .dx-col { border-radius: 10px; background: var(--n25); }
@@ -250,7 +250,7 @@
 .wb-seg .on { background: var(--n0); box-shadow: 0 0 0 1px var(--n200); color: var(--n900); font-weight: 500; }
 .wb-card { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border-radius: 10px; background: var(--n0); box-shadow: 0 0 0 1px var(--n100); }
 .wb-card > header { display: flex; align-items: baseline; justify-content: space-between; }
-.wb-plan { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 8px; background: var(--g50); box-shadow: inset 2px 0 0 var(--g600); color: var(--n900); }
+.wb-plan { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-radius: 8px; background: var(--g50); color: var(--n900); }
 .tzc .ws .wb-plan small { color: var(--g700); font-size: 10.5px; }
 .wb-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--n50); color: var(--n700); font-size: 11px; }
 .wb-save { display: inline-flex; align-items: center; gap: 4px; color: var(--n500); font-size: 11.5px; }

@@ -24,8 +24,8 @@ async function askAndFrame(a: Api, q: string) {
 const VERSIONS: Chapter[] = [
   {
     tag: "V1 · Dropped",
-    cap: "Recommended an offer. Pros read it as advice.",
-    sub: "It picked Fundbox, rated its own confidence and offered to apply. Pros read “High” as approval odds; legal called it advice.",
+    cap: "Recommended an offer. Users read it as advice.",
+    sub: "It picked Fundbox, rated its own confidence and offered to apply. Users read “High” as approval odds; legal called it advice.",
     dur: 7600,
     run: async (a) => {
       await a.scene("rec");
@@ -55,7 +55,7 @@ const VERSIONS: Chapter[] = [
   {
     tag: "V3 · Shipped",
     cap: "Explains partner numbers and shows what it used.",
-    sub: "Fees come straight from Stripe, Pipe and Fundbox. HCP AI names the trade-off and leaves the choice to the Pro.",
+    sub: "Fees come straight from Stripe, Pipe and Fundbox. HCP AI names the trade-off and leaves the choice to the user.",
     dur: 8000,
     run: async (a) => {
       await a.scene("ship");
@@ -93,7 +93,7 @@ export function VersionsFilm() {
             ))}
           </div>
           <span className="fm-q">
-            The Pro asks <b>“{COST}”</b>
+            The user asks <b>“{COST}”</b>
           </span>
         </div>
       )}
@@ -104,18 +104,18 @@ export function VersionsFilm() {
 // ---------- 2 · four checks before every answer ----------
 const CHECKS: { q: string; rule: string; ch: Chapter }[] = [
   {
-    q: "Is the Pro asking it to apply, accept or sign?",
+    q: "Is the user asking it to apply, accept or sign?",
     rule: "Never apply, accept or sign. Offer to open the partner’s page.",
     ch: {
       tag: "Check 1 · Asked to act",
       cap: "It says no, and opens the offer instead",
-      sub: "Signing for money stays with the Pro, on the partner’s site.",
+      sub: "Signing for money stays with the user, on the partner’s site.",
       dur: 7000,
       run: async (a) => {
         await a.scene("act");
         await a.wait(400);
         await askAndFrame(a, "Can you apply for me?");
-        a.note(answerText, "Won’t sign for the Pro", { tone: "good" });
+        a.note(answerText, "Won’t sign for the user", { tone: "good" });
         await a.wait(800);
         a.note(answerAct, "Hands off to the partner", { tone: "good" });
         await a.wait(3400);
@@ -192,7 +192,7 @@ const CHECKS: { q: string; rule: string; ch: Chapter }[] = [
     rule: "State fees only from today’s offers. Say which costs least, never which to take.",
     ch: {
       tag: "All four pass",
-      cap: "The Pro gets the full answer",
+      cap: "The user gets the full answer",
       sub: "Partner fees, the trade-off in plain words, and what it used.",
       dur: 7000,
       run: async (a) => {
@@ -265,7 +265,7 @@ const FITS: Chapter[] = [
   {
     tag: "02 · HCP AI panel",
     cap: "Follow-up questions about their own business",
-    sub: "Answers use the Pro’s last 8 weeks of card payments and the partners’ terms.",
+    sub: "Answers use the user’s last 8 weeks of card payments and the partners’ terms.",
     dur: 8000,
     run: async (a) => {
       a.look(null);

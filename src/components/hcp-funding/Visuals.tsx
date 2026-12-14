@@ -50,7 +50,7 @@ function Panel({ children, ctx }: { children: ReactNode; ctx: string }) {
   );
 }
 
-// ---------- Why AI: the questions Pros asked, and what each answer needs ----------
+// ---------- Why AI: the questions users asked, and what each answer needs ----------
 const ASKS: { q: string; needs: string[] }[] = [
   { q: "What happens if I have a slow week?", needs: ["Last 8 weeks of card payments", "Each partner’s repayment terms"] },
   { q: "Why is Fundbox offering me less?", needs: ["Card sales, for Stripe and Pipe", "Bank account, for Fundbox"] },
@@ -82,7 +82,7 @@ export function AskWhy() {
           </div>
         </Panel>
       </div>
-      <figcaption className="hv-cap">From financing support tickets and the moderated test with 12 Pros. Every answer depends on the Pro’s own numbers.</figcaption>
+      <figcaption className="hv-cap">From financing support tickets and the moderated test with 12 users. Every answer depends on the user’s own numbers.</figcaption>
     </figure>
   );
 }
@@ -90,8 +90,8 @@ export function AskWhy() {
 // ---------- What HCP AI is allowed to do: one permissions table ----------
 const GROUPS: { k: "a" | "b" | "c"; title: string; note: string; icon: string; rows: string[] }[] = [
   { k: "a", title: "On its own", note: "Read-only. Nothing in the account changes.", icon: CHECK, rows: ["Explains each offer in plain words", "Compares total cost and payback", "Shows what it used for every answer", "Says when it’s unsure or out of date"] },
-  { k: "b", title: "Only when the Pro taps", note: "The Pro starts it, and can undo it.", icon: ARROW, rows: ["Sends invoice reminders to customers", "Shows financing on a job", "Passes a note to the account owner", "Opens an offer on the partner’s site"] },
-  { k: "c", title: "Never", note: "Blocked, even if the Pro asks.", icon: CROSS, rows: ["Applies, accepts or signs for the Pro", "Says which offer to take", "Writes a fee or amount on its own", "Shows terms to roles without access"] },
+  { k: "b", title: "Only when the user taps", note: "The user starts it, and can undo it.", icon: ARROW, rows: ["Sends invoice reminders to customers", "Shows financing on a job", "Passes a note to the account owner", "Opens an offer on the partner’s site"] },
+  { k: "c", title: "Never", note: "Blocked, even if the user asks.", icon: CROSS, rows: ["Applies, accepts or signs for the user", "Says which offer to take", "Writes a fee or amount on its own", "Shows terms to roles without access"] },
 ];
 
 export function Permissions() {
@@ -117,7 +117,7 @@ export function Permissions() {
   );
 }
 
-// ---------- what HCP AI can say, and what stays with the Pro ----------
+// ---------- what HCP AI can say, and what stays with the user ----------
 export function SayDecide() {
   return (
     <div className="hv-say">
@@ -132,7 +132,7 @@ export function SayDecide() {
         </div>
       </Panel>
       <div className="hv-decide">
-        <span className="hv-lab">The Pro decides</span>
+        <span className="hv-lab">The user decides</span>
         {["Which offer to take", "How much to draw", "Whether to apply at all"].map((t) => (
           <span key={t} className="hv-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#464e5a" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -212,7 +212,7 @@ export function OfferFunnel() {
       <div className="hx-tiles">
         <div>
           <b>11%</b>
-          <span>of eligible Pros opened an offer page</span>
+          <span>of eligible users opened an offer page</span>
         </div>
         <div>
           <b>18%</b>

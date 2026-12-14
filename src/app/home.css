@@ -77,7 +77,7 @@
   100% { background-position: 32% -46%, 80% -24%, 104% -28%; }
 }
 @media (hover: hover) {
-  .home.landing:has(.card.case:is([data-cover="hcp"], [data-cover="fund"]):hover) { --w1: rgba(36, 112, 255, 0.2); --w2: rgba(120, 170, 255, 0.22); --w3: rgba(106, 167, 191, 0.16); }
+  .home.landing:has(.card.case:is([data-cover="hcp"], [data-cover="fund"], [data-cover="tax"]):hover) { --w1: rgba(36, 112, 255, 0.2); --w2: rgba(120, 170, 255, 0.22); --w3: rgba(106, 167, 191, 0.16); }
   .home.landing:has(.card.case[data-cover="gfm"]:hover) { --w1: rgba(2, 169, 92, 0.18); --w2: rgba(140, 214, 160, 0.2); --w3: rgba(142, 163, 109, 0.16); }
   .home.landing:has(.card.case[data-cover="tz"]:hover) { --w1: rgba(196, 146, 80, 0.18); --w2: rgba(232, 200, 150, 0.22); --w3: rgba(142, 163, 109, 0.14); }
 }
@@ -751,7 +751,7 @@
 /* lit, not tinted: a soft glow in the product's own colour behind each screen,
    on the same neutral stone. The page's one grain layer is enough here. */
 .home .card.case > .media::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 62% 78% at 50% 72%, var(--glow, transparent), transparent 70%); opacity: 0.72; transition: opacity 0.5s ease; }
-.home .card.case[data-cover="hcp"], .home .card.case[data-cover="fund"] { --glow: rgba(0, 87, 255, 0.2); --wash: rgba(36, 112, 255, 0.46); --wash-2: rgba(120, 170, 255, 0.4); }
+.home .card.case[data-cover="hcp"], .home .card.case[data-cover="fund"], .home .card.case[data-cover="tax"] { --glow: rgba(0, 87, 255, 0.2); --wash: rgba(36, 112, 255, 0.46); --wash-2: rgba(120, 170, 255, 0.4); }
 .home .card.case[data-cover="gfm"] { --glow: rgba(2, 169, 92, 0.22); --wash: rgba(2, 169, 92, 0.38); --wash-2: rgba(140, 214, 160, 0.38); }
 .home .card.case[data-cover="tz"] { --glow: rgba(186, 142, 84, 0.3); --wash: rgba(196, 146, 80, 0.42); --wash-2: rgba(232, 200, 150, 0.4); }
 /* On hover the card's own colour comes up brightly: a second, richer wash
@@ -795,6 +795,7 @@
 .home .card.case > .media { position: relative; flex: none; height: 400px; margin: 0; border-radius: 0; aspect-ratio: auto; display: block; overflow: hidden; background: var(--bg); }
 /* the Business Financing window, centred, running off the bottom edge */
 .home .card.case .fv .stage { position: absolute; top: 52px; left: 0; right: 0; width: min(540px, 70%); margin: 0 auto; padding: 0; display: block; }
+.home .card.case .tv .stage { position: absolute; top: 44px; left: 0; right: 0; width: min(560px, 72%); margin: 0 auto; padding: 0; display: block; }
 /* phones rise from the bottom edge */
 .home .card.case .pcov .stage { position: absolute; top: 44px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
 .home .card.case .cbody { padding: 22px 28px 26px; }
@@ -808,7 +809,11 @@
 /* the lead runs full width; the cases after it pair up half and half */
 @media (min-width: 961px) {
   .home .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home .cases > .case:first-child { grid-column: 1 / -1; }
+  .home .cases > .case:first-child, .home .cases > .case[data-cover="tax"] { grid-column: 1 / -1; }
+  .home .cases > .case[data-cover="tax"]:not(:first-child) > .media { height: 400px; }
+  .home .cases > .case[data-cover="tax"]:not(:first-child) .cbody { padding: 22px 28px 26px; }
+  .home .cases > .case[data-cover="tax"]:not(:first-child) .crow h3 { font-size: 20px; }
+  .home .cases > .case[data-cover="tax"]:not(:first-child) .story { font-size: 15.5px; }
   .home .cases > .case:not(:first-child) > .media { height: 360px; }
   .home .cases > .case:not(:first-child) .pcov .stage { top: 36px; }
   .home .cases > .case:not(:first-child) .cbody { padding: 20px 24px 24px; }
@@ -820,6 +825,7 @@
   .home .cases { gap: 14px; }
   .home .card.case > .media { height: 320px; }
   .home .card.case .fv .stage { top: 28px; width: calc(100% - 40px); }
+  .home .card.case .tv .stage { top: 24px; width: calc(100% - 40px); }
   .home .card.case .pcov .stage { top: 28px; }
   .home .card.case .cbody { padding: 18px 20px 22px; }
   .home .card.case .crow { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }

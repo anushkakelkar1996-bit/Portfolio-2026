@@ -68,7 +68,7 @@
 .sf-hi { display: flex; flex-direction: column; gap: 2px; padding: 9px; border-radius: 9px; background: #f8e6dd; color: #5a2a14; animation: tx-drop 0.35s ease-out both; }
 .sf-hi b { font-weight: 500; }
 .sf-c { width: 100%; }
-.sf-done { display: flex; flex-direction: column; gap: 2px; padding: 9px; border-left: 2px solid var(--tz); border-radius: 4px; background: var(--tz-bg); color: #1f3d2f; animation: tx-drop 0.4s ease-out both; }
+.sf-done { display: flex; flex-direction: column; gap: 2px; padding: 9px; border-radius: 4px; background: var(--tz-bg); color: #1f3d2f; animation: tx-drop 0.4s ease-out both; }
 .sf-done small { color: var(--tz) !important; }
 .sf-done b { font-weight: 500; }
 .sf-steps li { padding-left: 30px; }
@@ -126,7 +126,7 @@
 .cs2-target.ring { background: #f3f6fb; box-shadow: 0 0 0 6px #f3f6fb; }
 .cs2-add { background: #e2f0e8; animation: tx-fade 0.5s ease both; }
 .locked .cs2-add { background: none; }
-.cs2-cmt { margin-top: 8px; padding: 9px 12px; border-left: 2px solid #6b8cc0; border-radius: 4px; background: #fff; box-shadow: none; font-size: 12.5px; animation: tx-drop 0.35s ease-out both; }
+.cs2-cmt { margin-top: 8px; padding: 9px 12px; box-shadow: inset 0 0 0 1px #dfe3ea; border-radius: 4px; background: #fff; box-shadow: none; font-size: 12.5px; animation: tx-drop 0.35s ease-out both; }
 .cs2-cmt b { display: block; color: #3b5b8a; font-size: 11.5px; font-weight: 500; }
 .cs2-note footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
 .cs2-note footer small { color: var(--ink-3); font-size: 11.5px; }

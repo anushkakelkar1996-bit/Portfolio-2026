@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HcpCover } from "@/components/home/HcpCover";
 import { FundCover } from "@/components/home/covers/FundCover";
+import { TaxCover } from "@/components/home/covers/TaxCover";
 import { GfmCover } from "@/components/home/covers/GfmCover";
 import { TzCover } from "@/components/home/covers/TzCover";
 import { CleanUrl } from "@/components/home/CleanUrl";
@@ -104,6 +105,7 @@ export default function Home() {
 const COVERS: Record<Cover, (props: { bg: string }) => React.ReactNode> = {
   hcp: HcpCover,
   fund: FundCover,
+  tax: TaxCover,
   gfm: GfmCover,
   tz: TzCover,
 };

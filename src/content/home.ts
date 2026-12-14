@@ -73,7 +73,7 @@ export type ReelScreen = { label: string; src?: string; hold?: number };
 // Every work card has the same parts in the same order: logo line, outcome
 // headline, story, numbers, and a coded product cover with step bars. The
 // first card is the full-width lead; the rest sit side by side.
-export type Cover = "hcp" | "fund" | "gfm" | "tz";
+export type Cover = "hcp" | "fund" | "tax" | "gfm" | "tz";
 
 export type WorkCard = {
   cover: Cover;
@@ -82,6 +82,7 @@ export type WorkCard = {
   role: string;
   year: string;
   span: string; // full date range for the sidebar index
+  index?: string; // sidebar label when one company has two cases
   line: string; // one short line under the company in the sidebar index
   headline: string;
   story: string;
@@ -94,6 +95,7 @@ export type WorkCard = {
 export const coverTints: Record<Cover, string> = {
   hcp: "linear-gradient(180deg,#f9f8f5,#efede8)",
   fund: "linear-gradient(180deg,#f9f8f5,#efede8)",
+  tax: "linear-gradient(180deg,#f9f8f5,#efede8)",
   gfm: "linear-gradient(180deg,#f9f8f5,#efede8)",
   tz: "linear-gradient(180deg,#f9f8f5,#efede8)",
 };
@@ -106,11 +108,26 @@ export const work: WorkCard[] = [
     role: "Product designer",
     year: "2026",
     span: "2025–Present",
+    index: "HCP · Financing",
     line: "AI that explains business financing",
     headline: "AI you can trust with business financing",
     story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 24%.",
     stats: [],
     href: "/work/hcp-funding",
+  },
+  {
+    cover: "tax",
+    id: "hcp-tax",
+    company: "Housecall Pro",
+    index: "HCP · Sales tax",
+    role: "Product designer",
+    year: "2026",
+    span: "2026",
+    line: "Verified AI answers for sales tax",
+    headline: "Verified AI answers for sales tax",
+    story: "Designed HCP AI answers that explain the tax on every job and check each number first, cutting sales tax tickets 43%.",
+    stats: [],
+    href: "/work/hcp-tax",
   },
   {
     cover: "gfm",

@@ -58,7 +58,7 @@
 .hf .hf-bad .hf-mk em { background: #5e5b55; }
 .hf .hf-bad .hf-vt > span { color: var(--ink3); }
 
-/* the no-recommendation decision: what HCP AI can say, what stays with the Pro */
+/* the no-recommendation decision: what HCP AI can say, what stays with the user */
 .hf .hf-cvs { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .hf .hf-cvs-h { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; align-items: center; }
 .hf .hf-cvs p.hf-q { font-size: 28px; }
@@ -187,3 +187,7 @@
 .hf .fit-pan { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 64px 16px 48px; overscroll-behavior: contain; }
 .hf .fit-close { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 10px 18px; border: 0; border-radius: 999px; background: #141311; color: #fff; font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
 .hf .fit-hint { position: absolute; left: 0; right: 0; bottom: 14px; margin: 0; text-align: center; color: #5e5b55; font-size: 13px; pointer-events: none; }
+
+/* one section rhythm on both Housecall Pro cases: 96px between sections */
+.hf.hf .hf-sec, .hf.hf .hf-board .hf-sec.hf-first { padding-top: 96px; }
+.hf.hf .hf-sec.hf-sub { padding-top: 72px; }

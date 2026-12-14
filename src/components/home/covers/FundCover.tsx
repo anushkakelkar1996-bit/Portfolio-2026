@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Housecall Pro funding cover: a crop of the shipped Business Financing page,
 // with the same numbers as the case study. The offers land, HCP AI writes its
-// summary, Fundbox is marked lowest cost, then the Pro asks HCP AI which
+// summary, Fundbox is marked lowest cost, then the user asks HCP AI which
 // offer costs less and gets the totals in dollars, with what it used.
 // As the lead it plays whenever it's in view; reduced motion rests on the answer.
 

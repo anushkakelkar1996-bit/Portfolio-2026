@@ -33,7 +33,7 @@ type Target = () => HTMLElement | null | undefined;
 
 const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promise<void> }[] = [
   {
-    cap: "Before: Pros couldn't tell which offer to take",
+    cap: "Before: users couldn't tell which offer to take",
     sub: "Each offer had its own page and pricing. 63% of financing tickets asked what one meant or which to pick.",
     dur: 8600,
     run: async (a) => {
@@ -108,7 +108,7 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
   },
   {
     cap: "HCP AI shows what its summary used",
-    sub: "Pros check the numbers instead of taking the AI's word for it.",
+    sub: "Users check the numbers instead of taking the AI's word for it.",
     dur: 6800,
     run: async (a) => {
       a.look(summary, 1.22, { ay: 0.3 });
@@ -125,7 +125,7 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
     },
   },
   {
-    cap: "HCP AI answers what Pros used to file tickets about",
+    cap: "HCP AI answers what users used to file tickets about",
     sub: "Totals and sources in plain words. It won't pick an offer or apply for you.",
     dur: 11800,
     run: async (a) => {
@@ -148,7 +148,7 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
     },
   },
   {
-    cap: "Before the hand-off, Pros see what gets shared",
+    cap: "Before the hand-off, users see what gets shared",
     sub: "No surprises on the partner's site. Abandoned hand-offs fell 17%.",
     dur: 9800,
     run: async (a) => {
@@ -168,8 +168,8 @@ const CHAPTERS: { cap: string; sub: string; dur: number; run: (a: Api) => Promis
     },
   },
   {
-    cap: "Fewer tickets, fewer Pros dropping off",
-    sub: "Financing tickets fell 24%. 12% more Pros started an offer with a partner.",
+    cap: "Fewer tickets, fewer users dropping off",
+    sub: "Financing tickets fell 24%. 12% more users started an offer with a partner.",
     dur: 6400,
     run: async (a) => {
       a.card("end");
@@ -501,10 +501,10 @@ export function Film() {
         <div className={`fm-card fm-end${card === "end" ? " on" : ""}`} aria-hidden={card !== "end"}>
           <span className="fm-k">
             <i />
-            Live for every Pro on Payments
+            Live for every user on Payments
           </span>
           <b className="fm-big">−24%</b>
-          <p>Financing help tickets per 1,000 eligible Pros, eight weeks after launch against the eight before.</p>
+          <p>Financing help tickets per 1,000 eligible users, eight weeks after launch against the eight before.</p>
         </div>
 
         {paused && <span className="fm-hint">Paused · click around the prototype</span>}

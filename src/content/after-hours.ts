@@ -60,7 +60,7 @@ export const ahItems: AhItem[] = [
       "I made it because animations often get lost between design and code. A designer makes something in Figma, an engineer rebuilds it by eye, and it never feels quite the same. In Cue, each animation is set up once, so what you design is exactly what ships.",
   },
   {
-    name: "Flower making pixels",
+    name: "Pixel Posy",
     type: "Experiment",
     tags: "Design + code · Pixel art",
     cover: "posy",

@@ -14,7 +14,7 @@ import "../case-type.css";
 const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-manrope", display: "swap" });
 const openSans = Open_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--font-open-sans", display: "swap" });
 
-const TITLE = "Housecall Pro: Verified AI answers for sales tax";
+const TITLE = "Housecall Pro: Verification for AI-generated answers";
 const DESC = "HCP AI explains the sales tax on every job, and verifies every number before a user repeats it to a customer.";
 
 export const metadata: Metadata = {

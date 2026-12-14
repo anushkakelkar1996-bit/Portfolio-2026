@@ -29,15 +29,28 @@ export default function Home() {
 
         <main id="content" tabIndex={-1} className="main">
           <SectionTabs />
+          {/* AI work leads; the code side projects come next as the
+              differentiator; earlier, non-AI cases follow for range. */}
           <section id="work" aria-label="Work">
             <div className="cases">
-              {work.map((c) => (
+              {work.filter((c) => c.lead).map((c) => (
                 <Case key={c.id} card={c} />
               ))}
             </div>
           </section>
 
           <AfterHours />
+
+          <section id="earlier" className="earlier" aria-labelledby="earlier-h">
+            <h2 className="sec-title" id="earlier-h">
+              Earlier work
+            </h2>
+            <div className="cases later">
+              {work.filter((c) => !c.lead).map((c) => (
+                <Case key={c.id} card={c} />
+              ))}
+            </div>
+          </section>
 
           <section id="about" className="about" aria-labelledby="about-h">
             <h2 className="sec-title" id="about-h">

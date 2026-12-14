@@ -2,10 +2,10 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-type Tab = { id: string; label: string };
+type Tab = { id: string; label: string; also?: string[] };
 
 const HOME_TABS: Tab[] = [
-  { id: "work", label: "Work" },
+  { id: "work", label: "Work", also: ["earlier"] },
   { id: "projects", label: "Play" },
   { id: "about", label: "About" },
 ];
@@ -24,11 +24,16 @@ export function SectionTabs({ tabs = HOME_TABS, lead }: { tabs?: Tab[]; lead?: R
 
   useEffect(() => {
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((en) => en.isIntersecting && setActive(en.target.id)),
+      (entries) =>
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          const t = TABS.find((x) => x.id === en.target.id || x.also?.includes(en.target.id));
+          if (t) setActive(t.id);
+        }),
       { rootMargin: "-35% 0px -55% 0px" },
     );
-    TABS.forEach((t) => {
-      const el = document.getElementById(t.id);
+    TABS.flatMap((t) => [t.id, ...(t.also ?? [])]).forEach((id) => {
+      const el = document.getElementById(id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();

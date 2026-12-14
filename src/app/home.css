@@ -505,7 +505,7 @@
 .home .skok svg { width: 20px; height: 20px; }
 
 /* projects: built work as a loose fan of prints */
-.home .lab { margin-top: 120px; }
+.home .lab { margin-top: 88px; }
 .home .labhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 16px; margin-bottom: 40px; }
 .home .labhead .labsub { grid-column: 1 / -1; margin-top: 12px; }
 .home .labhead .sec-title { margin: 0; }
@@ -538,7 +538,7 @@
 .home .ext svg { width: 16px; height: 16px; }
 
 /* about */
-.home .about { margin-top: 120px; padding-bottom: 72px; }
+.home .about { margin-top: 88px; padding-bottom: 72px; }
 .home .aboutg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .home .alabel { color: var(--ink-3); font-size: 14px; margin: 0 0 6px; }
 .home .xp { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
@@ -795,7 +795,7 @@
 .home .card.case > .media { position: relative; flex: none; height: 400px; margin: 0; border-radius: 0; aspect-ratio: auto; display: block; overflow: hidden; background: var(--bg); }
 /* the Business Financing window, centred, running off the bottom edge */
 .home .card.case .fv .stage { position: absolute; top: 52px; left: 0; right: 0; width: min(540px, 70%); margin: 0 auto; padding: 0; display: block; }
-.home .card.case .tv .stage { position: absolute; top: 44px; left: 0; right: 0; width: min(560px, 72%); margin: 0 auto; padding: 0; display: block; }
+.home .card.case .tv .stage { position: absolute; inset: 36px 0 0 32px; width: auto; height: auto; margin: 0; padding: 0; display: block; }
 /* phones rise from the bottom edge */
 .home .card.case .pcov .stage { position: absolute; top: 44px; left: 0; right: 0; height: auto; padding: 0; display: flex; justify-content: center; }
 .home .card.case .cbody { padding: 22px 28px 26px; }
@@ -809,11 +809,7 @@
 /* the lead runs full width; the cases after it pair up half and half */
 @media (min-width: 961px) {
   .home .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home .cases > .case:first-child, .home .cases > .case[data-cover="tax"] { grid-column: 1 / -1; }
-  .home .cases > .case[data-cover="tax"]:not(:first-child) > .media { height: 400px; }
-  .home .cases > .case[data-cover="tax"]:not(:first-child) .cbody { padding: 22px 28px 26px; }
-  .home .cases > .case[data-cover="tax"]:not(:first-child) .crow h3 { font-size: 20px; }
-  .home .cases > .case[data-cover="tax"]:not(:first-child) .story { font-size: 15.5px; }
+  .home .cases > .case:first-child { grid-column: 1 / -1; }
   .home .cases > .case:not(:first-child) > .media { height: 360px; }
   .home .cases > .case:not(:first-child) .pcov .stage { top: 36px; }
   .home .cases > .case:not(:first-child) .cbody { padding: 20px 24px 24px; }
@@ -825,7 +821,7 @@
   .home .cases { gap: 14px; }
   .home .card.case > .media { height: 320px; }
   .home .card.case .fv .stage { top: 28px; width: calc(100% - 40px); }
-  .home .card.case .tv .stage { top: 24px; width: calc(100% - 40px); }
+  .home .card.case .tv .stage { inset: 24px 0 0 18px; }
   .home .card.case .pcov .stage { top: 28px; }
   .home .card.case .cbody { padding: 18px 20px 22px; }
   .home .card.case .crow { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
@@ -939,7 +935,7 @@
 .home .alabel.asub { margin-top: 40px; }
 .home .aboutg > div:last-child .preel { margin-top: 4px; }
 /* How I work: white cards in the same family as the Play fan */
-.home .howsec { margin-top: 96px; }
+.home .howsec { margin-top: 88px; }
 .home .how { --spring: cubic-bezier(0.3, 1.35, 0.5, 1); list-style: none; margin: 0; padding: 8px 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .home .how li { display: flex; flex-direction: column; gap: 6px; min-height: 220px; padding: 22px 22px 24px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06); transform: rotate(var(--r, 0deg)); transition: transform 0.5s var(--spring), box-shadow 0.4s ease; }
 .home .how li:nth-child(1) { --r: -1.5deg; }
@@ -965,7 +961,7 @@
 @media (hover: hover) { .home .preel-frame:not(.up):hover { transform: scale(1.06); } }
 
 /* ---------- stamps from visitors ---------- */
-.home .gbook { margin-top: 96px; padding: 0 0 72px; }
+.home .gbook { margin-top: 88px; padding: 0 0 72px; }
 .home .pm { display: block; width: 124px; height: auto; overflow: visible; mix-blend-mode: multiply; }
 .home .pm.wide { width: 202px; }
 .home .pm text { font-family: var(--font-inter), system-ui, sans-serif; font-weight: 500; text-transform: uppercase; }
@@ -1054,3 +1050,6 @@ html.pv-open { overflow: hidden; }
 
 /* letter logos (no image) use the site type, like the rest of the page */
 .home .xp .logo { font-family: var(--font-inter), system-ui, sans-serif; font-style: normal; font-size: 21px; font-weight: 500; }
+
+/* Earlier work: GoFundMe and Therapize pair up half and half under their own title */
+.home .earlier { margin-top: 88px; }

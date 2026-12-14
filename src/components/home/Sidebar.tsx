@@ -4,6 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { work, type Cover } from "@/content/home";
+
+// The sidebar index lists only the lead cases; earlier work lives on the page.
+const listed = work.filter((c) => c.lead);
 import { links, site } from "@/lib/site";
 import { Bloom, type BloomTone } from "./Bloom";
 
@@ -73,18 +76,18 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
     const onScroll = () => {
       if (!tick) tick = requestAnimationFrame(check);
     };
-    const cards = work.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
+    const cards = listed.map((c) => document.getElementById(c.id)).filter((e): e is HTMLElement => !!e);
     if (!cards.length) return;
     check();
     addEventListener("scroll", onScroll, { passive: true });
     // The lead is in view on arrival, so it starts marked. After that the
     // mark stays on the last case passed, so it never blinks off between cards.
-    setActive((a) => a ?? work[0].id);
+    setActive((a) => a ?? listed[0].id);
     const seen = new Map<string, boolean>();
     let hovered: string | null = null;
     const pick = () => {
       // GoFundMe and Therapize share a row: the one under the pointer wins.
-      const id = (hovered && seen.get(hovered) ? hovered : null) ?? work.find((c) => seen.get(c.id))?.id;
+      const id = (hovered && seen.get(hovered) ? hovered : null) ?? listed.find((c) => seen.get(c.id))?.id;
       if (id) setActive(id);
     };
     const io = new IntersectionObserver(
@@ -122,8 +125,8 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
   const onCase = work.some((c) => c.href && path.startsWith(c.href));
   const gone = past && !onCase;
   const lead = peek ? peek[0] : gone ? null : active;
-  const now = work.find((c) => c.id === lead);
-  const at = now ? work.indexOf(now) : work.length;
+  const now = listed.find((c) => c.id === lead);
+  const at = now ? listed.indexOf(now) : listed.length;
   const lit = (id: string) => (peek ? peek.includes(id) : now?.id === id);
   const [lede, rest] = [site.bio.split(" I design")[0], "I design" + site.bio.split(" I design")[1]];
   const hue = !tone && now ? HUE[now.cover] : 0;
@@ -161,7 +164,7 @@ export function Sidebar({ tone }: { tone?: BloomTone } = {}) {
             <i className="cx-mk" aria-hidden="true" style={{ opacity: now ? 1 : 0 } as React.CSSProperties}>
               <i />
             </i>
-            {work.map((c) => (
+            {listed.map((c) => (
               <li key={c.id} className={now?.id === c.id ? "open" : undefined}>
                 <Link href={path === "/" ? `#${c.id}` : `/#${c.id}`} onClick={jump(c.id)} className={lit(c.id) ? "on" : undefined} aria-current={!peek && now?.id === c.id ? "true" : undefined}>
                   <span className="cx-co">{c.index ?? c.company}</span>

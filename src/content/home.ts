@@ -83,6 +83,7 @@ export type WorkCard = {
   year: string;
   span: string; // full date range for the sidebar index
   index?: string; // sidebar label when one company has two cases
+  lead?: boolean; // shown above After Hours; the rest sit under "Earlier work"
   line: string; // one short line under the company in the sidebar index
   headline: string;
   story: string;
@@ -109,6 +110,7 @@ export const work: WorkCard[] = [
     year: "2026",
     span: "2025–Present",
     index: "HCP · Financing",
+    lead: true,
     line: "AI that explains business financing",
     headline: "AI you can trust with business financing",
     story: "Designed an AI assistant that explains three financing offers in dollars, cutting support tickets 24%.",
@@ -120,6 +122,7 @@ export const work: WorkCard[] = [
     id: "hcp-tax",
     company: "Housecall Pro",
     index: "HCP · Sales tax",
+    lead: true,
     role: "Product designer",
     year: "2026",
     span: "2026",
@@ -136,6 +139,7 @@ export const work: WorkCard[] = [
     role: "Product designer, contract",
     year: "2024",
     span: "2024",
+    lead: true,
     line: "Monthly giving at checkout",
     headline: "Making monthly giving make sense",
     story: "Redesigned how donors choose monthly giving at checkout, lifting retention 18%.",

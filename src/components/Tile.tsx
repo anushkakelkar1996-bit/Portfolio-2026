@@ -76,7 +76,7 @@ export function Tile({ item, index }: { item: TileItem; index: number }) {
         {item.href && (
           <span
             aria-hidden="true"
-            className="absolute bottom-4 left-4 grid size-8 place-items-center rounded-full bg-raised text-fg shadow-[0_1px_2px_rgb(23_23_23/0.08)] transition-colors duration-(--dur-slow) group-hover:bg-fg group-hover:text-surface"
+            className="absolute bottom-4 left-4 grid size-8 place-items-center rounded-full bg-raised text-fg shadow-[0_0_0_1px_rgb(23_23_23/0.1)] transition-colors duration-(--dur-slow) group-hover:bg-fg group-hover:text-surface"
           >
             <svg
               viewBox="0 0 16 16"

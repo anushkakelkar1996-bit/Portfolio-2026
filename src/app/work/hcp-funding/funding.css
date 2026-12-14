@@ -17,7 +17,7 @@
 /* fixed canvas frames become fluid; Fit scales the 1440px screens inside */
 .hf .hf-film { width: auto; height: auto; margin: 40px 32px 0; }
 .hf .hf-reel { margin: 40px 32px 0; }
-.hf .hf-reel .fm-frame { border-radius: 20px; box-shadow: 0 1px 2px rgba(20,19,17,.06), 0 30px 60px -30px rgba(20,19,17,.35); }
+.hf .hf-reel .fm-frame { border-radius: 20px; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .hf .hf-frm { width: 100%; height: auto; }
 .hf .hf-fig { display: block; }
 .hf .hf-stage.hf-z { height: auto; }
@@ -74,7 +74,7 @@
 .hf .hf-learns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
 .hf .hf-learn { display: flex; flex-direction: column; overflow: hidden; padding: 0; border-radius: 22px; background: var(--sf); font-size: inherit; font-weight: 400; letter-spacing: normal; }
 .hf .hf-lv { height: 220px; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 10px; padding: 0 24px; background: var(--tint); font-family: var(--font-manrope), Manrope, sans-serif; color: #15181d; }
-.hf .hf-lcard { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 20px -14px rgba(20, 30, 60, 0.4); font-size: 13px; line-height: 1.45; }
+.hf .hf-lcard { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); font-size: 13px; line-height: 1.45; }
 .hf .hf-lcard p { margin: 0; color: #15181d; }
 .hf .hf-lcard b { font-weight: 600; }
 .hf .hf-lcard .hf-lwas { color: #5e6573; text-decoration: line-through; text-decoration-color: rgba(94, 101, 115, 0.7); }
@@ -169,7 +169,7 @@
 
 /* full-screen prototype moments (versions, checks, where HCP AI shows up) */
 .hf.hf .hf-mfilm { padding: 28px 32px 22px; margin-top: 32px; }
-.hf.hf .hf-mfilm .fm-frame { border-radius: 14px; box-shadow: 0 1px 2px rgba(20,19,17,.06), 0 24px 48px -28px rgba(20,19,17,.35); }
+.hf.hf .hf-mfilm .fm-frame { border-radius: 14px; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .hf.hf .hf-mfilm .fm-bar, .hf.hf .hf-mfilm .fm-segs { padding-left: 0; padding-right: 0; }
 @media (max-width: 600px) {
   .hf.hf .hf-mfilm { padding: 14px 14px 12px; margin-left: -6px; margin-right: -6px; }
@@ -182,7 +182,7 @@
 .hf.hf .hf-prob-art { height: auto; min-height: 250px; align-items: center; padding: 28px 24px; }
 
 /* Full-size view for prototypes that shrink below readable size on phones */
-.hf .fit-expand { position: absolute; left: 50%; bottom: 12px; z-index: 10; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: rgba(20, 19, 17, 0.82); color: #fff; font: 500 13px/1.2 Inter, system-ui, sans-serif; white-space: nowrap; box-shadow: 0 6px 18px -8px rgba(20, 19, 17, 0.5); cursor: pointer; }
+.hf .fit-expand { position: absolute; left: 50%; bottom: 12px; z-index: 10; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: rgba(20, 19, 17, 0.82); color: #fff; font: 500 13px/1.2 Inter, system-ui, sans-serif; white-space: nowrap; box-shadow: none; cursor: pointer; }
 .hf .fit-sheet { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: #f4f3ef; }
 .hf .fit-pan { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 64px 16px 48px; overscroll-behavior: contain; }
 .hf .fit-close { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 10px 18px; border: 0; border-radius: 999px; background: #141311; color: #fff; font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }

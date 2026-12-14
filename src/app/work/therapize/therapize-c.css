@@ -20,7 +20,7 @@
 .cl-tabs { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: #f1f4f2; }
 .cl-tabs button, .cs2-steps button, .fv-seg button, .gb-chips button, .sf-steps button, .sf-line button, .sf-flag button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
 .cl-tabs button { padding: 4px 12px; border-radius: 999px; color: var(--ink-3); font-size: 12px; }
-.cl-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.cl-tabs button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .cl-body { display: grid; grid-template-columns: minmax(0, 1fr) 230px; }
 .cl-chart { padding: 18px 12px 12px 18px; }
 .cl-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -57,7 +57,7 @@
 .mp-cta.off { background: #e6e3dd; color: #8f8b83; }
 .sf-seg { display: flex; gap: 4px; padding: 2px; border-radius: 9px; background: #eceae5; }
 .sf-seg span { flex: 1; padding: 5px; border-radius: 7px; text-align: center; }
-.sf-seg .on { background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.sf-seg .on { background: #fff; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .sf-r { display: flex; flex-direction: column; gap: 1px; width: 100%; text-align: left; }
 .sf-r b { font-weight: 500; }
 .sf-help { color: #6f6a62 !important; line-height: 1.4; }
@@ -110,7 +110,7 @@
 .cs2-steps { display: flex; gap: 2px; padding: 2px; border-radius: 999px; background: #f1f4f2; }
 .cs2-steps button { padding: 4px 11px; border-radius: 999px; color: var(--ink-3); font-size: 12px; }
 .cs2-steps button.ok { color: var(--tz); }
-.cs2-steps button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.cs2-steps button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .cs2-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; min-height: 360px; }
 .cs2-note { display: flex; flex-direction: column; gap: 14px; padding: 20px 26px; transition: background 0.3s; }
 .cs2-note header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -126,7 +126,7 @@
 .cs2-target.ring { background: #f3f6fb; box-shadow: 0 0 0 6px #f3f6fb; }
 .cs2-add { background: #e2f0e8; animation: tx-fade 0.5s ease both; }
 .locked .cs2-add { background: none; }
-.cs2-cmt { margin-top: 8px; padding: 9px 12px; border-left: 2px solid #6b8cc0; border-radius: 4px; background: #fff; box-shadow: 0 6px 18px -10px rgba(20, 30, 60, 0.4); font-size: 12.5px; animation: tx-drop 0.35s ease-out both; }
+.cs2-cmt { margin-top: 8px; padding: 9px 12px; border-left: 2px solid #6b8cc0; border-radius: 4px; background: #fff; box-shadow: none; font-size: 12.5px; animation: tx-drop 0.35s ease-out both; }
 .cs2-cmt b { display: block; color: #3b5b8a; font-size: 11.5px; font-weight: 500; }
 .cs2-note footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
 .cs2-note footer small { color: var(--ink-3); font-size: 11.5px; }
@@ -142,7 +142,7 @@
 .fv { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 36px 32px; border-radius: 22px; background: var(--surface); }
 .fv-seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #e9e7e2; }
 .fv-seg button { padding: 6px 16px; border-radius: 999px; color: var(--ink-2); font-size: 13px; }
-.fv-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); }
+.fv-seg button.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); }
 .fv-doc { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 0; padding: 26px 30px; border-radius: 14px; background: #fff; box-shadow: var(--float); }
 .fv-doc header { display: flex; flex-direction: column; padding-bottom: 14px; }
 .fv-doc header b { font-size: 16px; font-weight: 500; }

@@ -23,7 +23,7 @@ class CaseDecisionsLogic extends DCLogic {
   constructor(p) { super(p); this.state = { i: 0, view: 'ex' }; }
   renderVals() {
     const s = this.state;
-    const on = a => a ? '#fff' : 'transparent', sh = a => a ? '0 1px 3px rgba(0,0,0,.12)' : 'none';
+    const on = a => a ? '#fff' : 'transparent', sh = a => a ? '0 0 0 1px rgba(20, 19, 17, 0.1)' : 'none';
     const SH = 560, SW = 1200;
     // crop: Fin coords; calls: [side, fx, fy, title, text]
     const V = {
@@ -120,7 +120,7 @@ class CaseShippedLogic extends DCLogic {
     const v = this.state.v;
     const L = [['eligible', 'Eligible'], ['short', 'Payroll short'], ['repaying', 'Repaying'], ['noteligible', 'Not eligible'], ['review', 'In review']];
     const C = { eligible: 'Eligible: three offers in one table, with an HCP AI summary.', short: 'Payroll looks short: overdue customer invoices show before any offer.', repaying: 'Repaying: payback progress at the top. New offers are hidden until it’s paid off.', noteligible: 'Not eligible: what partners check, and what this Pro is missing.', review: 'Under review: the application status and the next step.' };
-    const tabs = L.map(([k, label]) => ({ label, bg: v === k ? '#fff' : 'transparent', sh: v === k ? '0 1px 3px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ v: k }) }));
+    const tabs = L.map(([k, label]) => ({ label, bg: v === k ? '#fff' : 'transparent', sh: v === k ? '0 0 0 1px rgba(20, 19, 17, 0.1)' : 'none', pick: () => this.setState({ v: k }) }));
     const d = this.state.d;
     const DL = [['A', 'A · Offer cards'], ['B', 'B · Cash briefing'], ['C', 'C · Money question'], ['D', 'D · Jobs first'], ['S', 'Shipped · Summary']];
     const DD = {
@@ -130,7 +130,7 @@ class CaseShippedLogic extends DCLogic {
       D: ['Led with upcoming jobs that need materials before the customer pays.', 'Direction D, product analytics', 'What we saw.', 'It only helped Pros with materials jobs. We moved it to a card on the job page.'],
       S: ['A two-line HCP AI summary on top of the offers table.', 'Shipped, live', 'Why it shipped.', 'The table stays near the top, HCP AI gets two lines with its sources, one banner covers every situation, and a Pro who skips it still sees the full table.']
     };
-    const dtabs = DL.map(([k, label]) => ({ label, bg: d === k ? '#fff' : 'transparent', sh: d === k ? '0 1px 3px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ d: k }) }));
+    const dtabs = DL.map(([k, label]) => ({ label, bg: d === k ? '#fff' : 'transparent', sh: d === k ? '0 0 0 1px rgba(20, 19, 17, 0.1)' : 'none', pick: () => this.setState({ d: k }) }));
     const out = { tabs, cap: C[v], dtabs, dcap: DD[d][0], dtag: DD[d][1], dlab: DD[d][2], dtxt: DD[d][3], dcol: d === 'S' ? '#3563b5' : '#141311',
       outcomes: [
         { n: '−41%', t: 'Tickets about cost or which to pick', s: 'The cost-and-fees subset of financing tickets, down 24% overall' },

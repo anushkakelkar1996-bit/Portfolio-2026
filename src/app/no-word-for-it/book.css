@@ -588,9 +588,7 @@
   backdrop-filter: blur(12px) saturate(1.2);
   color: #f6efe0;
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.08),
-    0 1px 2px rgb(29 36 72 / 0.2),
-    0 16px 32px -14px rgb(29 36 72 / 0.5);
+    inset 0 1px 0 rgb(255 255 255 / 0.08);
   transform: translateX(-50%);
 }
 .nw-tool,
@@ -715,9 +713,7 @@
   background: var(--paper);
   color: var(--ink);
   box-shadow:
-    0 0 0 1px rgb(29 36 72 / 0.08),
-    0 2px 4px rgb(29 36 72 / 0.06),
-    0 28px 56px -20px rgb(29 36 72 / 0.38);
+    0 0 0 1px rgb(29 36 72 / 0.08);
   transform: translateX(-50%);
   transform-origin: bottom center;
   transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
@@ -902,7 +898,7 @@
   height: 16px;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 1px 2px rgb(29 36 72 / 0.25);
+  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1);
   transition: transform 180ms var(--ease-out);
 }
 .nw-toggle[aria-checked="true"] .nw-switch {

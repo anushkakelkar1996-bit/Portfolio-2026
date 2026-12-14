@@ -26,7 +26,7 @@
 .tz-chip.on { background: var(--tz); color: #fff; box-shadow: none; }
 .tz-cta { margin-top: auto; padding: 12px; border-radius: 14px; background: #277a4b; color: #fff; text-align: center; font-size: 13.5px; font-weight: 500; transition: transform 0.2s; }
 .tz-cta.press { transform: scale(0.96); }
-.tz-card { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e3ece6, 0 1px 2px rgba(20, 50, 35, 0.04); transition: transform 0.2s, box-shadow 0.25s; }
+.tz-card { display: flex; gap: 10px; align-items: flex-start; padding: 11px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px #e3ece6; transition: transform 0.2s, box-shadow 0.25s; }
 .tz-pane.in .tz-card { animation: tz-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both; }
 .tz-card.press { transform: scale(0.97); box-shadow: 0 0 0 1.5px var(--tz); }
 .tz-card.big { padding: 14px; }
@@ -77,7 +77,7 @@
 .home .fv { --p: #0057ff; --ink: #15181d; --mut: #6b7487; --bd: #e0e0e0; --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
 .home .fv-scene { position: relative; color: #15181d; font-size: 12px; line-height: 1.4; letter-spacing: 0; }
 .home .fv-spark { width: 11px; height: 11px; flex: none; color: #0057ff; }
-.home .fv-page { position: relative; padding: 16px 18px 22px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.06), 0 1px 2px rgba(15, 26, 51, 0.04), 0 18px 44px -24px rgba(15, 26, 51, 0.22); transition: filter 0.6s var(--ease), transform 0.6s var(--ease); }
+.home .fv-page { position: relative; padding: 16px 18px 22px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.06); transition: filter 0.6s var(--ease), transform 0.6s var(--ease); }
 .home .fv-page.dim { filter: saturate(0.85) brightness(0.985); transform: translateX(-10px); }
 .home .fv-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .home .fv-top b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
@@ -116,7 +116,7 @@
 .home .fv-badge.in { opacity: 1; transform: none; }
 
 /* the HCP AI panel slides over the page's right edge */
-.home .fv-ai { position: absolute; top: 40px; right: -26px; width: 232px; display: flex; flex-direction: column; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.07), 0 2px 4px rgba(15, 26, 51, 0.04), 0 28px 60px -22px rgba(15, 26, 51, 0.38); opacity: 0; transform: translateX(28px) scale(0.98); transform-origin: right top; transition: opacity 0.35s ease, transform 0.6s var(--ease); }
+.home .fv-ai { position: absolute; top: 40px; right: -26px; width: 232px; display: flex; flex-direction: column; border-radius: 14px; background: #fff; box-shadow: 0 0 0 1px rgba(15, 26, 51, 0.07); opacity: 0; transform: translateX(28px) scale(0.98); transform-origin: right top; transition: opacity 0.35s ease, transform 0.6s var(--ease); }
 .home .fv-ai.in { opacity: 1; transform: none; }
 .home .fv-ai-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 11px 12px; border-bottom: 1px solid #eef0f4; }
 .home .fv-ai-h b { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; }
@@ -204,7 +204,7 @@
 @keyframes nwc-run { to { transform: translateX(-50%); } }
 .home .nwc-dim { position: absolute; inset: 0; background: #2b3474; opacity: 0; animation: nwc-dim 8s ease-in-out infinite; }
 @keyframes nwc-dim { 0%, 22% { opacity: 0; } 34%, 84% { opacity: 0.32; } 96%, 100% { opacity: 0; } }
-.home .nwc-card { position: absolute; left: 50%; top: 50%; width: 30em; margin: -10.7em 0 0 -15em; box-sizing: border-box; padding: 2em 2.2em 2.2em; border-radius: 0.6em; background: #fff; font-size: 1.5625cqw; box-shadow: 0 0 0 1px rgba(29, 36, 72, 0.08), 0 1px 2px rgba(29, 36, 72, 0.08), 0 2.2em 4em -2.2em rgba(29, 36, 72, 0.5); opacity: 0; animation: nwc-card 8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
+.home .nwc-card { position: absolute; left: 50%; top: 50%; width: 30em; margin: -10.7em 0 0 -15em; box-sizing: border-box; padding: 2em 2.2em 2.2em; border-radius: 0.6em; background: #fff; font-size: 1.5625cqw; box-shadow: 0 0 0 1px rgba(29, 36, 72, 0.08); opacity: 0; animation: nwc-card 8s cubic-bezier(0.2, 0.7, 0.2, 1) infinite; }
 @keyframes nwc-card { 0%, 24% { opacity: 0; transform: translateY(3.6em) scale(0.97); } 34%, 84% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-1.4em) scale(0.98); } }
 .home .nwc-pages { position: relative; height: 17.2em; }
 /* one page per 8s turn; it changes while the card is out of sight */
@@ -244,7 +244,7 @@
    Drawn at 540x380 and scaled by --k (set from the card width in JS). */
 .home .media.tzw .stage { padding: 0; display: block; }
 .home .tzw-scene { --k: 1; position: absolute; left: 50%; top: 0; width: 540px; height: 380px; margin-left: -270px; transform: scale(var(--k)); transform-origin: 50% 0; font-family: var(--font-inter), system-ui, sans-serif; color: #141311; text-align: left; }
-.tzw-win { position: absolute; left: 8px; top: 36px; width: 366px; height: 300px; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 50, 35, 0.08), 0 2px 4px rgba(20, 50, 35, 0.05), 0 24px 48px -28px rgba(20, 50, 35, 0.35); }
+.tzw-win { position: absolute; left: 8px; top: 36px; width: 366px; height: 300px; border-radius: 12px; background: #fff; overflow: hidden; box-shadow: 0 0 0 1px rgba(20, 50, 35, 0.08); }
 .tzw-bar { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; background: #f3f6f4; border-bottom: 1px solid #e6ece8; }
 .tzw-bar i { width: 7px; height: 7px; border-radius: 50%; background: #dfe5e1; }
 .tzw-bar span { margin: 0 auto; padding: 2px 12px; border-radius: 6px; background: #fff; font-size: 8.5px; color: #8f8b83; transform: translateX(-11px); }
@@ -278,13 +278,13 @@
 .tzw-carry small { font-size: 8px; color: #2e6b4f; }
 /* the phone, in front and to the right, cropped by the card's bottom edge */
 .tzw-ph { position: absolute; left: 356px; top: 64px; width: 165px; height: 341px; }
-.tzw-ph > .gp { transform: scale(0.55); transform-origin: top left; box-shadow: 0 1px 0 1px #2a2a2a inset, 0 30px 50px -20px rgba(20, 50, 35, 0.45); }
+.tzw-ph > .gp { transform: scale(0.55); transform-origin: top left; box-shadow: 0 1px 0 1px #2a2a2a inset; }
 @media (prefers-reduced-motion: reduce) { .tzw-st i { animation: none; } }
 
 /* 1-Bit: a small sheet; the dithered picture prints over the photo top to
    bottom, holds, then lifts and prints again. */
 .bit-cover { display: grid; place-items: center; width: 100%; height: 100%; }
-.bit-sheet { position: relative; width: 58%; aspect-ratio: 640 / 560; padding: 4%; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgb(23 23 23 / 0.05), 0 1px 2px rgb(23 23 23 / 0.05), 0 14px 30px -14px rgb(23 23 23 / 0.25); transform: rotate(-1.5deg); }
+.bit-sheet { position: relative; width: 58%; aspect-ratio: 640 / 560; padding: 4%; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgb(23 23 23 / 0.05); transform: rotate(-1.5deg); }
 .bit-sheet img, .bit-sheet canvas { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: cover; }
 .bit-sheet img { filter: grayscale(1) contrast(0.9); opacity: 0.55; }
 .bit-sheet canvas { image-rendering: pixelated; clip-path: inset(0 0 100% 0); animation: bit-print 7s steps(28, end) infinite; }

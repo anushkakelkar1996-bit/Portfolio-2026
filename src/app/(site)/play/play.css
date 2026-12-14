@@ -46,13 +46,13 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 1px 2px rgba(20, 19, 17, 0.04), 0 12px 28px -18px rgba(20, 19, 17, 0.2);
+  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05);
   transform: rotate(var(--tilt));
   transition: transform 0.5s var(--spring), box-shadow 0.4s ease;
 }
 .play .pg-print .media { border-radius: 11px; pointer-events: none; }
-.play .pg-print:hover { transform: rotate(calc(var(--tilt) * 0.3)) translateY(-3px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 2px 4px rgba(20, 19, 17, 0.04), 0 22px 40px -24px rgba(20, 19, 17, 0.28); }
-.play .pg-piece.held .pg-print { cursor: grabbing; transform: rotate(calc(var(--tilt) * 0.3)) scale(1.04); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05), 0 4px 8px rgba(20, 19, 17, 0.05), 0 34px 54px -28px rgba(20, 19, 17, 0.32); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.play .pg-print:hover { transform: rotate(calc(var(--tilt) * 0.3)) translateY(-3px); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05); }
+.play .pg-piece.held .pg-print { cursor: grabbing; transform: rotate(calc(var(--tilt) * 0.3)) scale(1.04); box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.05); transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .play .pg-cap { margin: 14px auto 0; max-width: 90%; text-align: center; color: var(--ink-3); font-size: 13px; line-height: 1.45; text-wrap: balance; transform: rotate(calc(var(--tilt) * 0.4)); pointer-events: none; }
 
 
@@ -71,7 +71,7 @@
   background: #fff;
   border-radius: 24px;
   padding: 20px 28px 32px;
-  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06), 0 30px 60px -30px rgba(20, 19, 17, 0.35);
+  box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.06);
   animation: pg-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1) both;
 }
 @keyframes pg-fade { from { opacity: 0; } }

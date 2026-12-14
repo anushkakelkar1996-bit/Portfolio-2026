@@ -59,7 +59,7 @@ export function Nav() {
           {box && (
             <span
               aria-hidden="true"
-              className="absolute top-1 bottom-1 rounded-full bg-raised shadow-[0_1px_2px_rgb(23_23_23/0.08)] transition-[left,width] duration-(--dur-slow) ease-out motion-reduce:transition-none"
+              className="absolute top-1 bottom-1 rounded-full bg-raised shadow-[0_0_0_1px_rgb(23_23_23/0.1)] transition-[left,width] duration-(--dur-slow) ease-out motion-reduce:transition-none"
               style={{ left: box.left, width: box.width }}
             />
           )}

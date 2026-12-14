@@ -244,7 +244,7 @@
 .rw-g { display: flex; flex-direction: column; gap: 12px; }
 .rw-g > b { font-size: 14.5px; font-weight: 500; }
 .rw-s { display: flex; flex-direction: column; gap: 10px; }
-.rw-n { padding: 14px 14px 18px; border-radius: 4px; box-shadow: 0 1px 2px rgba(20, 19, 17, 0.08), 0 6px 14px -8px rgba(20, 19, 17, 0.25); color: #2b2925; font-size: 13px; line-height: 1.45; }
+.rw-n { padding: 14px 14px 18px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(20, 19, 17, 0.1); color: #2b2925; font-size: 13px; line-height: 1.45; }
 .rw-n.g { background: #dcefe3; }
 .rw-n.y { background: #f8edc8; }
 .rw-n.b { background: #dde8f5; }

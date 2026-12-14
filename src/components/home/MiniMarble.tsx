@@ -1,12 +1,14 @@
 "use client";
 
+import { useId } from "react";
 import { BLOOMS, PETAL } from "./Bloom";
 
 // A small, still copy of one of the sidebar marbles: the same painted flower
 // under the same glass, for use as a brand mark elsewhere on the page.
 export function MiniMarble({ index, turn = 0, className = "" }: { index: number; turn?: number; className?: string }) {
   const b = BLOOMS[index % BLOOMS.length];
-  const id = `mini-paint-${index}-${turn}`;
+  // useId keeps each copy's filter separate when the same marble appears twice.
+  const id = `mini-paint-${useId().replace(/:/g, "")}`;
   return (
     <span className={`mm ${className}`} aria-hidden="true">
       <svg className="mm-art" viewBox="18 18 66 66" style={{ "--turn": `${turn}deg` } as React.CSSProperties}>

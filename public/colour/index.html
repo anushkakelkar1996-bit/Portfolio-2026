@@ -145,6 +145,7 @@ pre.out{margin:0;background:var(--card);box-shadow:0 0 0 1px var(--ring);border-
 .dock button:hover{color:#fff}
 .dock button[aria-pressed=true]{background:#fff;color:#121211}
 .dock .sep{width:1px;margin:7px 4px;background:rgba(255,255,255,.18)}
+@media(max-width:480px){.dock{bottom:12px;max-width:calc(100vw - 24px);gap:0;padding:4px}.dock button{font-size:13px;padding:0 10px;min-height:32px}.dock .sep{margin:7px 2px}}
 </style>
 <nav class="dock" aria-label="Controls">
   <button data-go="stage">Photo</button><button data-go="palette">Palette</button><button data-go="export">Export</button>

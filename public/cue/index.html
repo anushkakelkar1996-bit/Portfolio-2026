@@ -284,7 +284,7 @@ function drawCurve(){
   const a=E.custom,p0=[X(0),Y(0)],p1=[X(a[0]),Y(a[1])],p2=[X(a[2]),Y(a[3])],p3=[X(1),Y(1)];
   let g='';for(let i=0;i<=4;i++){g+=`<line x1="${X(i/4)}" y1="${Y(-.4)}" x2="${X(i/4)}" y2="${Y(1.4)}" stroke="var(--ring)"/>`}
   sv.innerHTML=g+`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="var(--mute)" stroke-dasharray="3 4"/><line x1="${X(0)}" y1="${Y(1)}" x2="${X(1)}" y2="${Y(1)}" stroke="var(--mute)" stroke-dasharray="3 4"/>
-  <line x1="${p0}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--mute)" stroke-width="1"/><line x1="${p3[0]}" y1="${p3[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="var(--mute)" stroke-width="1"/>
+  <line x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}" stroke="var(--mute)" stroke-width="1"/><line x1="${p3[0]}" y1="${p3[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="var(--mute)" stroke-width="1"/>
   <path d="M${p0} C${p1} ${p2} ${p3}" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/>
   <circle class="h" data-h="0" cx="${p1[0]}" cy="${p1[1]}" r="8" fill="var(--card)" stroke="rgba(20,19,17,.25)" stroke-width="1.5"/><circle class="h" data-h="1" cx="${p2[0]}" cy="${p2[1]}" r="8" fill="var(--card)" stroke="rgba(20,19,17,.25)" stroke-width="1.5"/>
   <text x="${X(0)}" y="214" font-size="11" fill="var(--mute)">time</text><text x="${X(1)}" y="${Y(1)-6}" font-size="11" fill="var(--mute)" text-anchor="end">end</text>`;

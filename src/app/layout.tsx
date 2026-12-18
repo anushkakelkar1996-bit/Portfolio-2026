@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Courier_Prime, DM_Mono, Homemade_Apple, Inter, Newsreader } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Booted } from "@/components/Booted";
 import { MarbleCursor } from "@/components/MarbleCursor";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -95,6 +96,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <RevealObserver />
         <Booted />
+        {/* Vercel Web Analytics: counts page views, referrers, countries and devices. No cookies. */}
+        <Analytics />
         <MarbleCursor />
       </body>
     </html>
